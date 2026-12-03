@@ -26,6 +26,7 @@ permalink: /
 <li>Postdoc: <em>MSCA Fellowships </em> (see <a href="https://www.inria.fr/sites/default/files/2026-02/Inria_hosting_offers_2026-Artificial_intelligence.pdf">offer 5</a>)</li>
 <li>Inria CR/ISFP: <em>Full time research position in our MALICE Inria project-team</em> (<a href="https://labhc-malice.github.io/">offer</a>)</li>
 </ul>
+<p><strong>Note to applicants:</strong> Please take the time to write a personal email explaining your interest in my research. Generic, AI-generated emails will not receive a response.</p>
 </div>
 
 <div class="logos">
