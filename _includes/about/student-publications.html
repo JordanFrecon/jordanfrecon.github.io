@@ -20,25 +20,31 @@
 {% endfor %}
 
 {% if student_papers.size > 0 %}
-<div class="supervision-publications">
+<p class="supervision-publications">
   {% if conference_papers.size > 0 %}
-    <p class="supervision-publication-summary" data-publication-type="conference" data-publication-count="{{ conference_papers.size }}">
+    <span class="supervision-publication-summary" data-publication-type="conference" data-publication-count="{{ conference_papers.size }}">
       <strong>{{ conference_papers.size }}</strong> conference {% if conference_papers.size == 1 %}paper{% else %}papers{% endif %}
       <span class="supervision-publication-highlights">({% include about/publication-highlights.html publications=conference_papers %})</span>
-    </p>
+    </span>
   {% endif %}
   {% if journal_papers.size > 0 %}
-    <p class="supervision-publication-summary" data-publication-type="journal" data-publication-count="{{ journal_papers.size }}">
+    {% if conference_papers.size > 0 %} · {% endif %}
+    <span class="supervision-publication-summary" data-publication-type="journal" data-publication-count="{{ journal_papers.size }}">
       <strong>{{ journal_papers.size }}</strong> journal {% if journal_papers.size == 1 %}paper{% else %}papers{% endif %}
       <span class="supervision-publication-highlights">({% include about/publication-highlights.html publications=journal_papers %})</span>
-    </p>
+    </span>
   {% endif %}
-  {% if workshop_count > 0 or preprint_count > 0 or other_count > 0 %}
-    <p class="supervision-other-publications">
-      {% if workshop_count > 0 %}<span data-publication-type="workshop" data-publication-count="{{ workshop_count }}">{{ workshop_count }} workshop {% if workshop_count == 1 %}paper{% else %}papers{% endif %}</span>{% endif %}
-      {% if preprint_count > 0 %}{% if workshop_count > 0 %} · {% endif %}<span data-publication-type="preprint" data-publication-count="{{ preprint_count }}">{{ preprint_count }} {% if preprint_count == 1 %}preprint{% else %}preprints{% endif %}</span>{% endif %}
-      {% if other_count > 0 %}{% if workshop_count > 0 or preprint_count > 0 %} · {% endif %}<span data-publication-type="other" data-publication-count="{{ other_count }}">{{ other_count }} other listed {% if other_count == 1 %}work{% else %}works{% endif %}</span>{% endif %}
-    </p>
+  {% if workshop_count > 0 %}
+    {% if conference_papers.size > 0 or journal_papers.size > 0 %} · {% endif %}
+    <span class="supervision-other-publications" data-publication-type="workshop" data-publication-count="{{ workshop_count }}">{{ workshop_count }} workshop {% if workshop_count == 1 %}paper{% else %}papers{% endif %}</span>
   {% endif %}
-</div>
+  {% if preprint_count > 0 %}
+    {% if conference_papers.size > 0 or journal_papers.size > 0 or workshop_count > 0 %} · {% endif %}
+    <span class="supervision-other-publications" data-publication-type="preprint" data-publication-count="{{ preprint_count }}">{{ preprint_count }} {% if preprint_count == 1 %}preprint{% else %}preprints{% endif %}</span>
+  {% endif %}
+  {% if other_count > 0 %}
+    {% if conference_papers.size > 0 or journal_papers.size > 0 or workshop_count > 0 or preprint_count > 0 %} · {% endif %}
+    <span class="supervision-other-publications" data-publication-type="other" data-publication-count="{{ other_count }}">{{ other_count }} other listed {% if other_count == 1 %}work{% else %}works{% endif %}</span>
+  {% endif %}
+</p>
 {% endif %}

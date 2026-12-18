@@ -12,47 +12,32 @@
   }
 
   .supervision-researcher {
-    display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-    align-items: start;
-    gap: .35rem 2rem;
-    margin-bottom: .35rem;
-    padding: .5rem 0;
+    margin-bottom: .65rem;
+    padding: .25rem 0;
 
     &:last-child { margin-bottom: 0; }
   }
 
-  .supervision-profile { min-width: 0; }
-
-  .supervision-researcher-header {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: .2rem .8rem;
-  }
-
   .supervision-name {
+    display: inline;
     margin: 0;
     font-size: var(--text-item-title);
     line-height: 1.5;
     letter-spacing: normal;
   }
 
-  .supervision-period,
-  .supervision-cosupervisor,
+  .supervision-meta,
   .supervision-other-publications,
   .supervision-intern-meta {
     color: var(--pub-muted);
     font-size: var(--text-meta);
+    font-weight: 400;
     line-height: var(--leading-compact);
   }
 
-  .supervision-cosupervisor { margin: .2rem 0 0; }
-  .supervision-publications { min-width: 0; margin: 0; }
-  .supervision-publications > :first-child { margin-top: 0; }
-
-  .supervision-publication-summary {
-    margin: .2rem 0 0;
+  .supervision-publications {
+    min-width: 0;
+    margin: .3rem 0 0;
     font-size: var(--text-secondary);
     line-height: 1.7;
   }
@@ -68,15 +53,7 @@
     vertical-align: baseline;
   }
 
-  .supervision-other-publications { margin: .2rem 0 0; }
   .supervision-interns-title { font-size: var(--text-item-title); }
   .supervision-interns ul { margin: 0; padding-left: 1.2rem; }
   .supervision-interns li { padding: .25rem 0; }
-}
-
-@media (max-width: 767px) {
-  .supervision .supervision-researcher {
-    grid-template-columns: minmax(0, 1fr);
-    margin-bottom: .65rem;
-  }
 }
