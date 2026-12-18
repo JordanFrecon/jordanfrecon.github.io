@@ -1,0 +1,10 @@
+{%- assign highlight_papers = include.publications | sort: "year" -%}
+{%- for highlight_paper in highlight_papers -%}
+  {%- include publications/resolve-venue.html publication=highlight_paper -%}
+  {%- include publications/rank-class.html venue=publication_venue type=publication_type -%}
+  {%- assign venue_short_name = publication_venue.acronym | default: publication_venue.name | default: highlight_paper.publication -%}
+  {%- assign short_year = highlight_paper.year | append: "" | slice: -2, 2 -%}
+  {%- capture highlight_description -%}{{ highlight_paper.title }} — {{ publication_venue_name }}, {{ highlight_paper.year }}{% if venue_ranking.rank and venue_ranking.url and publication_type == publication_venue.type %}; {{ venue_ranking.system }} {{ venue_ranking.year }}: {{ venue_ranking.rank }}{% if venue_ranking.category %} — {{ venue_ranking.category }}{% endif %}{% endif %}{%- endcapture -%}
+  {%- unless forloop.first -%}{{- ", " -}}{%- endunless -%}
+  <a class="supervision-highlight publication-ranking{{ rank_class }} no-underline" href="{{ highlight_paper.url | relative_url }}" title="{{ highlight_description | escape }}" aria-label="{{ highlight_description | escape }}">{{ venue_short_name | escape }}’{{ short_year }}</a>
+{%- endfor -%}

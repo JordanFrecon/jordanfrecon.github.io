@@ -1,0 +1,45 @@
+{% assign student_papers = "" | split: "," %}
+{% if include.student.id %}
+  {% assign supervised_person_id = include.student.id %}
+  {% assign student_papers = site.publications | where_exp: "paper", "paper.supervised_authors contains supervised_person_id" %}
+{% endif %}
+{% assign conference_papers = "" | split: "," %}
+{% assign journal_papers = "" | split: "," %}
+{% assign workshop_count = 0 %}
+{% assign preprint_count = 0 %}
+{% assign other_count = 0 %}
+{% for student_paper in student_papers %}
+  {% include publications/resolve-venue.html publication=student_paper %}
+  {% case publication_type %}
+    {% when "conference" %}{% assign conference_papers = conference_papers | push: student_paper %}
+    {% when "journal" %}{% assign journal_papers = journal_papers | push: student_paper %}
+    {% when "workshop" %}{% assign workshop_count = workshop_count | plus: 1 %}
+    {% when "preprint" %}{% assign preprint_count = preprint_count | plus: 1 %}
+    {% else %}{% assign other_count = other_count | plus: 1 %}
+  {% endcase %}
+{% endfor %}
+
+<div class="supervision-publications">
+  {% if conference_papers.size > 0 %}
+    <p class="supervision-publication-summary" data-publication-type="conference" data-publication-count="{{ conference_papers.size }}">
+      <strong>{{ conference_papers.size }}</strong> conference {% if conference_papers.size == 1 %}paper{% else %}papers{% endif %}
+      <span class="supervision-publication-highlights">({% include about/publication-highlights.html publications=conference_papers %})</span>
+    </p>
+  {% endif %}
+  {% if journal_papers.size > 0 %}
+    <p class="supervision-publication-summary" data-publication-type="journal" data-publication-count="{{ journal_papers.size }}">
+      <strong>{{ journal_papers.size }}</strong> journal {% if journal_papers.size == 1 %}paper{% else %}papers{% endif %}
+      <span class="supervision-publication-highlights">({% include about/publication-highlights.html publications=journal_papers %})</span>
+    </p>
+  {% endif %}
+  {% if workshop_count > 0 or preprint_count > 0 or other_count > 0 %}
+    <p class="supervision-other-publications">
+      {% if workshop_count > 0 %}<span data-publication-type="workshop" data-publication-count="{{ workshop_count }}">{{ workshop_count }} workshop {% if workshop_count == 1 %}paper{% else %}papers{% endif %}</span>{% endif %}
+      {% if preprint_count > 0 %}{% if workshop_count > 0 %} · {% endif %}<span data-publication-type="preprint" data-publication-count="{{ preprint_count }}">{{ preprint_count }} {% if preprint_count == 1 %}preprint{% else %}preprints{% endif %}</span>{% endif %}
+      {% if other_count > 0 %}{% if workshop_count > 0 or preprint_count > 0 %} · {% endif %}<span data-publication-type="other" data-publication-count="{{ other_count }}">{{ other_count }} other listed {% if other_count == 1 %}work{% else %}works{% endif %}</span>{% endif %}
+    </p>
+  {% endif %}
+  {% if student_papers.size == 0 %}
+    <p class="supervision-other-publications supervision-publications-empty">0 publications listed</p>
+  {% endif %}
+</div>

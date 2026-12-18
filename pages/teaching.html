@@ -10,42 +10,7 @@ weight: 6
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.js"></script>
 
 
-<h1>Supervision</h1>
-
-
-{% assign students = site.data.students | sort: "year" | reverse %}
-
-<b>Postdoctoral researchers</b>
-<ul>
-{% for student in students %}
-  {% if student.type == 'postdoc' %}
-  <li><strong>{{student.name}}</strong> ({{student.month}} {{student.year}})
-  {% if student.cosupervisor %}- co-supervised with {{student.cosupervisor}}{% endif %}
-  </li>
-  {% endif %}
-{% endfor %}
-</ul>
-
-<b>PhD students</b>
-<ul>
-{% for student in students %}
-  {% if student.type == 'phd' %}
-  <li><strong>{{student.name}}</strong> (starting: {{student.month}} {{student.year}}) - co-supervised with {{student.cosupervisor}}</li>
-  {% endif %}
-{% endfor %}
-</ul>
-
-<b>Interns</b>
-<ul>
-{% for student in students %}
-  {% if student.type == 'internship' %}
-  <li><strong>{{student.name}}</strong> ({{student.month}} {{student.year}})
-    {% if student.cosupervisor %}- co-supervised with {{student.cosupervisor}}{% endif %}
-  </li>
-  {% endif %}
-{% endfor %}
-</ul>
-
+{% include about/supervision.html %}
 
 <h1>Courses</h1>
 

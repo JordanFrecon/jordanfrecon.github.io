@@ -1,0 +1,43 @@
+{% assign supervision_students = site.data.students | sort: "year" | reverse %}
+{% assign researcher_types = "postdoc,phd" | split: "," %}
+
+<section class="supervision publications-page" aria-labelledby="supervision-title">
+  <h1 id="supervision-title">Supervision</h1>
+
+  {% for researcher_type in researcher_types %}
+    {% assign researchers = supervision_students | where: "type", researcher_type %}
+    {% if researchers.size > 0 %}
+      <section class="supervision-group" aria-labelledby="supervision-{{ researcher_type }}-title">
+        <h2 class="supervision-group-title" id="supervision-{{ researcher_type }}-title">{% if researcher_type == "postdoc" %}Postdoctoral researchers{% else %}PhD students{% endif %}</h2>
+        <ul class="supervision-researchers">
+          {% for student in researchers %}
+            <li class="supervision-researcher" data-student-id="{{ student.id | escape }}" data-supervision-type="{{ researcher_type }}">
+              <header class="supervision-researcher-header">
+                <h3 class="supervision-name">{{ student.name | escape }}</h3>
+                <span class="supervision-period">{{ student.month | remove: "starting: " | escape }} {{ student.year }}</span>
+              </header>
+              {% if student.title %}<p class="supervision-topic">{{ student.title | escape }}</p>{% endif %}
+              {% if student.cosupervisor %}<p class="supervision-cosupervisor">Co-supervised with {{ student.cosupervisor | escape }}</p>{% endif %}
+              {% include about/student-publications.html student=student %}
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  {% endfor %}
+
+  {% assign interns = supervision_students | where: "type", "internship" %}
+  {% if interns.size > 0 %}
+    <section class="supervision-interns" aria-labelledby="supervision-interns-title">
+      <h2 class="supervision-group-title supervision-interns-title" id="supervision-interns-title">Interns</h2>
+      <ul>
+        {% for student in interns %}
+          <li data-student-id="{{ student.id | escape }}" data-supervision-type="internship">
+            <strong>{{ student.name | escape }}</strong>
+            <span class="supervision-intern-meta">({{ student.month | escape }} {{ student.year }}){% if student.cosupervisor %} · Co-supervised with {{ student.cosupervisor | escape }}{% endif %}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</section>

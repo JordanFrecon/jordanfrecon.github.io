@@ -64,5 +64,16 @@ and J. Patracone / J. Frecon stay bold. The same renderer is used by the main
 list, related lists and publication detail pages.
 
 Omit `supervised_authors` when there are none; its default is an empty array.
-These IDs provide the associations for later publication and ranking summaries;
-no counts are currently displayed.
+Teaching uses these IDs to compute publication summaries for PhD students and
+postdocs. Each linked publication entry counts once per person, including papers
+with several supervised co-authors. Conference and journal counts include linked
+venue/year highlights; workshop papers, preprints and other listed works remain
+separate. Venue types and rank colors come from the shared registry. Internships
+remain a simple list without publication metrics, even when the same person also
+has a PhD entry.
+
+Counts describe entries listed on this site. Different versions or presentations
+of a work remain separate entries within their respective publication types;
+there is no combined total mixing preprints with published papers. Highlights use
+the publication's `year` and link to its detail page. No counts are maintained by
+hand.
