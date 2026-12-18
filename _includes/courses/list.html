@@ -1,17 +1,11 @@
 <section class="teaching-courses publications-page" aria-labelledby="courses-title">
   <h1 id="courses-title">Courses</h1>
-  <div class="course-list">
+  <ul class="course-list">
     {% for course in site.courses %}
-      <details class="course-item">
-        <summary class="course-toggle">
-          <h2 class="course-name">{{ course.title | escape }}</h2>
-        </summary>
-        <div class="course-content">
-          <p class="course-meta">{{ course.institution | escape }}<br>{{ course.year | escape }} · {{ course.program | escape }}</p>
-          <p class="course-description">{{ course.description | escape }}</p>
-          <a class="course-link no-underline" href="{{ course.url | relative_url }}">Course webpage <span aria-hidden="true">→</span></a>
-        </div>
-      </details>
+      <li class="course-item">
+        <a class="course-link no-underline" href="{{ course.url | relative_url }}">{{ course.title | escape }}</a>
+        {% if course.year %}<span class="course-level">({{ course.year | replace: "Msc", "MSc" | escape }})</span>{% endif %}
+      </li>
     {% endfor %}
-  </div>
+  </ul>
 </section>
