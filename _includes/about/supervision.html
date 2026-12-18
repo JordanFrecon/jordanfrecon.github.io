@@ -12,11 +12,13 @@
         <ul class="supervision-researchers">
           {% for student in researchers %}
             <li class="supervision-researcher" data-student-id="{{ student.id | escape }}" data-supervision-type="{{ researcher_type }}">
-              <header class="supervision-researcher-header">
-                <h3 class="supervision-name">{{ student.name | escape }}</h3>
-                <span class="supervision-period">{{ student.month | remove: "starting: " | escape }} {{ student.year }}</span>
-              </header>
-              {% if student.cosupervisor %}<p class="supervision-cosupervisor">Co-supervised with {{ student.cosupervisor | escape }}</p>{% endif %}
+              <div class="supervision-profile">
+                <header class="supervision-researcher-header">
+                  <h3 class="supervision-name">{{ student.name | escape }}</h3>
+                  <span class="supervision-period">{{ student.month | remove: "starting: " | escape }} {{ student.year }}</span>
+                </header>
+                {% if student.cosupervisor %}<p class="supervision-cosupervisor">Co-supervised with {{ student.cosupervisor | escape }}</p>{% endif %}
+              </div>
               {% include about/student-publications.html student=student %}
             </li>
           {% endfor %}
