@@ -16,7 +16,6 @@
                 <h3 class="supervision-name">{{ student.name | escape }}</h3>
                 <span class="supervision-period">{{ student.month | remove: "starting: " | escape }} {{ student.year }}</span>
               </header>
-              {% if student.title %}<p class="supervision-topic">{{ student.title | escape }}</p>{% endif %}
               {% if student.cosupervisor %}<p class="supervision-cosupervisor">Co-supervised with {{ student.cosupervisor | escape }}</p>{% endif %}
               {% include about/student-publications.html student=student %}
             </li>

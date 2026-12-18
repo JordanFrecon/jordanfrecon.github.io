@@ -12,7 +12,7 @@
 {%- if include.name == "J. Patracone" or include.name == "J. Frecon" -%}
   <strong>{{ include.name | escape }}</strong>
 {%- elsif supervised_student -%}
-  <span class="publication-supervised-author" data-student-id="{{ supervised_student.id | escape }}" title="{{ supervised_student.name | escape }} — supervised or co-supervised author">{{ include.name | escape }}<span class="sr-only"> (supervised or co-supervised author)</span></span>
+  <span class="publication-supervised-author" data-student-id="{{ supervised_student.id | escape }}">{{ include.name | escape }}<span class="sr-only"> (supervised or co-supervised author)</span></span>
 {%- else -%}
   {{- include.name | escape -}}
 {%- endif -%}

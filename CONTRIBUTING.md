@@ -58,7 +58,7 @@ Each student record has `author_names` for the exact abbreviated or alternative
 spellings used in publication author lists; its full `name` also matches.
 
 Only authors explicitly listed in `supervised_authors` and matching a student
-name or alias receive a dotted underline. Their tooltip and screen-reader text
+name or alias receive a dotted underline. A short note and screen-reader text
 explain the supervision relationship. Other co-authors keep their usual styling,
 and J. Patracone / J. Frecon stay bold. The same renderer is used by the main
 list, related lists and publication detail pages.
