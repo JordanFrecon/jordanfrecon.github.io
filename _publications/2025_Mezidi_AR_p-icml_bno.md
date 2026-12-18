@@ -7,6 +7,9 @@ year: 2025
 doi:
 image: True
 type: conference
+grants:
+  - 2023_unikpiml
+  - 2024_unikpiml
 project: physics
 ---
 

@@ -5,6 +5,9 @@ authors: A.-R. Mezidi, R. Emonet, J. Patracone, A. Habrard, M. Pontil, S. Salzo 
 publication: Conférence sur l'Apprentissage Automatique (CAp)
 year: 2024
 type: workshop
+grants:
+  - 2023_unikpiml
+  - 2024_unikpiml
 project: physics
 ---
 

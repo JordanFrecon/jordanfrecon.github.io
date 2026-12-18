@@ -5,6 +5,9 @@ authors: A.-R. Mezidi, R. Emonet, J. Patracone, A. Habrard, S. Salzo and M. Sebb
 publication: Workshop - Fondements Mathématiques de l'IA 
 year: 2024
 type: workshop
+grants:
+  - 2023_unikpiml
+  - 2024_unikpiml
 project: physics
 ---
 

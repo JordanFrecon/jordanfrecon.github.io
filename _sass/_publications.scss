@@ -45,7 +45,8 @@
 .toggleCheckbox ~ .hcentered .toggleContainer div:last-child  { color: white; }
 
 /* ===== Publications content block ===== */
-#toggleText {
+#toggleText,
+.grant-publications {
   .byYear,
   .byType {
     /* font-size: 20px; */

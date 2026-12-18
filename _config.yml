@@ -100,6 +100,12 @@ analytics:
 
 ### Defaults for collections ###
 defaults:
+  # Grant references use filenames in _grants without the .md extension.
+  - scope:
+      path: ""
+      type: "publications"
+    values:
+      grants: []
   - scope:
       path: ""
       type: "projects"

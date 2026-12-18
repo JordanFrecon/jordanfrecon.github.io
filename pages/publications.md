@@ -24,38 +24,7 @@ weight: 5
 
 <div class="byYear">
 
-{% assign sorted = publications | sort: 'year' | reverse %}
-{% assign by_year = sorted | group_by: 'year' %}
-
-{% for group in by_year %}
-  <h2><b>{{ group.name }}</b></h2>
-  <ol>
-    {% for publication in group.items %}
-      <li>
-        <div class="publication-item">
-          <div class="publication-title">{{ publication.title }}</div>
-          <div class="publication-authors">{{ publication.authors }}</div>
-          <div class="publication-info">
-            <i>{{ publication.publication }}</i>, {{ publication.year }}
-          </div>
-        </div>
-        <div class="publication-links">
-          <a href="{{ publication.url }}"><i class="fas fa-link"></i> Article Page</a>
-          {% if publication.type == 'preprint' %}
-            {% unless publication.nopdf %}
-              &nbsp;&nbsp;<a href="/download/{{ publication.slug }}.pdf"><i class="far fa-file-pdf"></i> PDF</a>
-            {% endunless %}
-            {% unless publication.nobib %}
-              &nbsp;&nbsp;<a href="#" onClick="ShowAndHide('{{ publication.slug }}');event.preventDefault()">
-                <i class="fas fa-quote-left"></i> BibTeX
-              </a>
-            {% endunless %}
-          {% endif %}
-        </div>
-      </li>
-    {% endfor %}
-  </ol>
-{% endfor %}
+{% include publications/list.html publications=publications id_prefix="by-year" show_downloads=false %}
 
 
 

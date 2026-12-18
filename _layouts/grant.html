@@ -59,5 +59,14 @@ layout: default
     </section>
   {% endif %}
 
+  {% assign grant_id = page.path | split: "/" | last | remove: ".md" %}
+  {% assign grant_publications = site.publications | where_exp: "publication", "publication.grants contains grant_id" %}
+  {% if grant_publications.size > 0 %}
+    <section class="grant-publications" aria-labelledby="publications">
+      <h2 id="publications">Publications</h2>
+      {% include publications/list.html publications=grant_publications heading_tag="h3" id_prefix="grant" show_downloads=true %}
+    </section>
+  {% endif %}
+
 </main>
 

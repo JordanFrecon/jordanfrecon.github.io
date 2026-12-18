@@ -1,0 +1,49 @@
+{% assign publication_groups = include.publications | sort: "year" | reverse | group_by: "year" %}
+{% assign publication_heading = include.heading_tag | default: "h2" %}
+{% for group in publication_groups %}
+  <{{ publication_heading }}><b>{{ group.name }}</b></{{ publication_heading }}>
+  <ol>
+    {% for publication in group.items %}
+      <li>
+        <div class="publication-item">
+          <div class="publication-title">{{ publication.title }}</div>
+          <div class="publication-authors">{{ publication.authors }}</div>
+          <div class="publication-info">
+            <i>{{ publication.publication }}</i>, {{ publication.year }}
+          </div>
+        </div>
+        {% assign publication_show_bib = false %}
+        <div class="publication-links">
+          <a href="{{ publication.url | relative_url }}"><i class="fas fa-link"></i> Article Page</a>
+          {% if publication.type != "unpublished" %}
+            {% if include.show_downloads or publication.type == "preprint" %}
+              {% capture publication_pdf_path %}/download/{{ publication.slug }}.pdf{% endcapture %}
+              {% capture publication_bib_path %}/download/{{ publication.slug }}.txt{% endcapture %}
+              {% assign publication_pdf = site.static_files | where: "path", publication_pdf_path | first %}
+              {% assign publication_bib = site.static_files | where: "path", publication_bib_path | first %}
+              {% if publication_pdf and publication.nopdf != true %}
+                &nbsp;&nbsp;<a href="{{ publication_pdf_path | relative_url }}"><i class="far fa-file-pdf"></i> PDF</a>
+              {% endif %}
+              {% if publication_bib and publication.nobib != true %}
+                {% assign publication_show_bib = true %}
+                {% capture publication_bib_id %}{{ include.id_prefix | default: "publication" }}-{{ publication.slug }}{% endcapture %}
+                &nbsp;&nbsp;<a href="#{{ publication_bib_id }}" onclick="ShowAndHide('{{ publication_bib_id }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>
+              {% endif %}
+              {% if publication.spotlight %}
+                &nbsp;&nbsp;<a href="{{ publication.spotlight }}"><i class="fas fa-video"></i> Spotlight</a>
+              {% endif %}
+              {% if publication.toolbox %}
+                &nbsp;&nbsp;<a href="{{ publication.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        </div>
+        {% if publication_show_bib %}
+          <div class="answer" id="{{ publication_bib_id }}" style="display:none;">
+            <iframe src="{{ publication_bib_path | relative_url }}" title="BibTeX for {{ publication.title | escape }}" width="100%" frameborder="0"></iframe>
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+{% endfor %}
