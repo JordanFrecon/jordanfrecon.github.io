@@ -1,17 +1,17 @@
 {%- assign items = list_items | strip | newline_to_br | split: '<br />' -%}
 
-<div class="list-group my-3">
+<div class="list-group my-3 course-materials">
 
   {%- if include.title -%}
-    <a class="list-group-item active disabled text-white">{{ include.title }}</a>
+    <div class="list-group-item course-materials-title">{{ include.title }}</div>
   {%- endif -%}
 
   {% for item in items %}
     {%- if include.type == "toc" -%}
-      <a class="list-group-item list-group-item-action" href="#{{ item | slugify }}">{{ item }}</a>
+      <a class="list-group-item list-group-item-action" href="#{{ item | slugify }}"><span class="course-material-label">{{ item }}</span><span class="course-material-arrow" aria-hidden="true">→</span></a>
     {%- else -%}
       {%- assign item_object = item | split: ',' -%}
-      <a class="list-group-item list-group-item-action" href="{{ item_object[1] }}">{{ item_object[0] }}</a>
+      <a class="list-group-item list-group-item-action" href="{{ item_object[1] | strip }}"><span class="course-material-label">{{ item_object[0] }}</span><span class="course-material-arrow" aria-hidden="true">→</span></a>
     {%- endif -%}
   {% endfor %}
 
