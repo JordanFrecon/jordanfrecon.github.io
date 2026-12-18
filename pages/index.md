@@ -5,32 +5,46 @@ permalink: /
 
 {% include landing.html %}
 
-<div class="newstitle"> Latest News:</div>
-{% assign news_list = site.news | sort: "date" | reverse %}
+<div class="home-updates publications-page col-lg-10 mx-auto">
+  <section class="home-news" aria-labelledby="home-news-title">
+    <h2 class="home-section-title" id="home-news-title">Latest News</h2>
+    {% assign news_list = site.news | sort: "date" | reverse %}
+    <ul class="home-news-list">
+      {% for news in news_list limit:5 %}
+        <li class="home-news-item">
+          <time class="home-news-date" datetime="{{ news.date | date: '%Y-%m-%d' }}">{{ news.date | date: '%-d %b %Y' }}</time>
+          <div class="home-news-text">{{ news.info }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
 
-<ul>
-{% assign news_counter = 0 %}
-{% for news in news_list %}
- {% if news_counter < 5 %}
-  <li><b>{{ news.date | date: '%-d %B, %Y'}}:</b> {{ news.info }}</li>
-  {% assign news_counter = news_counter | plus: 1 %}
- {% endif %}
-{% endfor %}
-</ul>
+  <section class="home-positions" aria-labelledby="home-positions-title">
+    <h2 class="home-section-title" id="home-positions-title">Open positions</h2>
+    <ul class="home-position-list">
+      <li>
+        <span class="home-position-type">Internship</span>
+        <div><strong>Learning Hybrid black-box AI models</strong> <a href="{{ '/download/internship/2027-internship-InriaLabHC-HybridAI.pdf' | relative_url }}">View offer</a></div>
+      </li>
+      <li>
+        <span class="home-position-type">Postdoc</span>
+        <div><strong>Optimization and physics-informed machine learning</strong> <a href="mailto:{{ site.author.email }}">Contact me</a></div>
+      </li>
+      <li>
+        <span class="home-position-type">Postdoc</span>
+        <div><strong>MSCA Fellowships</strong> <a href="https://www.inria.fr/sites/default/files/2026-02/Inria_hosting_offers_2026-Artificial_intelligence.pdf">View offer 5</a></div>
+      </li>
+      <li>
+        <span class="home-position-type">Inria CR/ISFP</span>
+        <div><strong>Full time research position in our MALICE Inria project-team</strong> <a href="https://labhc-malice.github.io/">View offer</a></div>
+      </li>
+    </ul>
+    <p class="home-applicant-note"><strong>Note to applicants:</strong> Please take the time to write a personal email explaining your interest in my research. Generic, AI-generated emails will not receive a response.</p>
+  </section>
 
-<div class="danger-box-titled">
-<span class="title">Open positions</span>
-<ul>
-<li>Internship: <em>Learning Hybrid black-box AI models </em> (see <a href="/download/internship/2027-internship-InriaLabHC-HybridAI.pdf">offer</a>)</li>
-<li>Postdoc: <em>Optimization and physics-informed machine learning </em> (contact me)</li>
-<li>Postdoc: <em>MSCA Fellowships </em> (see <a href="https://www.inria.fr/sites/default/files/2026-02/Inria_hosting_offers_2026-Artificial_intelligence.pdf">offer 5</a>)</li>
-<li>Inria CR/ISFP: <em>Full time research position in our MALICE Inria project-team</em> (<a href="https://labhc-malice.github.io/">offer</a>)</li>
-</ul>
-<p><strong>Note to applicants:</strong> Please take the time to write a personal email explaining your interest in my research. Generic, AI-generated emails will not receive a response.</p>
-</div>
-
-<div class="logos">
-  <img src="{{ '/images/logos/inria.png' | relative_url }}" alt="Inria logo">
-  <img src="{{ '/images/logos/labhc.png' | relative_url }}" alt="LabHC logo">
+  <div class="logos">
+    <img src="{{ '/images/logos/inria.png' | relative_url }}" alt="Inria logo">
+    <img src="{{ '/images/logos/labhc.png' | relative_url }}" alt="LabHC logo">
+  </div>
 </div>
 
