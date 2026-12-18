@@ -6,17 +6,14 @@ permalink: /
 {% include landing.html %}
 
 <div class="home-updates publications-page col-lg-10 mx-auto">
-  <section class="home-news" aria-labelledby="home-news-title">
+  <section class="home-news news-feed" aria-labelledby="home-news-title">
     <h2 class="home-section-title" id="home-news-title">Latest News</h2>
     {% assign news_list = site.news | sort: "date" | reverse %}
-    <ul class="home-news-list">
-      {% for news in news_list limit:5 %}
-        <li class="home-news-item">
-          <time class="home-news-date" datetime="{{ news.date | date: '%Y-%m-%d' }}">{{ news.date | date: '%-d %b %Y' }}</time>
-          <div class="home-news-text">{{ news.info }}</div>
-        </li>
-      {% endfor %}
-    </ul>
+    {% assign latest_news = news_list | slice: 0, 5 %}
+    {% include news/list.html news=latest_news %}
+    {% if news_list.size > 5 %}
+      <p class="news-archive-link"><a href="{{ '/news/' | relative_url }}">See older news <span aria-hidden="true">→</span></a></p>
+    {% endif %}
   </section>
 
   <section class="home-positions" aria-labelledby="home-positions-title">

@@ -1,0 +1,8 @@
+<ul class="news-list">
+  {% for news in include.news %}
+    <li class="news-item">
+      <time class="news-date" datetime="{{ news.date | date: '%Y-%m-%d' }}">{{ news.date | date: '%-d %b %Y' }}</time>
+      <div class="news-text">{{ news.info }}</div>
+    </li>
+  {% endfor %}
+</ul>
