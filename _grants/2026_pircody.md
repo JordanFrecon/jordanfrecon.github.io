@@ -1,6 +1,7 @@
 ---
 layout: grant
-title: PIRCoDy
+title: PIRCoDY
+subtitle: "Physics-Informed physical Reservoir Computing for Dynamical system"
 funder: FIL
 logo: /images/logos/fil.png
 role: Partner

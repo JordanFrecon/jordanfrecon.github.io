@@ -1,6 +1,7 @@
 ---
 layout: grant
 title: DeepSpline
+subtitle: "Deep Learning with Spline Functions: Representer Theorems in Banach Spaces and Regularization"
 funder: FIL
 logo: /images/logos/fil.png
 role: Co-PI

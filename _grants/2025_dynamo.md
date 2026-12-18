@@ -1,6 +1,7 @@
 ---
 layout: grant
 title: DYNAMO
+subtitle: "DYNamical systems, Analysis, and Machine learning for self-Organization of matter"
 funder: Inria Associate Team
 logo: /images/logos/inria.png
 role: PI

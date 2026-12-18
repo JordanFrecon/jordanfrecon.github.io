@@ -1,6 +1,7 @@
 ---
 layout: grant
 title: PROXIMA
+subtitle: "Unfolded Proximal Neural Operators for Inverse Problems in Imaging"
 funder: EUR Manutech-SLEIGHT
 logo: /images/logos/eur.png
 role: Co-PI
