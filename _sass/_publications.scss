@@ -125,7 +125,6 @@
     gap: .5rem 1rem;
     margin-top: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--pub-border);
     font-size: .76rem;
     color: var(--pub-muted);
 
@@ -145,6 +144,8 @@
 
   .publication-year-heading {
     margin: 1rem 0 0;
+    padding-top: .75rem;
+    border-top: 1px solid var(--pub-border);
     color: var(--pub-muted);
     font-size: 1.5rem;
     font-weight: 400;
@@ -164,7 +165,6 @@
     align-items: start;
     gap: 20px;
     padding: 1.15rem 0;
-    border-bottom: 1px solid var(--pub-border);
   }
 
   .publication-row--with-thumbnail {
