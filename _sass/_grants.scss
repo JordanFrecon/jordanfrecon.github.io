@@ -91,13 +91,6 @@ a.grant-card:focus-visible{
   object-fit:contain;
 }
 
-.grant-heading{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:6px 18px;
-}
-
 .grant-title{
   margin:0;
   font-size:1.08rem;
@@ -105,17 +98,21 @@ a.grant-card:focus-visible{
   line-height:1.4;
 }
 
-.grant-summary{
+.grant-footer{
   display:flex;
+  align-items:baseline;
+  justify-content:space-between;
   flex-wrap:wrap;
-  flex-shrink:0;
   gap:4px 14px;
+  padding:7px 18px;
+  border-top:1px solid var(--grant-border);
   color:var(--grant-muted);
   font-size:.78rem;
   line-height:1.5;
 }
 
 .grant-amount{
+  margin-left:auto;
   font-weight:600;
   color:var(--grant-text);
 }
@@ -215,9 +212,8 @@ a.grant-card:focus-visible{
     max-height:38px;
   }
 
-  .grant-heading{
-    flex-direction:column;
-    gap:4px;
+  .grant-footer{
+    padding:7px 14px;
   }
 
   .grant-title{

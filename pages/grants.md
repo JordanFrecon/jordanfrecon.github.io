@@ -39,13 +39,7 @@ weight: 3
       {% endif %}
 
       <div class="grant-content">
-        <div class="grant-heading">
-          <h3 class="grant-title">{{ g.title }}</h3>
-          <div class="grant-summary">
-            <span>{{ g.start }}{% if g.end %}–{{ g.end }}{% endif %}</span>
-            {% if g.amount %}<span class="grant-amount">{{ g.amount }}</span>{% endif %}
-          </div>
-        </div>
+        <h3 class="grant-title">{{ g.title }}</h3>
 
         {% if g.subtitle %}<p class="grant-subtitle">{{ g.subtitle }}</p>{% endif %}
 
@@ -74,6 +68,10 @@ weight: 3
 
         {% if g.description %}<p class="grant-desc">{{ g.description | escape }}</p>{% endif %}
       </div>
+    </div>
+    <div class="grant-footer">
+      <span>{{ g.start }}{% if g.end %}–{{ g.end }}{% endif %}</span>
+      {% if g.amount %}<span class="grant-amount">{{ g.amount }}</span>{% endif %}
     </div>
   </a>
 
