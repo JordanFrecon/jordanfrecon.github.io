@@ -5,190 +5,48 @@ permalink: /publications/
 weight: 5
 ---
 
-> Ad blockers may prevent the display of publications
-
 {% assign publications = site.publications | sort: "year" | reverse %}
+{% assign publication_years = publications | group_by: "year" %}
+{% assign publication_types = "preprint,conference,journal,workshop,thesis,unpublished" | split: "," %}
 
+<div class="publications-page" data-publication-catalog>
+  <header class="publications-header">
+    <h1 class="publications-title">Publications</h1>
+    <p class="publications-intro">Research in machine learning, optimization and signal processing.</p>
+  </header>
 
-<div>
-<input type="checkbox" id="toggle" class="toggleCheckbox" />
-<div class="hcentered">
-<label for="toggle" class="toggleContainer">
-  <div>By Year</div>   
-  <div>By Type</div>
-</label>
+  <div class="publications-controls">
+    <label class="publication-search-label" for="publication-search">Search publications</label>
+    <input class="publication-search" id="publication-search" type="search" placeholder="Search by title, author, venue or year…" autocomplete="off" aria-controls="publication-results">
+    <div class="publication-filters" role="group" aria-label="Filter by publication type">
+      <button class="publication-filter" type="button" data-publication-type="all" aria-pressed="true" aria-controls="publication-results">All</button>
+      {% for type in publication_types %}
+        {% assign type_publications = publications | where: "type", type %}
+        {% if type_publications.size > 0 %}
+          <button class="publication-filter" type="button" data-publication-type="{{ type }}" aria-pressed="false" aria-controls="publication-results">{% case type %}{% when "preprint" %}Preprints{% when "conference" %}Conferences{% when "journal" %}Journals{% when "workshop" %}Workshops{% when "thesis" %}Thesis{% when "unpublished" %}Upcoming{% endcase %}</button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="publications-status">
+    <p data-publication-count role="status" aria-live="polite" aria-atomic="true">{{ publications.size }} publications</p>
+    <button class="publication-reset" type="button" data-publication-reset hidden>Reset filters</button>
+  </div>
+
+  <div id="publication-results">
+    {% for group in publication_years %}
+      <section class="publication-year" data-publication-year aria-labelledby="publication-year-{{ group.name }}">
+        <h2 class="publication-year-heading" id="publication-year-{{ group.name }}">{{ group.name }}</h2>
+        <ol class="publication-rows">
+          {% for publication in group.items %}
+            {% include publications/catalog-item.html publication=publication %}
+          {% endfor %}
+        </ol>
+      </section>
+    {% endfor %}
+    <p class="publications-empty" data-publication-empty hidden>No publications match your search. Try another term or reset the filters.</p>
+  </div>
 </div>
 
-
-<div id="toggleText">
-
-<div class="byYear">
-
-{% include publications/list.html publications=publications id_prefix="by-year" show_downloads=false %}
-
-
-
-</div>
-
-
-<div class="byType">
-
-<h2><b>Upcoming</b></h2>
-<ol>
-{% for publication in publications %}
- {% if publication.type == 'unpublished' or publication.type == 'preprint' %}
- <li>
- <div class="publication-item">
-   <div class="publication-title">
-     {{ publication.title }}
-   </div>
-   <div class="publication-authors">
-     {{ publication.authors }}
-   </div>
-   <div class="publication-info">
-	 <i>{{ publication.publication }}</i>, {{ publication.year}}
-   </div>
- </div>
- <div class="publication-links">
-   <a href="{{publication.url}}"><i class="fas fa-link"></i> Article Page</a>{% if publication.type == 'preprint' %}&nbsp;&nbsp;
-   {% if publication.nopdf == False %}
-   <a href="/download/{{ publication.slug}}.pdf"><i class="far fa-file-pdf"></i> PDF</a>&nbsp;&nbsp;
-   {% endif %}
-   {% if publication.nobib == False %}
-   <a href="#" onClick="ShowAndHide('{{ publication.slug }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>{% endif %}
-   {% endif %}
- </div>
- </li>
- {% endif %}
-{% endfor %}
-</ol>
-
-
-
-<h2><b>International Conferences</b></h2>
-<ol>
-{% for publication in publications %}
- {% if publication.type == 'conference' %}
- <li>
- <div class="publication-item">
-   <div class="publication-title">
-     {{ publication.title }}
-   </div>
-   <div class="publication-authors">
-     {{ publication.authors }}
-   </div>
-   <div class="publication-info">
-	 <i>{{ publication.publication }}</i>, {{ publication.year}}
-   </div>
- </div>
- <div class="publication-links">
-   <a href="{{publication.url}}"><i class="fas fa-link"></i> Article Page</a>&nbsp;&nbsp;
-   <a href="/download/{{ publication.slug}}.pdf"><i class="far fa-file-pdf"></i> PDF</a>&nbsp;&nbsp;
-   <a href="javascript:void(0)" onClick="ShowAndHide('{{ publication.slug }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>&nbsp;&nbsp;
-   {% if publication.spotlight %}
-   <a href="{{ publication.spotlight }}"><i class="fas fa-video"></i> Spotlight</a>&nbsp;&nbsp;
-   {% endif %}
-   {% if publication.toolbox %}
-   <a href="{{ publication.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>&nbsp;&nbsp;
-   {% endif %}
- </div>
- <div class="answer" id="{{ publication.slug }}"><p><iframe src="/download/{{ publication.slug}}.txt" scrolling='yes' width="100%" frameborder='0'></iframe></p></div>
- </li>
- {% endif %}
-{% endfor %}
-</ol>
-
-<h2><b>International Journals</b></h2>
-<ol>
-{% for publication in publications %}
- {% if publication.type == 'journal' %}
- <li>
- <div class="publication-item">
-   <div class="publication-title">
-     {{ publication.title }}
-   </div>
-   <div class="publication-authors">
-     {{ publication.authors }}
-   </div>
-   <div class="publication-info">
-	 <i>{{ publication.publication }}</i>, {{ publication.year}}
-   </div>
- </div>
- <div class="publication-links">
-   <a href="{{publication.url}}"><i class="fas fa-link"></i> Article Page</a>&nbsp;&nbsp;
-   <a href="/download/{{ publication.slug}}.pdf"><i class="far fa-file-pdf"></i> PDF</a>&nbsp;&nbsp;
-   <a href="javascript:void(0)" onClick="ShowAndHide('{{ publication.slug }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>&nbsp;&nbsp;
-   {% if publication.toolbox %}
-   <a href="{{ publication.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>&nbsp;&nbsp;
-   {% endif %}
- </div>
- <div class="answer" id="{{ publication.slug }}"><p><iframe src="/download/{{ publication.slug}}.txt" scrolling='yes' width="100%" frameborder='0'></iframe></p></div>
- </li>
- {% endif %}
-{% endfor %}
-</ol>
-
-<h2><b>Workshops and National Conferences</b></h2>
-<ol>
-{% for publication in publications %}
- {% if publication.type == 'workshop' %}
- <li>
- <div class="publication-item">
-   <div class="publication-title">
-     {{ publication.title }}
-   </div>
-   <div class="publication-authors">
-     {{ publication.authors }}
-   </div>
-   <div class="publication-info">
-	 <i>{{ publication.publication }}</i>, {{ publication.year}}
-   </div>
- </div>
- <div class="publication-links">
-   <a href="{{publication.url}}"><i class="fas fa-link"></i> Article Page</a>&nbsp;&nbsp;
-   <a href="/download/{{ publication.slug}}.pdf"><i class="far fa-file-pdf"></i> PDF</a>&nbsp;&nbsp;
-   {% if publication.nobib == False %}
-   <a href="javascript:void(0)" onClick="ShowAndHide('{{ publication.slug }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>&nbsp;&nbsp;
-   {% endif %}
-   {% if publication.toolbox %}
-   <a href="{{ publication.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>&nbsp;&nbsp;
-   {% endif %}
- </div>
- <div class="answer" id="{{ publication.slug }}"><p><iframe src="/download/{{ publication.slug}}.txt" scrolling='yes' width="100%" frameborder='0'></iframe></p></div>
- </li>
- {% endif %}
-{% endfor %}
-</ol>
-
-<h2><b>Thesis</b></h2>
-<ol>
-{% for publication in publications %}
- {% if publication.type == 'thesis' %}
- <li>
- <div class="publication-item">
-   <div class="publication-title">
-     {{ publication.title }}
-   </div>
-   <div class="publication-authors">
-     {{ publication.authors }}
-   </div>
-   <div class="publication-info">
-	 <i>{{ publication.publication }}</i>, {{ publication.year}}
-   </div>
- </div>
- <div class="publication-links">
-   <a href="{{publication.url}}"><i class="fas fa-link"></i> Article Page</a>&nbsp;&nbsp;
-   <a href="/download/{{ publication.slug}}.pdf"><i class="far fa-file-pdf"></i> PDF</a>&nbsp;&nbsp;
-   <a href="javascript:void(0)" onClick="ShowAndHide('{{ publication.slug }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>&nbsp;&nbsp;
-   {% if publication.toolbox %}
-   <a href="{{ publication.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>&nbsp;&nbsp;
-   {% endif %}
- </div>
- <div class="answer" id="{{ publication.slug }}"><p><iframe src="/download/{{ publication.slug}}.txt" scrolling='yes' width="100%" frameborder='0'></iframe></p></div>
- </li>
- {% endif %}
-{% endfor %}
-</ol>
-
-</div>
-</div>
+<script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>

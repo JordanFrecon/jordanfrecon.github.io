@@ -1,0 +1,77 @@
+(() => {
+  const normalize = (text) => text.normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  document.querySelectorAll("[data-publication-catalog]").forEach((catalog) => {
+    const search = catalog.querySelector(".publication-search");
+    const filters = [...catalog.querySelectorAll("[data-publication-type]")];
+    const rows = [...catalog.querySelectorAll("[data-publication-row]")];
+    const years = [...catalog.querySelectorAll("[data-publication-year]")];
+    const count = catalog.querySelector("[data-publication-count]");
+    const empty = catalog.querySelector("[data-publication-empty]");
+    const reset = catalog.querySelector("[data-publication-reset]");
+    const index = new Map(rows.map((row) => [row, normalize(row.dataset.search)]));
+    let activeType = "all";
+
+    const update = () => {
+      const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      let matches = 0;
+      rows.forEach((row) => {
+        const visible = (activeType === "all" || row.dataset.type === activeType)
+          && terms.every((term) => index.get(row).includes(term));
+        row.hidden = !visible;
+        if (visible) matches += 1;
+      });
+      years.forEach((year) => {
+        year.hidden = ![...year.querySelectorAll("[data-publication-row]")]
+          .some((row) => !row.hidden);
+      });
+      filters.forEach((filter) => {
+        filter.setAttribute("aria-pressed", String(filter.dataset.publicationType === activeType));
+      });
+      const filtered = terms.length > 0 || activeType !== "all";
+      count.textContent = filtered
+        ? `${matches} of ${rows.length} publications`
+        : `${rows.length} publications`;
+      empty.hidden = matches !== 0;
+      reset.hidden = !filtered;
+    };
+
+    const loadCitation = async (panel) => {
+      if (!panel.dataset.citationUrl || panel.dataset.citationLoaded) return;
+      panel.dataset.citationLoaded = "loading";
+      try {
+        const response = await fetch(panel.dataset.citationUrl);
+        if (!response.ok) throw new Error("Citation unavailable");
+        panel.querySelector("code").textContent = await response.text();
+        panel.dataset.citationLoaded = "true";
+      } catch {
+        panel.querySelector("code").textContent = "Could not load the citation. Use the download link below.";
+        delete panel.dataset.citationLoaded;
+      }
+    };
+
+    search.addEventListener("input", update);
+    catalog.addEventListener("click", (event) => {
+      const filter = event.target.closest("[data-publication-type]");
+      if (filter) {
+        activeType = filter.dataset.publicationType;
+        update();
+      }
+      if (event.target.closest("[data-publication-reset]")) {
+        search.value = "";
+        activeType = "all";
+        update();
+        search.focus();
+      }
+      const toggle = event.target.closest("[data-publication-toggle]");
+      if (toggle) {
+        const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) loadCitation(panel);
+      }
+    });
+    update();
+  });
+})();

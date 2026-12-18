@@ -1,0 +1,58 @@
+{% assign publication = include.publication %}
+{% capture thumbnail_path %}/images/publications/{{ publication.slug }}.png{% endcapture %}
+{% assign thumbnail = site.static_files | where: "path", thumbnail_path | first %}
+{% capture pdf_path %}/download/{{ publication.slug }}.pdf{% endcapture %}
+{% capture bib_path %}/download/{{ publication.slug }}.txt{% endcapture %}
+{% assign pdf_file = site.static_files | where: "path", pdf_path | first %}
+{% assign bib_file = site.static_files | where: "path", bib_path | first %}
+{% assign abstract = publication.content | strip_html | strip %}
+{% capture search_text %}{{ publication.title }} {{ publication.authors }} {{ publication.publication }} {{ publication.year }}{% endcapture %}
+{% capture panel_id %}publication-{{ publication.slug }}{% endcapture %}
+
+<li class="publication-row{% if publication.image and thumbnail %} publication-row--with-thumbnail{% endif %}" data-publication-row data-type="{{ publication.type | escape }}" data-search="{{ search_text | strip_newlines | escape }}">
+  {% if publication.image and thumbnail %}
+    <a class="publication-thumbnail no-underline" href="{{ publication.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ thumbnail_path | relative_url }}" alt="" loading="lazy" width="128" height="88">
+    </a>
+  {% endif %}
+  <div class="publication-row-body">
+    <h3 class="publication-row-title"><a class="no-underline" href="{{ publication.url | relative_url }}">{{ publication.title }}</a></h3>
+    <p class="publication-row-authors">{{ publication.authors | escape | replace: "J. Patracone", "<strong>J. Patracone</strong>" | replace: "J. Frecon", "<strong>J. Frecon</strong>" }}</p>
+    <div class="publication-row-info">
+      <span class="publication-kind">{% case publication.type %}{% when "conference" %}Conference{% when "journal" %}Journal{% when "workshop" %}Workshop{% when "thesis" %}Thesis{% when "preprint" %}Preprint{% else %}Upcoming{% endcase %}</span>
+      {% unless publication.publication == "preprint" %}<span class="publication-venue">{{ publication.publication }}, {{ publication.year }}</span>{% endunless %}
+    </div>
+    <div class="publication-actions">
+      <a class="publication-action no-underline" href="{{ publication.url | relative_url }}">Article</a>
+      {% if publication.type != "unpublished" %}
+        {% if pdf_file and publication.nopdf != true %}
+          <a class="publication-action no-underline" href="{{ pdf_path | relative_url }}">PDF</a>
+        {% endif %}
+        {% if publication.doi %}
+          <a class="publication-action no-underline" href="https://doi.org/{{ publication.doi }}">DOI</a>
+        {% endif %}
+        {% if publication.toolbox %}
+          <a class="publication-action no-underline" href="{{ publication.toolbox }}">Code</a>
+        {% endif %}
+        {% if publication.spotlight %}
+          <a class="publication-action no-underline" href="{{ publication.spotlight }}">Spotlight</a>
+        {% endif %}
+        {% if bib_file and publication.nobib != true %}
+          <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ panel_id }}-bib">BibTeX</button>
+        {% endif %}
+      {% endif %}
+      {% if abstract != "" %}
+        <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ panel_id }}-abstract">Abstract</button>
+      {% endif %}
+    </div>
+    {% if abstract != "" %}
+      <div class="publication-panel publication-abstract" id="{{ panel_id }}-abstract" hidden>{{ publication.content | markdownify }}</div>
+    {% endif %}
+    {% if publication.type != "unpublished" and bib_file and publication.nobib != true %}
+      <div class="publication-panel" id="{{ panel_id }}-bib" data-citation-url="{{ bib_path | relative_url }}" hidden>
+        <pre tabindex="0"><code>Loading citation…</code></pre>
+        <a class="publication-citation-download no-underline" href="{{ bib_path | relative_url }}" download>Download BibTeX</a>
+      </div>
+    {% endif %}
+  </div>
+</li>
