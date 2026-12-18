@@ -20,12 +20,12 @@
 
 /* Shared presentation for the catalogue and related-publication lists. */
 .publications-page {
-  --pub-text: #283440;
-  --pub-muted: #596674;
-  --pub-accent: #285d7a;
-  --pub-border: #dde3e9;
-  --pub-surface: #fff;
-  --pub-subtle: #f3f6f8;
+  --pub-text: var(--site-text);
+  --pub-muted: var(--site-muted);
+  --pub-accent: var(--site-accent);
+  --pub-border: var(--site-border);
+  --pub-surface: var(--site-surface);
+  --pub-subtle: var(--site-subtle);
   --pub-a-star-bg: #f8eed8;
   --pub-a-star-text: #735017;
   --pub-a-bg: #e9f1f8;
@@ -73,7 +73,7 @@
     padding: .7rem .85rem;
     border: 1px solid var(--pub-border);
     border-radius: 5px;
-    background: var(--pub-surface);
+    background: var(--pub-subtle);
     color: var(--pub-text);
     font: inherit;
     font-size: var(--text-control);
@@ -321,12 +321,6 @@
 }
 
 [data-theme="dark"] .publications-page {
-  --pub-text: #e2e7ec;
-  --pub-muted: #afb9c4;
-  --pub-accent: #9dc9e1;
-  --pub-border: #3a434c;
-  --pub-surface: #17191a;
-  --pub-subtle: #242a30;
   --pub-a-star-bg: #403626;
   --pub-a-star-text: #edd5a1;
   --pub-a-bg: #273b4b;

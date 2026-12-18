@@ -45,23 +45,81 @@
   @include themed(color, $text-black, $text-white);
 }
 
-/* Warm neutrals and a forest-green accent for the newer content sections. */
-.home-updates.publications-page,
-.teaching-courses.publications-page {
-  --pub-text: #302f2b;
-  --pub-muted: #68645c;
-  --pub-accent: #315c4d;
-  --pub-border: #e2ded5;
-  --pub-subtle: #f8f6f1;
+/* Bootstrap is loaded from a CDN, so its primary controls need the palette too. */
+.text-primary { color: var(--site-accent) !important; }
+a.text-primary:hover,
+a.text-primary:focus { color: var(--site-accent-hover) !important; }
+.border-primary { border-color: var(--site-accent) !important; }
+.bg-primary { background-color: var(--site-accent-fill) !important; }
+.badge-primary { background-color: var(--site-accent-fill); }
+
+.btn-link {
+  color: var(--site-accent);
+
+  &:hover,
+  &:focus { color: var(--site-accent-hover); }
 }
 
-[data-theme="dark"] {
-  .home-updates.publications-page,
-  .teaching-courses.publications-page {
-    --pub-text: #e7e5df;
-    --pub-muted: #b7b2a7;
-    --pub-accent: #abcab8;
-    --pub-border: #44433b;
-    --pub-subtle: #262722;
+.btn-primary {
+  color: var(--site-on-accent);
+  background-color: var(--site-accent-fill);
+  border-color: var(--site-accent-fill);
+
+  &:hover,
+  &:focus,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    color: var(--site-on-accent);
+    background-color: var(--site-accent-fill-hover);
+    border-color: var(--site-accent-fill-hover);
+  }
+
+  &:disabled,
+  &.disabled {
+    background-color: var(--site-accent-fill);
+    border-color: var(--site-accent-fill);
+  }
+}
+
+.btn-outline-primary {
+  color: var(--site-accent);
+  border-color: var(--site-accent);
+
+  &:hover,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    color: var(--site-surface);
+    background-color: var(--site-accent);
+    border-color: var(--site-accent);
+  }
+
+  &:disabled,
+  &.disabled { color: var(--site-accent); }
+}
+
+.btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active:focus,
+.btn-primary:not(:disabled):not(.disabled).active:focus,
+.btn-outline-primary:focus,
+.btn-outline-primary:not(:disabled):not(.disabled):active:focus,
+.btn-outline-primary:not(:disabled):not(.disabled).active:focus {
+  box-shadow: 0 0 0 .2rem var(--site-focus);
+}
+
+.form-control,
+.input-group-text {
+  color: var(--site-text);
+  background-color: var(--site-subtle);
+  border-color: var(--site-border);
+}
+
+.form-control {
+  &::placeholder { color: var(--site-muted); opacity: 1; }
+
+  &:focus {
+    color: var(--site-text);
+    background-color: var(--site-subtle);
+    border-color: var(--site-accent);
+    box-shadow: 0 0 0 .2rem var(--site-focus);
   }
 }

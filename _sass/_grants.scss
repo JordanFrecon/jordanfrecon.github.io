@@ -1,12 +1,12 @@
 .grants-intro,
 .grants-section{
-  --grant-surface:#ffffff;
-  --grant-text:#283440;
-  --grant-muted:#56616d;
-  --grant-border:#e1e5e9;
-  --grant-hover-border:#9aa8b5;
-  --grant-badge-bg:#edf2f5;
-  --grant-badge-text:#435866;
+  --grant-surface:var(--site-surface);
+  --grant-text:var(--site-text);
+  --grant-muted:var(--site-muted);
+  --grant-border:var(--site-border);
+  --grant-hover-border:var(--site-accent);
+  --grant-badge-bg:var(--site-subtle);
+  --grant-badge-text:var(--site-muted);
 }
 
 .grants-intro{
@@ -94,7 +94,7 @@ a.grant-card:focus-visible{
 }
 
 a.grant-card:focus-visible{
-  outline:2px solid #587b96;
+  outline:2px solid var(--site-accent);
   outline-offset:3px;
 }
 
@@ -220,13 +220,7 @@ a.grant-card:focus-visible{
 
 [data-theme="dark"] .grants-intro,
 [data-theme="dark"] .grants-section{
-  --grant-surface:#20252a;
-  --grant-text:#e2e7ec;
-  --grant-muted:#b1bac4;
-  --grant-border:#363e46;
-  --grant-hover-border:#7b8d9d;
-  --grant-badge-bg:#303c45;
-  --grant-badge-text:#c1d0da;
+  --grant-surface:var(--site-subtle);
 }
 
 [data-theme="dark"] .grant--lead{

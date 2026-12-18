@@ -1,12 +1,12 @@
 $dark-100: $dark;
-$dark-300: #2c3032;
-$dark-600: #242526;
+$dark-300: #2c2d29;
+$dark-600: #242521;
 $dark-900: #17191a;
 
 [data-theme="dark"] {
   body {
     background-color: $dark-900;
-    color: $text-white;
+    color: var(--site-text);
   }
 
   // Code blocks & Syntax highlighting
@@ -25,17 +25,17 @@ $dark-900: #17191a;
 
   // Inputs
   input {
-    background-color: $dark-300;
-    border-color: $dark-100;
-    color: $dark-900;
+    background-color: var(--site-subtle);
+    border-color: var(--site-border);
+    color: var(--site-text);
 
     &::placeholder {
-      color: rgba($text-white, 0.64);
+      color: var(--site-muted);
     }
 
     &:focus {
-      background-color: $dark-600;
-      color: $text-white;
+      background-color: var(--site-subtle);
+      color: var(--site-text);
     }
   }
 

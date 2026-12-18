@@ -59,7 +59,7 @@
 }
 
 .switch-toggle .btn-holder:hover  {
-  background-color: #007bff;
+  background-color: var(--site-accent-fill);
   color: white;
 }
 
@@ -71,7 +71,7 @@
   }
 
   .tag:hover {
-    background-color: $primary;
+    background-color: var(--site-accent-fill);
     color: white !important;
   }
 
@@ -118,7 +118,7 @@
     text-decoration: none;
 
     &:hover {
-      color: $primary;
+      color: var(--site-accent);
     }
 
     &::after {
@@ -127,7 +127,7 @@
       height: 0.15em;
       margin-top: -0.15em;
       width: 0;
-      background: $primary;
+      background: var(--site-accent);
       transition: width 0.35s;
     }
 
@@ -161,7 +161,7 @@
   }
 
   blockquote {
-    border-left: 0.25em solid $primary;
+    border-left: 0.25em solid var(--site-accent);
     color: $secondary;
     padding: 0 1em;
   }
