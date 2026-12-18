@@ -1,18 +1,15 @@
-/* The compact bibliography on grant detail pages. */
+/* Related bibliographies use the catalogue's title / author / venue scale. */
+.publication-item { line-height: var(--leading-compact); }
+.publication-item .publication-title {
+  font-size: var(--text-item-title);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.publication-authors { font-size: var(--text-secondary); line-height: var(--leading-compact); }
+.publication-info { font-size: var(--text-meta); line-height: var(--leading-compact); }
+.publication-links { font-size: var(--text-label); margin-bottom: 1rem; }
+
 .grant-publications {
-  .publication-item,
-  .publication-title,
-  .publication-authors,
-  .publication-info,
-  .publication-links {
-    font-size: inherit;
-    color: inherit;
-  }
-
-  .publication-item { line-height: 1.5em; }
-  .publication-title { font-weight: bold; }
-  .publication-links { font-size: 75%; margin-bottom: 1em; }
-
   .answer {
     display: none;
     background-color: rgba($primary, 0.8);
@@ -36,15 +33,15 @@
 
   .publications-title {
     margin: 0 0 .45rem;
-    font-size: 2.2rem;
+    font-size: var(--text-title);
     font-weight: 600;
     letter-spacing: -.04em;
   }
 
   .publications-intro {
     margin: 0;
-    font-size: .88rem;
-    line-height: 1.7;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
     color: var(--pub-muted);
   }
 
@@ -53,7 +50,7 @@
   .publication-search-label {
     display: block;
     margin-bottom: .45rem;
-    font-size: .78rem;
+    font-size: var(--text-meta);
     font-weight: 500;
     color: var(--pub-muted);
   }
@@ -69,7 +66,7 @@
     background: var(--pub-surface);
     color: var(--pub-text);
     font: inherit;
-    font-size: .85rem;
+    font-size: var(--text-control);
 
     &::placeholder { color: var(--pub-muted); opacity: 1; }
     &:focus { border-color: var(--pub-accent); }
@@ -108,7 +105,7 @@
 
   .publication-filter {
     padding: .3rem .7rem;
-    font-size: .76rem;
+    font-size: var(--text-filter);
 
     &[aria-pressed="true"] {
       border-color: var(--pub-accent);
@@ -125,7 +122,7 @@
     gap: .5rem 1rem;
     margin-top: 1rem;
     padding-bottom: 1rem;
-    font-size: .76rem;
+    font-size: var(--text-filter);
     color: var(--pub-muted);
 
     p { margin: 0; }
@@ -147,7 +144,7 @@
     padding-top: .75rem;
     border-top: 1px solid var(--pub-border);
     color: var(--pub-muted);
-    font-size: 1.5rem;
+    font-size: var(--text-section);
     font-weight: 400;
     text-align: right;
     letter-spacing: -.03em;
@@ -198,9 +195,10 @@
 
   .publication-row-title {
     margin: 0;
-    font-size: 1rem;
+    font-size: var(--text-item-title);
     font-weight: 600;
     line-height: 1.5;
+    letter-spacing: normal;
 
     a { color: var(--pub-text); }
     a:hover {
@@ -213,8 +211,8 @@
   .publication-row-authors {
     margin: .25rem 0 .35rem;
     color: var(--pub-muted);
-    font-size: .8rem;
-    line-height: 1.6;
+    font-size: var(--text-secondary);
+    line-height: var(--leading-compact);
 
     strong { color: var(--pub-text); font-weight: 600; }
   }
@@ -225,15 +223,15 @@
     flex-wrap: wrap;
     gap: .3rem .55rem;
     color: var(--pub-muted);
-    font-size: .77rem;
-    line-height: 1.6;
+    font-size: var(--text-meta);
+    line-height: var(--leading-compact);
   }
 
   .publication-kind {
     padding: 1px 6px;
     border-radius: 3px;
     background: var(--pub-subtle);
-    font-size: .65rem;
+    font-size: var(--text-badge);
     font-weight: 500;
   }
 
@@ -248,7 +246,7 @@
 
   .publication-action {
     padding: 2px 8px;
-    font-size: .7rem;
+    font-size: var(--text-label);
 
     &[aria-expanded="true"] {
       border-color: var(--pub-accent);
@@ -264,8 +262,8 @@
     border-radius: 0 4px 4px 0;
     background: var(--pub-subtle);
     color: var(--pub-text);
-    font-size: .8rem;
-    line-height: 1.7;
+    font-size: var(--text-secondary);
+    line-height: var(--leading-body);
 
     p { margin: 0; }
     p + p { margin-top: .65rem; }
@@ -278,8 +276,8 @@
       color: inherit;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      font-size: .75rem;
-      line-height: 1.6;
+      font-size: var(--text-code);
+      line-height: var(--leading-compact);
     }
 
     code { color: inherit; }
@@ -293,8 +291,8 @@
     border-radius: 5px;
     background: var(--pub-subtle);
     color: var(--pub-muted);
-    font-size: .85rem;
-    line-height: 1.7;
+    font-size: var(--text-control);
+    line-height: var(--leading-body);
     text-align: center;
   }
 
@@ -318,12 +316,10 @@
 
 @media (max-width: 575px) {
   .publications-page {
-    .publications-title { font-size: 1.9rem; }
-    .publication-filter { padding: .3rem .55rem; font-size: .72rem; }
+    .publication-filter { padding: .3rem .55rem; font-size: var(--text-filter); }
     .publication-row { gap: 12px; padding: 1rem 0; }
     .publication-row--with-thumbnail { grid-template-columns: 72px minmax(0, 1fr); }
     .publication-thumbnail { width: 72px; height: 54px; }
-    .publication-row-title { font-size: .93rem; }
     .publication-panel { padding: .7rem .8rem; }
   }
 }

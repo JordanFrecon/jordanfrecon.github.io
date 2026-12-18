@@ -19,7 +19,7 @@
 }
 
 .nav-item.active {
-  font-weight: bold;
+  font-weight: 600;
 
   &::after {
     @extend .link-after;
@@ -28,8 +28,16 @@
 }
 
 .navbar-brand {
-  margin-bottom: -14px;
+  margin-bottom: 0;
+  font-size: var(--text-item-title);
+  font-weight: 600;
+  line-height: 1.5;
   &::after {
     margin-top: -0.25em;
   }
+}
+
+.navbar-nav .nav-link {
+  font-size: var(--text-control);
+  line-height: 1.5;
 }

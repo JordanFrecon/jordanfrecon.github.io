@@ -11,13 +11,27 @@
 
 .grants-intro{
   margin:1.75rem 0 0;
-  font-size:.95rem;
-  line-height:1.9;
+  font-size:var(--text-body);
+  line-height:var(--leading-body);
+}
+
+.grant-page-subtitle{
+  margin-top:.5rem;
+  font-size:var(--text-body);
+  line-height:var(--leading-body);
+  opacity:.8;
+}
+
+.grant-page-meta{
+  list-style:none;
+  padding:0;
+  font-size:var(--text-secondary);
+  line-height:var(--leading-compact);
 }
 
 .grants-intro .grant-tag{
   display:inline-block;
-  font-size:.8em;
+  font-size:var(--text-label);
   line-height:1.5;
   white-space:nowrap;
 }
@@ -32,7 +46,7 @@
 
 .post .grants-section-title{
   margin:0;
-  font-size:1.65rem;
+  font-size:var(--text-section);
   font-weight:600;
 }
 
@@ -122,9 +136,10 @@ a.grant-card:focus-visible{
 
 .grant-title{
   margin:0;
-  font-size:1.08rem;
+  font-size:var(--text-item-title);
   font-weight:600;
-  line-height:1.4;
+  line-height:1.5;
+  letter-spacing:normal;
 }
 
 .grant-footer{
@@ -135,7 +150,7 @@ a.grant-card:focus-visible{
   gap:4px 14px;
   padding:7px 18px;
   color:var(--grant-muted);
-  font-size:.78rem;
+  font-size:var(--text-meta);
   line-height:1.5;
 }
 
@@ -147,7 +162,7 @@ a.grant-card:focus-visible{
 
 .grant-subtitle{
   margin:5px 0 0;
-  font-size:.8rem;
+  font-size:var(--text-secondary);
   line-height:1.5;
   color:var(--grant-muted);
 }
@@ -163,7 +178,7 @@ a.grant-card:focus-visible{
   gap:5px 16px;
   margin-top:7px;
   color:var(--grant-muted);
-  font-size:.76rem;
+  font-size:var(--text-meta);
   line-height:1.5;
 }
 
@@ -177,7 +192,7 @@ a.grant-card:focus-visible{
   border-radius:4px;
   background:var(--grant-badge-bg);
   color:var(--grant-badge-text);
-  font-size:.7rem;
+  font-size:var(--text-label);
   font-weight:500;
 }
 
@@ -188,8 +203,8 @@ a.grant-card:focus-visible{
 
 .grant-desc{
   margin:10px 0 0;
-  font-size:.85rem;
-  line-height:1.6;
+  font-size:var(--text-body);
+  line-height:var(--leading-compact);
   color:var(--grant-muted);
 }
 
@@ -245,10 +260,6 @@ a.grant-card:focus-visible{
 
   .grant-footer{
     padding:7px 14px;
-  }
-
-  .grant-title{
-    font-size:1rem;
   }
 }
 

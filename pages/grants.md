@@ -1,4 +1,5 @@
 ---
+layout: page
 title: Grants
 permalink: /grants/
 weight: 3

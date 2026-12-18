@@ -8,14 +8,14 @@ layout: default
     <h1>{{ page.title }}</h1>
 
     {% if page.subtitle %}
-      <p style="font-size:1.1rem; opacity:.8; margin-top:.5rem;">
+      <p class="grant-page-subtitle">
         {{ page.subtitle }}
       </p>
     {% endif %}
   </header>
 
   <section style="margin-bottom: 2rem;">
-    <ul style="list-style:none; padding:0; line-height:1.6;">
+    <ul class="grant-page-meta">
       {% if page.funder %}
         <li><strong>Funder:</strong> {{ page.funder }}</li>
       {% endif %}

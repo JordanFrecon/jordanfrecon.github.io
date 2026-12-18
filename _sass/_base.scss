@@ -3,7 +3,10 @@ html{
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
 }
 
 .badge {
@@ -30,7 +33,7 @@ body {
   display: block;
   text-align: center;
   color: light-grey;
-  font-size: .8rem;
+  font-size: var(--text-secondary);
 }
 
 .answer {

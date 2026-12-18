@@ -20,9 +20,9 @@
     padding: 0px 10px;
     height: 30px;
     vertical-align: middle;
-    font-size: 17px;
+    font-size: var(--text-item-title);
     background: #CD5C5C;
     color: #ffffff;
-    font-weight: bold;
+    font-weight: 600;
     border-radius: 0px 0px 0px 0px;
 }

@@ -9,7 +9,7 @@
   height: 100%;
 
   .card-footer {
-    font-size: 14px;
+    font-size: var(--text-secondary);
     margin: 0 -15px -15px -15px;
     padding: 15px 35px;
   }
@@ -42,7 +42,7 @@
 }
 
 .switch-toggle .btn-holder {
-  font-size: 10px;
+  font-size: var(--text-label);
   display: inline-block;
   text-decoration: none;
   /*background: white;*/
@@ -66,7 +66,7 @@
 .post {
 
   .post-metadata {
-    font-size: 14px;
+    font-size: var(--text-secondary);
     margin-top: -6px;
   }
 
@@ -76,7 +76,7 @@
   }
 
   footer {
-    font-size: 10px;
+    font-size: var(--text-label);
     color: #6c757d;
     text-decoration: underline;
     text-decoration-color: yellow;
@@ -140,9 +140,9 @@
     background: $light;
     border: 1px solid #ddd;
     color: $dark;
-    font-family: monospace;
-    font-size: 14px;
-    line-height: 20px;
+    font-family: var(--font-mono);
+    font-size: var(--text-code);
+    line-height: var(--leading-compact);
     margin-bottom: 1.6em;
     max-width: 100%;
     padding: 1em 1.5em;
