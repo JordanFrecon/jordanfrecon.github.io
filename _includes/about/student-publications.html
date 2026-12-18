@@ -19,6 +19,7 @@
   {% endcase %}
 {% endfor %}
 
+{% if student_papers.size > 0 %}
 <div class="supervision-publications">
   {% if conference_papers.size > 0 %}
     <p class="supervision-publication-summary" data-publication-type="conference" data-publication-count="{{ conference_papers.size }}">
@@ -39,7 +40,5 @@
       {% if other_count > 0 %}{% if workshop_count > 0 or preprint_count > 0 %} · {% endif %}<span data-publication-type="other" data-publication-count="{{ other_count }}">{{ other_count }} other listed {% if other_count == 1 %}work{% else %}works{% endif %}</span>{% endif %}
     </p>
   {% endif %}
-  {% if student_papers.size == 0 %}
-    <p class="supervision-other-publications supervision-publications-empty">0 publications listed</p>
-  {% endif %}
 </div>
+{% endif %}
