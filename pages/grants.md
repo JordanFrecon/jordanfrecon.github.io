@@ -30,14 +30,13 @@ weight: 3
     {%- assign grant_class = "grant--part" -%}
   {%- endif -%}
 
-  <a class="grant-card no-underline {{ grant_class }}" href="{{ g.url | relative_url }}">
+  <a class="grant-card no-underline {{ grant_class }}{% if g.logo %} grant-card--with-logo{% endif %}" href="{{ g.url | relative_url }}">
+    {% if g.logo %}
+      <div class="grant-logo">
+        <img src="{{ g.logo | relative_url }}" alt="{{ g.logo_alt | default: '' | escape }}" loading="lazy">
+      </div>
+    {% endif %}
     <div class="grant-body">
-      {% if g.logo %}
-        <div class="grant-logo">
-          <img src="{{ g.logo | relative_url }}" alt="{{ g.logo_alt | default: '' | escape }}" loading="lazy">
-        </div>
-      {% endif %}
-
       <div class="grant-content">
         <h3 class="grant-title">{{ g.title }}</h3>
 

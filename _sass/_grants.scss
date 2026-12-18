@@ -32,8 +32,10 @@ a.grant-card:visited,
 a.grant-card:hover,
 a.grant-card:focus,
 a.grant-card:active{
-  display:block;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
   min-width:0;
+  overflow:hidden;
   border:1px solid var(--grant-border);
   border-radius:10px;
   background:var(--grant-surface);
@@ -43,6 +45,15 @@ a.grant-card:active{
 
 a.grant-card{
   transition:border-color .15s ease, box-shadow .15s ease;
+}
+
+a.grant-card--with-logo{
+  grid-template-columns:100px minmax(0, 1fr);
+}
+
+.grant-card--with-logo .grant-body,
+.grant-card--with-logo .grant-footer{
+  grid-column:2;
 }
 
 a.grant-card:hover,
@@ -70,13 +81,14 @@ a.grant-card:focus-visible{
 }
 
 .grant-logo{
+  grid-column:1;
+  grid-row:1 / span 2;
   display:flex;
   align-items:center;
   justify-content:center;
-  flex:0 0 76px;
-  height:56px;
-  padding:6px;
-  border-radius:6px;
+  min-width:0;
+  padding:16px;
+  border-right:1px solid var(--grant-border);
   background:#fff;
 }
 
@@ -196,6 +208,10 @@ a.grant-card:focus-visible{
 }
 
 @media (max-width: 575px){
+  a.grant-card--with-logo{
+    grid-template-columns:70px minmax(0, 1fr);
+  }
+
   .grant-body{
     align-items:flex-start;
     gap:12px;
@@ -203,9 +219,7 @@ a.grant-card:focus-visible{
   }
 
   .grant-logo{
-    flex-basis:54px;
-    height:46px;
-    padding:4px;
+    padding:10px;
   }
 
   .grant-card .grant-logo img{
