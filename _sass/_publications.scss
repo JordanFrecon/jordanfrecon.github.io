@@ -1,25 +1,10 @@
-/* Related bibliographies use the catalogue's title / author / venue scale. */
-.publication-item { line-height: var(--leading-compact); }
-.publication-item .publication-title {
-  font-size: var(--text-item-title);
-  font-weight: 600;
-  line-height: 1.5;
-}
+/* Metadata on individual publication pages. */
 .publication-authors { font-size: var(--text-secondary); line-height: var(--leading-compact); }
 .publication-info { font-size: var(--text-meta); line-height: var(--leading-compact); }
-.publication-links { font-size: var(--text-label); margin-bottom: 1rem; }
 
-.grant-publications {
-  .answer {
-    display: none;
-    background-color: rgba($primary, 0.8);
-    padding: 5px;
-    border: 2px solid $primary;
-    border-radius: 10px;
-  }
-}
+.related-publications { margin-top: 2rem; }
 
-/* Publications catalogue, scoped separately from related-paper lists. */
+/* Shared presentation for the catalogue and related-publication lists. */
 .publications-page {
   --pub-text: #283440;
   --pub-muted: #596674;

@@ -62,9 +62,9 @@ layout: default
   {% assign grant_id = page.path | split: "/" | last | remove: ".md" %}
   {% assign grant_publications = site.publications | where_exp: "publication", "publication.grants contains grant_id" %}
   {% if grant_publications.size > 0 %}
-    <section class="grant-publications" aria-labelledby="related-publications">
+    <section class="related-publications" aria-labelledby="related-publications">
       <h2 id="related-publications">Related Publications</h2>
-      {% include publications/list.html publications=grant_publications related=true id_prefix="grant" show_downloads=true %}
+      {% include publications/list.html publications=grant_publications id_prefix="grant" %}
     </section>
   {% endif %}
 

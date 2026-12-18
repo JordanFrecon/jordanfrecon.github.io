@@ -1,61 +1,12 @@
 {% assign publication_list = include.publications | sort: "year" | reverse %}
-{% if include.related %}
-  {% assign publication_groups = publication_list | group_by_exp: "publication", "'related'" %}
-{% else %}
-  {% assign publication_groups = publication_list | group_by: "year" %}
-{% endif %}
-{% assign publication_heading = include.heading_tag | default: "h2" %}
-{% for group in publication_groups %}
-  {% unless include.related %}
-    <{{ publication_heading }}><b>{{ group.name }}</b></{{ publication_heading }}>
-  {% endunless %}
-  <ol>
-    {% for publication in group.items %}
-      <li>
-        <div class="publication-item">
-          {% if include.related %}
-            <div class="publication-authors">{{ publication.authors }},</div>
-            <div class="publication-title">{{ publication.title }},</div>
-            <div class="publication-info">{{ publication.publication }}, {{ publication.year }}.</div>
-          {% else %}
-            <div class="publication-title">{{ publication.title }}</div>
-            <div class="publication-authors">{{ publication.authors }}</div>
-            <div class="publication-info">
-              <i>{{ publication.publication }}</i>, {{ publication.year }}
-            </div>
-          {% endif %}
-        </div>
-        {% assign publication_show_bib = false %}
-        <div class="publication-links">
-          <a href="{{ publication.url | relative_url }}"><i class="fas fa-link"></i> Article Page</a>
-          {% if publication.type != "unpublished" %}
-            {% if include.show_downloads or publication.type == "preprint" %}
-              {% capture article_url %}{% include publications/article-url.html publication=publication %}{% endcapture %}
-              {% capture publication_bib_path %}/download/{{ publication.slug }}.txt{% endcapture %}
-              {% assign publication_bib = site.static_files | where: "path", publication_bib_path | first %}
-              {% if article_url != "" %}
-                &nbsp;&nbsp;<a href="{{ article_url | escape }}"><i class="far fa-file-alt"></i> Article</a>
-              {% endif %}
-              {% if publication_bib and publication.nobib != true %}
-                {% assign publication_show_bib = true %}
-                {% capture publication_bib_id %}{{ include.id_prefix | default: "publication" }}-{{ publication.slug }}{% endcapture %}
-                &nbsp;&nbsp;<a href="#{{ publication_bib_id }}" onclick="ShowAndHide('{{ publication_bib_id }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>
-              {% endif %}
-              {% if publication.spotlight %}
-                &nbsp;&nbsp;<a href="{{ publication.spotlight }}"><i class="fas fa-video"></i> Spotlight</a>
-              {% endif %}
-              {% if publication.toolbox %}
-                &nbsp;&nbsp;<a href="{{ publication.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>
-              {% endif %}
-            {% endif %}
-          {% endif %}
-        </div>
-        {% if publication_show_bib %}
-          <div class="answer" id="{{ publication_bib_id }}" style="display:none;">
-            <iframe src="{{ publication_bib_path | relative_url }}" title="BibTeX for {{ publication.title | escape }}" width="100%" frameborder="0"></iframe>
-          </div>
-        {% endif %}
-      </li>
+{% assign list_id = include.id_prefix | default: "related" %}
+
+<div class="publications-page" data-publication-list>
+  <ol class="publication-rows">
+    {% for publication in publication_list %}
+      {% include publications/catalog-item.html publication=publication id_prefix=list_id show_year=true %}
     {% endfor %}
   </ol>
-{% endfor %}
+</div>
+
+<script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>

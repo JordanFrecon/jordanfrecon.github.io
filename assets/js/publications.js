@@ -2,7 +2,35 @@
   const normalize = (text) => text.normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-  document.querySelectorAll("[data-publication-catalog]").forEach((catalog) => {
+  document.querySelectorAll("[data-publication-catalog], [data-publication-list]").forEach((catalog) => {
+    if (catalog.dataset.publicationsInitialized) return;
+    catalog.dataset.publicationsInitialized = "true";
+    const loadCitation = async (panel) => {
+      if (!panel.dataset.citationUrl || panel.dataset.citationLoaded) return;
+      panel.dataset.citationLoaded = "loading";
+      try {
+        const response = await fetch(panel.dataset.citationUrl);
+        if (!response.ok) throw new Error("Citation unavailable");
+        panel.querySelector("code").textContent = await response.text();
+        panel.dataset.citationLoaded = "true";
+      } catch {
+        panel.querySelector("code").textContent = "Could not load the citation. Use the download link below.";
+        delete panel.dataset.citationLoaded;
+      }
+    };
+
+    // Abstract and BibTeX panels also work in lists without search controls.
+    catalog.addEventListener("click", (event) => {
+      const toggle = event.target.closest("[data-publication-toggle]");
+      if (toggle) {
+        const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) loadCitation(panel);
+      }
+    });
+    if (!catalog.matches("[data-publication-catalog]")) return;
+
     const search = catalog.querySelector(".publication-search");
     const filters = [...catalog.querySelectorAll("[data-publication-type]")];
     const rows = [...catalog.querySelectorAll("[data-publication-row]")];
@@ -37,20 +65,6 @@
       reset.hidden = !filtered;
     };
 
-    const loadCitation = async (panel) => {
-      if (!panel.dataset.citationUrl || panel.dataset.citationLoaded) return;
-      panel.dataset.citationLoaded = "loading";
-      try {
-        const response = await fetch(panel.dataset.citationUrl);
-        if (!response.ok) throw new Error("Citation unavailable");
-        panel.querySelector("code").textContent = await response.text();
-        panel.dataset.citationLoaded = "true";
-      } catch {
-        panel.querySelector("code").textContent = "Could not load the citation. Use the download link below.";
-        delete panel.dataset.citationLoaded;
-      }
-    };
-
     search.addEventListener("input", update);
     catalog.addEventListener("click", (event) => {
       const filter = event.target.closest("[data-publication-type]");
@@ -63,13 +77,6 @@
         activeType = "all";
         update();
         search.focus();
-      }
-      const toggle = event.target.closest("[data-publication-toggle]");
-      if (toggle) {
-        const panel = document.getElementById(toggle.getAttribute("aria-controls"));
-        panel.hidden = !panel.hidden;
-        toggle.setAttribute("aria-expanded", String(!panel.hidden));
-        if (!panel.hidden) loadCitation(panel);
       }
     });
     update();

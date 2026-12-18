@@ -12,36 +12,13 @@ layout: page
 
 
 
-<h2>Related Publications</h2>
-{% assign publications = site.publications | sort: "year" | reverse %}
-
-<ol>
-{% for publi in publications %}
- {% if publi.project ==  page.keyword %}
- <li>
- <div class="publication-item">
-   <div class="publication-authors">
-     {{ publi.authors }},
-   </div>
-   <div class="publication-title">
-     {{ publi.title }},
-   </div>
-   <div class="publication-info">
-     {{ publi.publication }}, {{ publi.year}}.
-   </div>
- </div>
- <div class="publication-links">
-   <a href="{{publi.url}}"><i class="fas fa-link"></i> Article Page</a>&nbsp;&nbsp;
-   <a href="/download/{{ publi.slug}}.pdf"><i class="far fa-file-pdf"></i> PDF</a>&nbsp;&nbsp;
-   <a href="/download/{{ publi.slug}}.bib"><i class="fas fa-quote-left"></i> BibTeX</a>&nbsp;&nbsp;
-   {% if publi.toolbox %}
-   <a href="{{ publi.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>&nbsp;&nbsp;
-   {% endif %}
- </div>
- </li>
- {% endif %}
-{% endfor %}
-</ol>
+{% assign project_publications = site.publications | where: "project", page.keyword %}
+{% if project_publications.size > 0 %}
+  <section class="related-publications" aria-labelledby="related-publications">
+    <h2 id="related-publications">Related Publications</h2>
+    {% include publications/list.html publications=project_publications id_prefix="project" %}
+  </section>
+{% endif %}
 
 <p class="text-center">
 {% include elements/button-back.html text="Back" %}

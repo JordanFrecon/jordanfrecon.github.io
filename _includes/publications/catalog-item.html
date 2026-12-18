@@ -6,7 +6,7 @@
 {% capture article_url %}{% include publications/article-url.html publication=publication %}{% endcapture %}
 {% assign abstract = publication.content | strip_html | strip %}
 {% capture search_text %}{{ publication.title }} {{ publication.authors }} {{ publication.publication }} {{ publication.year }}{% endcapture %}
-{% capture panel_id %}publication-{{ publication.slug }}{% endcapture %}
+{% capture panel_id %}{{ include.id_prefix | default: "publication" }}-{{ publication.slug }}{% endcapture %}
 
 <li class="publication-row{% if publication.image and thumbnail %} publication-row--with-thumbnail{% endif %}" data-publication-row data-type="{{ publication.type | escape }}" data-search="{{ search_text | strip_newlines | escape }}">
   {% if publication.image and thumbnail %}
@@ -19,7 +19,11 @@
     <p class="publication-row-authors">{{ publication.authors | escape | replace: "J. Patracone", "<strong>J. Patracone</strong>" | replace: "J. Frecon", "<strong>J. Frecon</strong>" }}</p>
     <div class="publication-row-info">
       <span class="publication-kind">{% case publication.type %}{% when "conference" %}Conference{% when "journal" %}Journal{% when "workshop" %}Workshop{% when "thesis" %}Thesis{% when "preprint" %}Preprint{% else %}Upcoming{% endcase %}</span>
-      {% unless publication.publication == "preprint" %}<span class="publication-venue">{{ publication.publication }}, {{ publication.year }}</span>{% endunless %}
+      {% if publication.publication != "preprint" %}
+        <span class="publication-venue">{{ publication.publication }}, {{ publication.year }}</span>
+      {% elsif include.show_year %}
+        <span class="publication-venue">{{ publication.year }}</span>
+      {% endif %}
     </div>
     <div class="publication-actions">
       {% if publication.type != "unpublished" %}
