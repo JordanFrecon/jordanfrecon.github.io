@@ -3,6 +3,7 @@ layout: publication
 title: Tukey-Median of Means-Gradients for Langevin Dynamics - a Robust Approach to Fitting Machine Learning Models
 authors: S. Chrétien, B. Gao, J. Patracone, A.-R. Mezidi and O. Alata
 publication: preprint
+hal: https://hal.science/hal-05319256
 year: 2026
 doi:
 image: False

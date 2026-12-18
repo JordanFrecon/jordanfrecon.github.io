@@ -3,6 +3,7 @@ layout: publication
 title: Using Signatures and Koopman operators to learn non-linear dynamics
 authors: S. Chrétien, B. Gao, J. Patracone, and O. Alata
 publication: International Conference on Geometric Science of Information (GSI)
+hal: https://hal.science/hal-05224359
 year: 2025
 doi:
 image: False

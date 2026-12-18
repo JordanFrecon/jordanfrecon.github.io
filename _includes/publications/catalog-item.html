@@ -1,10 +1,9 @@
 {% assign publication = include.publication %}
 {% capture thumbnail_path %}/images/publications/{{ publication.slug }}.png{% endcapture %}
 {% assign thumbnail = site.static_files | where: "path", thumbnail_path | first %}
-{% capture pdf_path %}/download/{{ publication.slug }}.pdf{% endcapture %}
 {% capture bib_path %}/download/{{ publication.slug }}.txt{% endcapture %}
-{% assign pdf_file = site.static_files | where: "path", pdf_path | first %}
 {% assign bib_file = site.static_files | where: "path", bib_path | first %}
+{% capture article_url %}{% include publications/article-url.html publication=publication %}{% endcapture %}
 {% assign abstract = publication.content | strip_html | strip %}
 {% capture search_text %}{{ publication.title }} {{ publication.authors }} {{ publication.publication }} {{ publication.year }}{% endcapture %}
 {% capture panel_id %}publication-{{ publication.slug }}{% endcapture %}
@@ -23,10 +22,9 @@
       {% unless publication.publication == "preprint" %}<span class="publication-venue">{{ publication.publication }}, {{ publication.year }}</span>{% endunless %}
     </div>
     <div class="publication-actions">
-      <a class="publication-action no-underline" href="{{ publication.url | relative_url }}">Article</a>
       {% if publication.type != "unpublished" %}
-        {% if pdf_file and publication.nopdf != true %}
-          <a class="publication-action no-underline" href="{{ pdf_path | relative_url }}">PDF</a>
+        {% if article_url != "" %}
+          <a class="publication-action no-underline" href="{{ article_url | escape }}">Article</a>
         {% endif %}
         {% if publication.doi %}
           <a class="publication-action no-underline" href="https://doi.org/{{ publication.doi }}">DOI</a>

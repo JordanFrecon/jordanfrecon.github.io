@@ -3,6 +3,7 @@ layout: publication
 title: Activation-Matched Gibbs Initialization for Neural Networks
 authors: D. Pinto-Suarez, J. Patracone and M. Sebban
 publication: preprint
+hal: https://hal.science/hal-05789261
 year: 2026
 doi:
 image: False

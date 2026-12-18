@@ -3,6 +3,7 @@ layout: publication
 title: Beyond Gaussian Initialization - Activation-Induced Gibbs States for Critical and Width-Efficient Networks
 authors: D. Pinto-Suarez, J. Patracone and M. Sebban
 publication: EurIPS Workshop - Foundations of Efficient Deep Learning (AXIOM)
+hal: https://hal.science/hal-05806077
 year: 2026
 doi:
 image: False

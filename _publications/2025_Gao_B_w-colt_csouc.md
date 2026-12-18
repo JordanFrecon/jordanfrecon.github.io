@@ -3,6 +3,7 @@ layout: publication
 title: When to Learn - Conformal Scores as Online Update Criteria
 authors: B. Gao, J. Patracone, O. Alata, and S. Chrétien
 publication: COLT Workshop - Predictions and Uncertainty
+hal: https://hal.science/hal-05224472
 year: 2025
 doi:
 image: False

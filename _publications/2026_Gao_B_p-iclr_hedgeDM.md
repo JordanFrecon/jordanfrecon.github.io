@@ -3,6 +3,7 @@ layout: publication
 title: Cautious Adaptation under Persistent–Transient Ambiguity for Online Forecasting
 authors: B. Gao, J. Patracone and O. Alata
 publication: International Conference on Learning Representations (ICLR)
+pdf_url: https://openreview.net/pdf?id=Bc8c54iApj
 year: 2027
 doi:
 image: False

@@ -1,0 +1,9 @@
+{%- comment -%}Prefer an available local PDF, then an external PDF, then a HAL or arXiv record.{%- endcomment -%}
+{%- assign article_publication = include.publication -%}
+{%- capture article_pdf_path -%}/download/{{ article_publication.slug }}.pdf{%- endcapture -%}
+{%- assign article_pdf = site.static_files | where: "path", article_pdf_path | first -%}
+{%- if article_pdf and article_publication.nopdf != true -%}
+  {{- article_pdf_path | relative_url -}}
+{%- else -%}
+  {{- article_publication.pdf_url | default: article_publication.hal | default: article_publication.arxiv -}}
+{%- endif -%}

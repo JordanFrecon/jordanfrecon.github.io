@@ -30,12 +30,11 @@
           <a href="{{ publication.url | relative_url }}"><i class="fas fa-link"></i> Article Page</a>
           {% if publication.type != "unpublished" %}
             {% if include.show_downloads or publication.type == "preprint" %}
-              {% capture publication_pdf_path %}/download/{{ publication.slug }}.pdf{% endcapture %}
+              {% capture article_url %}{% include publications/article-url.html publication=publication %}{% endcapture %}
               {% capture publication_bib_path %}/download/{{ publication.slug }}.txt{% endcapture %}
-              {% assign publication_pdf = site.static_files | where: "path", publication_pdf_path | first %}
               {% assign publication_bib = site.static_files | where: "path", publication_bib_path | first %}
-              {% if publication_pdf and publication.nopdf != true %}
-                &nbsp;&nbsp;<a href="{{ publication_pdf_path | relative_url }}"><i class="far fa-file-pdf"></i> PDF</a>
+              {% if article_url != "" %}
+                &nbsp;&nbsp;<a href="{{ article_url | escape }}"><i class="far fa-file-alt"></i> Article</a>
               {% endif %}
               {% if publication_bib and publication.nobib != true %}
                 {% assign publication_show_bib = true %}

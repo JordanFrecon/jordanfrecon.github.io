@@ -22,7 +22,10 @@ layout: default
   {% if page.type != 'unpublished' %}
    <h2 id="downloads">Downloads</h2>
    <p>
-     <a href="/download/{{ page.slug }}.pdf"><i class="far fa-file-pdf"></i> PDF</a>&nbsp;&nbsp;
+     {% capture article_url %}{% include publications/article-url.html publication=page %}{% endcapture %}
+     {% if article_url != "" %}
+     <a href="{{ article_url | escape }}"><i class="far fa-file-alt"></i> Article</a>&nbsp;&nbsp;
+     {% endif %}
      {% if page.supplementary %}
      <a href="/download/{{ page.slug }}_supp.pdf"><i class="far fa-file-pdf"></i> Supplementary</a>&nbsp;&nbsp;
      {% endif %}
