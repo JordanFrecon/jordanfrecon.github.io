@@ -35,8 +35,8 @@ paper's publication year. Source links and editions appear in each badge's
 tooltip and accessible label. Refresh the registry when a new edition is
 verified; builds do not fetch ranking data from external services.
 
-A* conferences have gold badges and A conferences have blue badges. Other ranks
-use a neutral badge. Badges follow the venue name and use the label `Rank`
+A* conferences and Q1 journals have gold badges; A conferences and Q2 journals
+have blue badges. Other ranks use a neutral badge. Badges follow the venue name and use the label `Rank`
 for both conferences and journals (for example, `Rank A*` or `Rank Q1`).
 The system and edition remain in the tooltip and accessible label.
 The same venue information appears on Publications,

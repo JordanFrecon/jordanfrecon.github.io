@@ -217,13 +217,15 @@
     white-space: nowrap;
     text-decoration: none;
 
-    &--a-star {
+    &--a-star,
+    &--q1 {
       background: var(--pub-a-star-bg);
       color: var(--pub-a-star-text);
       font-weight: 600;
     }
 
-    &--a {
+    &--a,
+    &--q2 {
       background: var(--pub-a-bg);
       color: var(--pub-a-text);
       font-weight: 600;

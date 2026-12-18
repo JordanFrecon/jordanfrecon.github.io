@@ -8,6 +8,11 @@
         {%- when "A" -%}{%- assign rank_class = " publication-ranking--a" -%}
       {%- endcase -%}
     {%- endif -%}
+  {%- elsif include.type == "journal" -%}
+    {%- case venue_ranking.rank -%}
+      {%- when "Q1" -%}{%- assign rank_class = " publication-ranking--q1" -%}
+      {%- when "Q2" -%}{%- assign rank_class = " publication-ranking--q2" -%}
+    {%- endcase -%}
   {%- endif -%}
   {%- capture rank_description -%}{{ venue_ranking.system }} {{ venue_ranking.year }}: {{ venue_ranking.rank }}{% if venue_ranking.category %} — {{ venue_ranking.category }}{% endif %}{%- endcapture -%}
   <a class="publication-ranking{{ rank_class }} no-underline" href="{{ venue_ranking.url | escape }}" title="{{ rank_description | escape }}" aria-label="{{ rank_description | escape }}. View ranking source.">Rank {{ venue_ranking.rank }}</a>
