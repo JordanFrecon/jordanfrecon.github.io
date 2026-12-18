@@ -3,6 +3,7 @@ layout: grant
 title: KARMAN
 subtitle: "Low-rank approximation of Koopman operators for manifold-constrained dynamics"
 funder: FIL
+logo: /images/logos/fil.png
 role: Co-PI
 start: 2026
 end: 2029

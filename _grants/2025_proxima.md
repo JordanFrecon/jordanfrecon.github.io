@@ -2,6 +2,7 @@
 layout: grant
 title: PROXIMA
 funder: EUR Manutech-SLEIGHT
+logo: /images/logos/eur.png
 role: Co-PI
 start: 2025
 end: 2027

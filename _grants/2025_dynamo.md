@@ -2,6 +2,7 @@
 layout: grant
 title: DYNAMO
 funder: Inria Associate Team
+logo: /images/logos/inria.png
 role: PI
 start: 2025
 end: 2028

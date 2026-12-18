@@ -2,6 +2,7 @@
 layout: grant
 title: PIRCoDy
 funder: FIL
+logo: /images/logos/fil.png
 role: Partner
 start: 2026
 end: 2029

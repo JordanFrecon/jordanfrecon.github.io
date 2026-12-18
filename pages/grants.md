@@ -30,7 +30,7 @@ weight: 3
     {%- assign grant_class = "grant--part" -%}
   {%- endif -%}
 
-  <a class="grant-card {{ grant_class }}" href="{{ g.url | relative_url }}">
+  <a class="grant-card no-underline {{ grant_class }}" href="{{ g.url | relative_url }}">
     <div class="grant-body">
       {% if g.logo %}
         <div class="grant-logo">
@@ -39,38 +39,41 @@ weight: 3
       {% endif %}
 
       <div class="grant-content">
-        <h3 class="grant-title">{{ g.title }}</h3>
+        <div class="grant-heading">
+          <h3 class="grant-title">{{ g.title }}</h3>
+          <div class="grant-summary">
+            <span>{{ g.start }}{% if g.end %}–{{ g.end }}{% endif %}</span>
+            {% if g.amount %}<span class="grant-amount">{{ g.amount }}</span>{% endif %}
+          </div>
+        </div>
 
         {% if g.subtitle %}<p class="grant-subtitle">{{ g.subtitle }}</p>{% endif %}
 
-        <div class="grant-tags">
-          {% if g.funder %}<span class="tag">{{ g.funder }}</span>{% endif %}
-          {% if g.role %}<span class="tag">{{ g.role }}</span>{% endif %}
+        <div class="grant-details">
+          <div class="grant-tags">
+            {% if g.funder %}<span class="grant-funder">{{ g.funder }}</span>{% endif %}
+            {% if g.role %}<span class="grant-tag">{{ g.role }}</span>{% endif %}
+          </div>
+
+          {% if g.leader %}
+            <div class="grant-meta">
+              <span class="meta-label">Leader</span>
+              <span class="meta-value">{{ g.leader }}</span>
+            </div>
+          {% endif %}
+
+          {% if g.co_leaders and g.co_leaders.size > 0 %}
+            <div class="grant-meta">
+              <span class="meta-label">
+                {% if g.co_leaders.size == 1 %}Co-leader{% else %}Co-leaders{% endif %}
+              </span>
+              <span class="meta-value">{{ g.co_leaders | join: ", " }}</span>
+            </div>
+          {% endif %}
         </div>
-
-        {% if g.leader %}
-          <div class="grant-meta">
-            <span class="meta-label">Leader</span>
-            <span class="meta-value">{{ g.leader }}</span>
-          </div>
-        {% endif %}
-
-        {% if g.co_leaders and g.co_leaders.size > 0 %}
-          <div class="grant-meta">
-            <span class="meta-label">
-              {% if g.co_leaders.size == 1 %}Co-leader{% else %}Co-leaders{% endif %}
-            </span>
-            <span class="meta-value">{{ g.co_leaders | join: ", " }}</span>
-          </div>
-        {% endif %}
 
         {% if g.description %}<p class="grant-desc">{{ g.description | escape }}</p>{% endif %}
       </div>
-    </div>
-
-    <div class="grant-footer">
-      <span>{{ g.start }}{% if g.end %}–{{ g.end }}{% endif %}</span>
-      {% if g.amount %}<span>{{ g.amount }}</span>{% endif %}
     </div>
   </a>
 

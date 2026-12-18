@@ -3,6 +3,7 @@ layout: grant
 title: MONALISA
 subtitle: "Monotone Operators and Neural Architectures – Leveraging Interactions for Physically Structured Approximations"
 funder: ANR JCJC
+logo: /images/logos/anr.png
 role: PI
 start: 2025
 end: 2029
