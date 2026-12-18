@@ -1,16 +1,29 @@
-{% assign publication_groups = include.publications | sort: "year" | reverse | group_by: "year" %}
+{% assign publication_list = include.publications | sort: "year" | reverse %}
+{% if include.related %}
+  {% assign publication_groups = publication_list | group_by_exp: "publication", "'related'" %}
+{% else %}
+  {% assign publication_groups = publication_list | group_by: "year" %}
+{% endif %}
 {% assign publication_heading = include.heading_tag | default: "h2" %}
 {% for group in publication_groups %}
-  <{{ publication_heading }}><b>{{ group.name }}</b></{{ publication_heading }}>
+  {% unless include.related %}
+    <{{ publication_heading }}><b>{{ group.name }}</b></{{ publication_heading }}>
+  {% endunless %}
   <ol>
     {% for publication in group.items %}
       <li>
         <div class="publication-item">
-          <div class="publication-title">{{ publication.title }}</div>
-          <div class="publication-authors">{{ publication.authors }}</div>
-          <div class="publication-info">
-            <i>{{ publication.publication }}</i>, {{ publication.year }}
-          </div>
+          {% if include.related %}
+            <div class="publication-authors">{{ publication.authors }},</div>
+            <div class="publication-title">{{ publication.title }},</div>
+            <div class="publication-info">{{ publication.publication }}, {{ publication.year }}.</div>
+          {% else %}
+            <div class="publication-title">{{ publication.title }}</div>
+            <div class="publication-authors">{{ publication.authors }}</div>
+            <div class="publication-info">
+              <i>{{ publication.publication }}</i>, {{ publication.year }}
+            </div>
+          {% endif %}
         </div>
         {% assign publication_show_bib = false %}
         <div class="publication-links">
