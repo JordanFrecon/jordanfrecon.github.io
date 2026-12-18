@@ -44,3 +44,24 @@
 .answer .iframe .style{
   @include themed(color, $text-black, $text-white);
 }
+
+/* Warm neutrals and a forest-green accent for the newer content sections. */
+.home-updates.publications-page,
+.teaching-courses.publications-page {
+  --pub-text: #302f2b;
+  --pub-muted: #68645c;
+  --pub-accent: #315c4d;
+  --pub-border: #e2ded5;
+  --pub-subtle: #f8f6f1;
+}
+
+[data-theme="dark"] {
+  .home-updates.publications-page,
+  .teaching-courses.publications-page {
+    --pub-text: #e7e5df;
+    --pub-muted: #b7b2a7;
+    --pub-accent: #abcab8;
+    --pub-border: #44433b;
+    --pub-subtle: #262722;
+  }
+}
