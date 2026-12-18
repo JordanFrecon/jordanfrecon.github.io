@@ -2,9 +2,8 @@
 layout: publication
 title: Adversarial Dictionary Learning
 authors: J. Frecon, L. Anquetil, G. Gasso and S. Canu
-publication: Conférence sur l'Apprentissage Automatique (CAp)
+publication: cap
 year: 2021
-type: workshop
 project: adversarialLearning
 slides: True
 poster: True

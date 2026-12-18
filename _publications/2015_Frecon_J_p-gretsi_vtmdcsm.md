@@ -2,10 +2,9 @@
 layout: publication
 title: Variation totale multivariee pour la detection de changement du spectre multifractal
 authors: J. Frecon, N. Pustelnik, H. Wendt and P. Abry
-publication: Colloque francophone de traitement du signal et des images (GRETSI)
+publication: gretsi
 year: 2015
 doi: 
-type: workshop
 project: piecewiseMF
 ---
 

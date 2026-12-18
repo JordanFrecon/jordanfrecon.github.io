@@ -2,10 +2,9 @@
 layout: publication
 title: Intrapartum Fetal Heart Rate Classification from Trajectory in Sparse SVM Feature Space
 authors: J. Spilka, J. Frecon, R.F. Leonarduzzi, N. Pustelnik, P. Abry and M. Doret
-publication: Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)
+publication: embc
 year: 2015
 doi: 10.1109/EMBC.2015.7318861
-type: conference
 project: fhr
 ---
 

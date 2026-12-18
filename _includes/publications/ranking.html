@@ -1,0 +1,14 @@
+{%- assign venue_ranking = include.venue.ranking -%}
+{%- if venue_ranking.rank and venue_ranking.url and include.type == include.venue.type -%}
+  {%- assign rank_class = "" -%}
+  {%- if include.type == "conference" -%}
+    {%- if venue_ranking.system == "ICORE" or venue_ranking.system == "CORE" -%}
+      {%- case venue_ranking.rank -%}
+        {%- when "A*" -%}{%- assign rank_class = " publication-ranking--a-star" -%}
+        {%- when "A" -%}{%- assign rank_class = " publication-ranking--a" -%}
+      {%- endcase -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- capture rank_description -%}{{ venue_ranking.system }} {{ venue_ranking.year }}: {{ venue_ranking.rank }}{% if venue_ranking.category %} — {{ venue_ranking.category }}{% endif %}{%- endcapture -%}
+  <a class="publication-ranking{{ rank_class }} no-underline" href="{{ venue_ranking.url | escape }}" title="{{ rank_description | escape }}" aria-label="{{ rank_description | escape }}. View ranking source.">Rank {{ venue_ranking.rank }}</a>
+{%- endif -%}

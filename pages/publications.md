@@ -21,8 +21,12 @@ weight: 5
     <div class="publication-filters" role="group" aria-label="Filter by publication type">
       <button class="publication-filter" type="button" data-publication-type="all" aria-pressed="true" aria-controls="publication-results">All</button>
       {% for type in publication_types %}
-        {% assign type_publications = publications | where: "type", type %}
-        {% if type_publications.size > 0 %}
+        {% assign type_present = false %}
+        {% for publication in publications %}
+          {% include publications/resolve-venue.html publication=publication %}
+          {% if publication_type == type %}{% assign type_present = true %}{% break %}{% endif %}
+        {% endfor %}
+        {% if type_present %}
           <button class="publication-filter" type="button" data-publication-type="{{ type }}" aria-pressed="false" aria-controls="publication-results">{% case type %}{% when "preprint" %}Preprints{% when "conference" %}Conferences{% when "journal" %}Journals{% when "workshop" %}Workshops{% when "thesis" %}Thesis{% when "unpublished" %}Upcoming{% endcase %}</button>
         {% endif %}
       {% endfor %}

@@ -2,10 +2,9 @@
 layout: publication
 title: Non-linear Regression for Bivariate Sef-similarity Identification - Application to Anomaly Detection in Internet Traffic Based on a Joint Scaling Analysis of Packet and Byte Counts
 authors: J. Frecon, R. Fontugne, G. Didier, N. Pustelnik, K. Fukuda and P. Abry
-publication: International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+publication: icassp
 year: 2016
 doi: 10.1109/ICASSP.2016.7472465
-type: conference
 toolbox: https://github.com/JordanFrecon/AnalyseBivOfBm_BB
 project: multiScaleInvariance
 ---

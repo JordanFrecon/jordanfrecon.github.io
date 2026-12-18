@@ -2,11 +2,10 @@
 layout: publication
 title: Douglas-Rachford Splitting for Hybrid Differentiable Models
 authors: A.-R. Mezidi, J. Patracone and A. Habrard
-publication: EurIPS Workshop - Differentiable Systems and Scientific Machine Learning (DiffSys)
+publication: diffsys
 year: 2025
 doi:
 image: false
-type: workshop
 grants:
   - 2023_unikpiml
   - 2024_unikpiml

@@ -7,7 +7,6 @@ hal: https://hal.science/hal-05319256
 year: 2026
 doi:
 image: False
-type: preprint
 project: adversarialLearning
 nopdf: True
 nobib: True

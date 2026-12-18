@@ -2,10 +2,9 @@
 layout: publication
 title: Non-Linear Wavelet Regression and Branch and Bound Optimization for the Full Identification of Bivariate Operator Fractional Brownian Motion
 authors: J. Frecon, G. Didier, N. Pustelnik and P. Abry
-publication: IEEE Transactions on Signal Processing
+publication: tsp
 year: 2016
 doi: 10.1109/TSP.2016.2551695
-type: journal
 toolbox: https://github.com/JordanFrecon/AnalyseBivOfBm_BB
 project: multiScaleInvariance
 ---

@@ -2,10 +2,9 @@
 layout: publication
 title: A Theoretically Grounded Extension of Universal Attacks from the Attacker's Viewpoint
 authors: J. Patracone, P. Viallard, E. Morvant, G. Gasso, A. Habrard and S. Canu
-publication: European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases (ECML PKDD)
+publication: ecml-pkdd
 year: 2024
 doi:
-type: conference
 project: adversarialLearning
 ---
 

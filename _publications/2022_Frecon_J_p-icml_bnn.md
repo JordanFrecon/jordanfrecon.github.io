@@ -2,12 +2,11 @@
 layout: publication
 title: Bregman Neural Networks
 authors: J. Frecon, G. Gasso, M. Pontil and S. Salzo
-publication: International Conference on Machine Learning (ICML)
+publication: icml
 year: 2022
 doi:
 image: True
 slides: True
-type: conference
 project: deepLearning
 idbib: 2022_Frecon_J_hal_bnn
 toolbox: https://github.com/JordanFrecon/bregmanet

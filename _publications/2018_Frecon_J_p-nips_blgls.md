@@ -2,10 +2,9 @@
 layout: publication
 title: Bilevel learning of the group Lasso structure
 authors: J. Frecon, S. Salzo, and M. Pontil
-publication: Conference on Neural Information Processing Systems (NeurIPS)
+publication: neurips
 year: 2018
 doi:
-type: conference
 image: True
 supplementary: True
 slides: True

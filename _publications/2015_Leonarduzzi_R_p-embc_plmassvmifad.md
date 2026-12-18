@@ -2,10 +2,9 @@
 layout: publication
 title: P-Leader Multifractal Analysis and Sparse SVM for Intrapartum Fetal Acidosis Detection
 authors: R.F. Leonarduzzi, J. Spilka, J. Frecon, H. Wendt, N. Pustelnik, S. Jaffard, P. Abry and M. Doret
-publication: Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)
+publication: embc
 year: 2015
 doi: 10.1109/EMBC.2015.7318771
-type: conference
 project: fhr
 ---
 

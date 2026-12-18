@@ -2,10 +2,9 @@
 layout: publication
 title: Sparse Support Vector Machine for Intrapartum Fetal Heart Rate Classification
 authors: J. Spilka, J. Frecon, R.F. Leonarduzzi, N. Pustelnik, P. Abry, and M. Doret
-publication: IEEE Journal of Biomedical and Health Informatics
+publication: jbhi
 year: 2017
 doi: 10.1109/JBHI.2016.2546312
-type: journal
 image: True
 toolbox: https://github.com/JordanFrecon/Sparse_SVM_imbalanced
 project: fhr

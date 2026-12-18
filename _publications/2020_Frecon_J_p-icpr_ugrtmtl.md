@@ -2,10 +2,9 @@
 layout: publication
 title: Unveiling Groups of Related Tasks in Multi-Tasks Learning
 authors: J. Frecon, S. Salzo, and M. Pontil
-publication: International Conference on Pattern Recognition (ICPR)
+publication: icpr
 year: 2020
 doi:
-type: conference
 project: hyperparamOpt
 ---
 

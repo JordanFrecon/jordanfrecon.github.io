@@ -2,13 +2,15 @@
 layout: default
 ---
 
+{% include publications/resolve-venue.html publication=page %}
 <div class="page">
   <h1 class="mt-4 publication-title">{{ page.title }}</h1>
   <div class="publication-authors">
     {{ page.authors }}
   </div>
-  <div class="publication-info">
-    {{ page.publication }}, {{ page.year}}
+  <div class="publication-info publications-page">
+    <span>{{ publication_venue_name | escape }}, {{ page.year }}</span>
+    {% include publications/ranking.html venue=publication_venue type=publication_type %}
   </div>
   <br>
   {% if page.video %}  
@@ -16,7 +18,7 @@ layout: default
   {% endif %}
   <h2 id="abstract">Abstract</h2>
   {{ content }}
-  {% if page.type != 'unpublished' %}
+  {% if publication_type != 'unpublished' %}
    <h2 id="downloads">Downloads</h2>
    <p>
      {% capture article_url %}{% include publications/article-url.html publication=page %}{% endcapture %}

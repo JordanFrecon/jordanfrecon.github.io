@@ -1,0 +1,7 @@
+{%- assign venue_key = include.publication.publication | downcase | strip -%}
+{%- assign publication_venue = site.data.venues[venue_key] -%}
+{%- assign publication_type = include.publication.type | default: publication_venue.type | default: "unpublished" -%}
+{%- capture publication_venue_name -%}
+  {{- publication_venue.name | default: include.publication.publication | default: "Forthcoming" -}}
+  {%- if publication_venue.acronym %} ({{ publication_venue.acronym }}){% endif -%}
+{%- endcapture -%}

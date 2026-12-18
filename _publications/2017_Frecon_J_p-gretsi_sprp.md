@@ -2,10 +2,9 @@
 layout: publication
 title: Selection du parametre de regularisation dans le probleme L2-Potts
 authors: J. Frecon, N. Pustelnik, N. Dobigeon, H. Wendt and P. Abry
-publication: Colloque francophone de traitement du signal et des images (GRETSI)
+publication: gretsi
 year: 2017
 doi:
-type: workshop
 toolbox: https://github.com/JordanFrecon/TVL0_select
 project: piecewiseCstDenoising
 ---

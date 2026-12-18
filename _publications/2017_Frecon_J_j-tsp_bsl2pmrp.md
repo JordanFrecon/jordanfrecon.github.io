@@ -2,10 +2,9 @@
 layout: publication
 title: Bayesian selection for the l2-Potts model regularization parameter - 1D piecewise constant signal denoising
 authors: J. Frecon, N. Pustelnik, N. Dobigeon, H. Wendt and P. Abry
-publication: IEEE Transactions on Signal Processing
+publication: tsp
 year: 2017
 doi:
-type: journal
 toolbox: https://github.com/JordanFrecon/TVL0_select
 project: piecewiseCstDenoising
 video: Yb7K4m_wfFw

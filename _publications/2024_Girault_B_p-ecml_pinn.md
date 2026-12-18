@@ -2,10 +2,9 @@
 layout: publication
 title: Approximation Error of Sobolev Regular Functions with tanh Neural Networks - Theoretical Impact on PINNs
 authors: B. Girault, R. Emonet, A. Habrard, J. Patracone and M. Sebban
-publication: European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases (ECML PKDD)
+publication: ecml-pkdd
 year: 2024
 doi:
-type: conference
 project: physics
 ---
 

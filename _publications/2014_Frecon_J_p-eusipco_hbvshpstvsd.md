@@ -2,10 +2,9 @@
 layout: publication
 title: Hybrid Bayesian Variational Scheme to Handle Parameter Selection in Total Variation Signal Denoising
 authors: J. Frecon, N. Pustelnik, N. Dobigeon, H. Wendt and P. Abry
-publication: European Signal Processing Conference (EUSIPCO)
+publication: eusipco
 year: 2014
 doi:
-type: conference
 project: piecewiseCstDenoising
 ---
 

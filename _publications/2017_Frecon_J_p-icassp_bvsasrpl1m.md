@@ -2,10 +2,9 @@
 layout: publication
 title: Bayesian-variational scheme to automatically select the regularization parameter in the L1-Potts model
 authors: J. Frecon, N. Pustelnik, N. Dobigeon, H. Wendt and P. Abry
-publication: International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+publication: icassp
 year: 2017
 doi: 10.1109/ICASSP.2017.7952875
-type: conference
 toolbox: https://github.com/JordanFrecon/TVL0_select
 project: piecewiseCstDenoising
 ---

@@ -7,7 +7,6 @@ hal: https://hal.science/hal-05624884
 year: 2026
 doi:
 image: False
-type: preprint
 grants:
   - 2025_monalisa
   - 2024_melissa

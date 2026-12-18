@@ -6,7 +6,6 @@ publication: preprint
 year: 2026
 doi:
 image: False
-type: preprint
 project: deepLearning
 nopdf: True
 nobib: True

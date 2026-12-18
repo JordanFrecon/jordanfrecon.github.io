@@ -2,10 +2,9 @@
 layout: publication
 title: On-the-fly Approximation of Multivariate Total Variation Minimization
 authors: J. Frecon, N. Pustelnik, P. Abry, and L. Condat
-publication: IEEE Transactions on Signal Processing
+publication: tsp
 year: 2016
 doi: 10.1109/TSP.2016.2516962
-type: journal
 toolbox: https://github.com/JordanFrecon/TV_OnTheFly
 project: piecewiseCstDenoising
 video: plHJDZFR_fc

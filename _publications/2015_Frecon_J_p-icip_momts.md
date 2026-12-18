@@ -2,10 +2,9 @@
 layout: publication
 title: Multivariate Optimization for Multifractal-based Texture Segmentation
 authors: J. Frecon, N. Pustelnik, H. Wendt and P. Abry
-publication: International Conference on Image Processing (ICIP)
+publication: icip
 year: 2015
 doi: 10.1109/ICIP.2015.7351750
-type: conference
 project: piecewiseMF
 ---
 

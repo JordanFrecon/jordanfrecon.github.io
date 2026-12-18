@@ -1,0 +1,178 @@
+# Use these keys as `publication:` in _publications. Names and types are resolved
+# at build time. Ranking editions describe the venue, not the paper's year.
+# Leave ranking.rank absent unless verified. Workshops have their own entries.
+
+icml:
+  name: International Conference on Machine Learning
+  acronym: ICML
+  type: conference
+  ranking:
+    system: ICORE
+    year: 2026
+    rank: "A*"
+    url: https://portal.core.edu.au/conf-ranks/1121/
+
+iclr:
+  name: International Conference on Learning Representations
+  acronym: ICLR
+  type: conference
+  ranking:
+    system: ICORE
+    year: 2026
+    rank: "A*"
+    url: https://portal.core.edu.au/conf-ranks/2273/
+
+neurips:
+  name: Conference on Neural Information Processing Systems
+  acronym: NeurIPS
+  type: conference
+  ranking:
+    system: ICORE
+    year: 2026
+    rank: "A*"
+    url: https://portal.core.edu.au/conf-ranks/98/
+
+ecml-pkdd:
+  name: European Conference on Machine Learning and Principles and Practice of Knowledge Discovery in Databases
+  acronym: ECML PKDD
+  type: conference
+  ranking:
+    system: ICORE
+    year: 2026
+    rank: "A"
+    url: https://portal.core.edu.au/conf-ranks/491/
+
+icip:
+  name: International Conference on Image Processing
+  acronym: ICIP
+  type: conference
+  ranking:
+    system: ICORE
+    year: 2026
+    rank: "B"
+    url: https://portal.core.edu.au/conf-ranks/654/
+
+icpr:
+  name: International Conference on Pattern Recognition
+  acronym: ICPR
+  type: conference
+  ranking:
+    system: ICORE
+    year: 2026
+    rank: "B"
+    url: https://portal.core.edu.au/conf-ranks/1169/
+
+icassp:
+  name: International Conference on Acoustics, Speech and Signal Processing
+  acronym: ICASSP
+  type: conference
+  ranking:
+    system: ICORE
+    year: 2026
+    classification: Multiconference
+    url: https://portal.core.edu.au/conf-ranks/2042/
+
+eusipco:
+  name: European Signal Processing Conference
+  acronym: EUSIPCO
+  type: conference
+  # Removed from CORE in 2020; do not present its historical B as a current rank.
+  ranking_note: https://portal.core.edu.au/conf-ranks/506/
+
+embc:
+  name: Annual International Conference of the IEEE Engineering in Medicine and Biology Society
+  acronym: EMBC
+  type: conference
+  # The portal only lists historical editions; no current rank is assigned here.
+  ranking_note: https://portal.core.edu.au/conf-ranks/2019/
+
+gsi:
+  name: International Conference on Geometric Science of Information
+  acronym: GSI
+  type: conference
+
+tsp:
+  name: IEEE Transactions on Signal Processing
+  acronym: TSP
+  type: journal
+  ranking:
+    system: SJR
+    year: 2025
+    rank: Q1
+    category: Signal Processing
+    url: https://www.scimagojr.com/journalsearch.php?q=17391&tip=sid
+
+jbhi:
+  name: IEEE Journal of Biomedical and Health Informatics
+  acronym: JBHI
+  type: journal
+  ranking:
+    system: SJR
+    year: 2025
+    rank: Q1
+    category: Health Informatics
+    url: https://www.scimagojr.com/journalsearch.php?q=21100256982&tip=sid
+
+tmlr:
+  name: Transactions on Machine Learning Research
+  acronym: TMLR
+  type: journal
+  ranking:
+    system: SJR
+    year: 2025
+    rank: Q2
+    category: Artificial Intelligence
+    url: https://www.scimagojr.com/journalsearch.php?q=21101278441&tip=sid
+
+gretsi:
+  name: Colloque francophone de traitement du signal et des images
+  acronym: GRETSI
+  type: workshop
+
+cap:
+  name: Conférence sur l'Apprentissage Automatique
+  acronym: CAp
+  type: workshop
+
+ivmsp:
+  name: Image, Video, and Multidimensional Signal Processing Workshop
+  acronym: IVMSP
+  type: workshop
+
+icml-nonconvex:
+  name: ICML Workshop - Modern Trends in Nonconvex Optimization for Machine Learning
+  type: workshop
+
+colt-uncertainty:
+  name: COLT Workshop - Predictions and Uncertainty
+  type: workshop
+
+ercoftac-mlfd:
+  name: Workshop - Machine Learning for Fluid Dynamics
+  type: workshop
+
+fmia:
+  name: Workshop - Fondements Mathématiques de l'IA
+  type: workshop
+
+diffsys:
+  name: EurIPS Workshop - Differentiable Systems and Scientific Machine Learning
+  acronym: DiffSys
+  type: workshop
+
+axiom:
+  name: EurIPS Workshop - Foundations of Efficient Deep Learning
+  acronym: AXIOM
+  type: workshop
+
+preprint:
+  name: Preprint
+  type: preprint
+
+thesis:
+  name: PhD Thesis
+  type: thesis
+
+unpublished:
+  name: Forthcoming
+  type: unpublished
