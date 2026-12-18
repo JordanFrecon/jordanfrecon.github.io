@@ -4,9 +4,22 @@ permalink: /grants/
 weight: 3
 ---
 
-<div class="grants-grid">
+{% assign current_year = site.time | date: "%Y" | plus: 0 %}
 {% assign grants = site.grants | sort: "start" | reverse %}
+{% assign grant_groups = "Present,Past" | split: "," %}
+{% for group in grant_groups %}
+<section class="grants-section" aria-labelledby="grants-{{ group | downcase }}">
+<h2 class="grants-section-title" id="grants-{{ group | downcase }}">{{ group }}</h2>
+<div class="grants-grid">
 {% for g in grants %}
+
+  {% assign end_year = g.end | plus: 0 %}
+  {% assign is_past = false %}
+  {% if g.end and end_year <= current_year %}
+    {% assign is_past = true %}
+  {% endif %}
+  {% if group == "Present" and is_past %}{% continue %}{% endif %}
+  {% if group == "Past" and is_past == false %}{% continue %}{% endif %}
 
   {%- assign role_lc = g.role | downcase | strip -%}
   {%- if role_lc == "pi" or role_lc contains "lead" -%}
@@ -19,28 +32,40 @@ weight: 3
 
   <a class="grant-card {{ grant_class }}" href="{{ g.url | relative_url }}">
     <div class="grant-body">
-      <h3 class="grant-title">{{ g.title }}</h3>
+      {% if g.logo %}
+        <div class="grant-logo">
+          <img src="{{ g.logo | relative_url }}" alt="{{ g.logo_alt | default: '' | escape }}" loading="lazy">
+        </div>
+      {% endif %}
 
-      <div class="grant-tags">
-        {% if g.funder %}<span class="tag">{{ g.funder }}</span>{% endif %}
-        {% if g.role %}<span class="tag">{{ g.role }}</span>{% endif %}
+      <div class="grant-content">
+        <h3 class="grant-title">{{ g.title }}</h3>
+
+        {% if g.subtitle %}<p class="grant-subtitle">{{ g.subtitle }}</p>{% endif %}
+
+        <div class="grant-tags">
+          {% if g.funder %}<span class="tag">{{ g.funder }}</span>{% endif %}
+          {% if g.role %}<span class="tag">{{ g.role }}</span>{% endif %}
+        </div>
+
+        {% if g.leader %}
+          <div class="grant-meta">
+            <span class="meta-label">Leader</span>
+            <span class="meta-value">{{ g.leader }}</span>
+          </div>
+        {% endif %}
+
+        {% if g.co_leaders and g.co_leaders.size > 0 %}
+          <div class="grant-meta">
+            <span class="meta-label">
+              {% if g.co_leaders.size == 1 %}Co-leader{% else %}Co-leaders{% endif %}
+            </span>
+            <span class="meta-value">{{ g.co_leaders | join: ", " }}</span>
+          </div>
+        {% endif %}
+
+        {% if g.description %}<p class="grant-desc">{{ g.description | escape }}</p>{% endif %}
       </div>
-
-      {% if g.leader %}
-        <div class="grant-meta">
-          <span class="meta-label">Leader</span>
-          <span class="meta-value">{{ g.leader }}</span>
-        </div>
-      {% endif %}
-
-      {% if g.co_leaders and g.co_leaders.size > 0 %}
-        <div class="grant-meta">
-          <span class="meta-label">
-            {% if g.co_leaders.size == 1 %}Co-leader{% else %}Co-leaders{% endif %}
-          </span>
-          <span class="meta-value">{{ g.co_leaders | join: ", " }}</span>
-        </div>
-      {% endif %}
     </div>
 
     <div class="grant-footer">
@@ -51,4 +76,6 @@ weight: 3
 
 {% endfor %}
 </div>
+</section>
+{% endfor %}
 

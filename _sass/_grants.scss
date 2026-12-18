@@ -1,17 +1,23 @@
-/* assets/css/grants.css */
-
-/* ====== Grid ====== */
-.grants-grid{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap:22px;
-  margin: 1.5rem 0;
+/* Full-width list */
+.grants-section{
+  margin-top:2rem;
 }
 
-@media (max-width: 900px){
-  .grants-grid{
-    grid-template-columns: 1fr;
-  }
+.grants-section + .grants-section{
+  margin-top:3rem;
+}
+
+.grants-section-title{
+  margin:0;
+  font-size:1.75rem;
+  font-weight:600;
+}
+
+.grants-grid{
+  display:grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap:24px;
+  margin: 1.5rem 0;
 }
 
 /* ====== Card ====== */
@@ -22,6 +28,8 @@ a.grant-card{
   border-radius:18px;
   text-decoration:none;
   overflow:hidden;
+  min-width:0;
+  color:var(--grant-color);
 
   border:1px solid rgba(255,255,255,.12);
   box-shadow: 0 10px 24px rgba(0,0,0,.18);
@@ -30,34 +38,61 @@ a.grant-card{
 
 a.grant-card:hover,
 a.grant-card:focus{
+  color:var(--grant-color);
   transform: translateY(-3px);
   box-shadow: 0 14px 30px rgba(0,0,0,.24);
-  outline: none;
 }
 
-/* HARD OVERRIDE: prevent theme hover color changes */
-a.grant-card:hover,
-a.grant-card:focus,
-a.grant-card:hover *,
-a.grant-card:focus *{
-  color: inherit !important;
+a.grant-card:focus-visible{
+  outline:3px solid #007bff;
+  outline-offset:4px;
 }
 
 /* ====== Content ====== */
 .grant-body{
-  padding:22px 22px 16px 22px;
+  display:flex;
+  align-items:flex-start;
+  gap:24px;
+  padding:26px 28px 22px;
+}
+
+.grant-content{
+  flex:1;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+/* Optional logo; no space is reserved when it is absent. */
+.grant-logo{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 100px;
+  min-height:100px;
+  padding:12px;
+  border-radius:12px;
+  background:#fff;
+}
+
+.grant-logo img{
+  display:block;
+  max-width:100%;
+  max-height:76px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
 }
 
 .grant-title{
   margin:0 0 10px 0;
   font-size:1.55rem;
-  line-height:1.15;
+  line-height:1.3;
 }
 
 .grant-subtitle{
   margin:0 0 12px 0;
   font-size:.95rem;
-  line-height:1.3;
+  line-height:1.6;
   opacity:.85;
 }
 
@@ -68,7 +103,7 @@ a.grant-card:focus *{
   margin:2px 0 14px 0;
 }
 
-.tag{
+.grant-tags .tag{
   padding:2px 8px;
   font-size:.78rem;
   border-radius:6px;
@@ -80,31 +115,34 @@ a.grant-card:focus *{
 .grant-meta{
   margin-bottom:6px;
   font-size:.85rem;
-  line-height:1.25;
+  line-height:1.6;
 }
 
-.meta-label{
+.grant-meta .meta-label{
   font-weight:600;
   opacity:.85;
   margin-right:4px;
 }
 
-.meta-value{
+.grant-meta .meta-value{
   opacity:.9;
 }
 
 /* Optional description */
 .grant-desc{
-  margin-top:10px;
+  margin:16px 0 0;
+  font-size:.95rem;
   opacity:.92;
-  line-height:1.35;
+  line-height:1.7;
 }
 
 /* Footer */
 .grant-footer{
   display:flex;
+  flex-wrap:wrap;
+  gap:8px 24px;
   justify-content:space-between;
-  padding:12px 22px;
+  padding:14px 28px;
   border-top:1px solid rgba(255,255,255,.16);
   font-size:.9rem;
   opacity:.92;
@@ -112,19 +150,19 @@ a.grant-card:focus *{
 
 /* ====== Role colors ====== */
 .grant--lead{
+  --grant-color:#ffffff;
   background:#0ea5b7;
-  color:#ffffff;
 }
 
 .grant--co{
+  --grant-color:#ffffff;
   background:#111827;
-  color:#ffffff;
   border:1px solid rgba(34,197,94,.55);
 }
 
 .grant--part{
+  --grant-color:#111827;
   background:#f3f4f6;
-  color:#111827;
   border:1px solid rgba(0,0,0,.10);
   box-shadow: 0 10px 24px rgba(0,0,0,.10);
 }
@@ -132,5 +170,42 @@ a.grant-card:focus *{
 .grant--part .tag{
   border-color: rgba(0,0,0,.25);
   background: rgba(255,255,255,.55);
+}
+
+@media (max-width: 575px){
+  .grant-body{
+    flex-direction:column;
+    gap:16px;
+    padding:22px 20px;
+  }
+
+  .grant-logo{
+    flex:none;
+    width:80px;
+    min-height:80px;
+  }
+
+  .grant-logo img{
+    max-height:56px;
+  }
+
+  .grant-title{
+    font-size:1.3rem;
+  }
+
+  .grant-footer{
+    padding:14px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  a.grant-card{
+    transition:none;
+  }
+
+  a.grant-card:hover,
+  a.grant-card:focus{
+    transform:none;
+  }
 }
 
