@@ -1,0 +1,18 @@
+{%- assign supervised_student = nil -%}
+{%- for student_id in include.publication.supervised_authors -%}
+  {%- assign student_records = site.data.students | where: "id", student_id -%}
+  {%- for student_record in student_records -%}
+    {%- if student_record.name == include.name or student_record.author_names contains include.name -%}
+      {%- assign supervised_student = student_record -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if supervised_student -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if include.name == "J. Patracone" or include.name == "J. Frecon" -%}
+  <strong>{{ include.name | escape }}</strong>
+{%- elsif supervised_student -%}
+  <span class="publication-supervised-author" data-student-id="{{ supervised_student.id | escape }}" title="{{ supervised_student.name | escape }} — supervised or co-supervised author">{{ include.name | escape }}<span class="sr-only"> (supervised or co-supervised author)</span></span>
+{%- else -%}
+  {{- include.name | escape -}}
+{%- endif -%}

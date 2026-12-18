@@ -10,7 +10,7 @@
 <li class="publication-row" data-publication-row data-type="{{ publication_type | escape }}" data-search="{{ search_text | strip_newlines | escape }}">
   <div class="publication-row-body">
     <h3 class="publication-row-title"><a class="no-underline" href="{{ publication.url | relative_url }}">{{ publication.title }}</a></h3>
-    <p class="publication-row-authors">{{ publication.authors | escape | replace: "J. Patracone", "<strong>J. Patracone</strong>" | replace: "J. Frecon", "<strong>J. Frecon</strong>" }}</p>
+    <p class="publication-row-authors">{% include publications/authors.html publication=publication %}</p>
     <div class="publication-row-info">
       <span class="publication-kind">{% case publication_type %}{% when "conference" %}Conference{% when "journal" %}Journal{% when "workshop" %}Workshop{% when "thesis" %}Thesis{% when "preprint" %}Preprint{% else %}Upcoming{% endcase %}</span>
       {% if publication_type != "preprint" %}

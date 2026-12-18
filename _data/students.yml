@@ -1,70 +1,92 @@
-- name: Matthieu Muller
+- id: matthieu-muller
+  name: Matthieu Muller
+  author_names: [M. Muller]
   type: postdoc
   year: 2026
   month: "starting: February"
   title: Unfolded Proximal Neural Operators for Inverse Problems in Imaging
   cosupervisor: Loïc Denis
 
-- name: Diego Pinto-Suarez
+- id: diego-pinto-suarez
+  name: Diego Pinto-Suarez
+  author_names: [D. Pinto-Suarez, D. Pinto-Suárez]
   type: phd  
   year: 2025
   month: December
   title: Leveraging monotone operators theory for studying and designing neural architectures
   cosupervisor: Marc Sebban
 
-- name: Volodimir Mitarchuk
+- id: volodimir-mitarchuk
+  name: Volodimir Mitarchuk
+  author_names: [V. Mitarchuk]
   type: postdoc
   year: 2025
   month: January-October
   title: Operator learning in reproducing kernel Banach spaces
 
-- name: Alexin Choisnet
+- id: alexin-choisnet
+  name: Alexin Choisnet
+  author_names: [A. Choisnet]
   type: internship
   year: 2025
   month: May-July
   title: Physics-informed modeling of the optical response of a diffractive structure
   cosupervisor: Nicolas Crespo-Monteiro
 
-- name: Valentin Malquy
+- id: valentin-malquy
+  name: Valentin Malquy
+  author_names: [V. Malquy]
   type: internship
   year: 2025
   month: May-July
   title: Physics-guided machine learning of free-form reflector design
 
-- name: Ben Gao
+- id: ben-gao
+  name: Ben Gao
+  author_names: [B. Gao]
   type: phd  
   year: 2024
   month: October
   title: Toward frugal machine learning with physics-aware models
   cosupervisor: Olivier Alata
 
-- name: Aubin Sionville
+- id: aubin-sionville
+  name: Aubin Sionville
+  author_names: [A. Sionville]
   type: internship  
   year: 2024
   month: May-August
   title: Discovering the laws of physics through the bilevel learning of neural operators
   
-- name: Wynona Bouchenot
+- id: wynona-bouchenot
+  name: Wynona Bouchenot
+  author_names: [W. Bouchenot]
   type: internship  
   year: 2024
   month: May-June
   title: Predicting publications with continuous deep models
   cosupervisor: Antoine Gourru
   
-- name: Abdel-Rahim Mezidi
+- id: abdel-rahim-mezidi
+  name: Abdel-Rahim Mezidi
+  author_names: [A.-R. Mezidi]
   type: phd  
   year: 2023
   month: October
   title: Unveiling and incorporating knowledge in physics-guided machine learning models
   cosupervisor: Amaury Habrard
   
-- name: Antoine Grand
+- id: antoine-grand
+  name: Antoine Grand
+  author_names: [A. Grand]
   type: internship  
   year: 2023
   month: March-September
   title: Multi-task learning of neural ODEs
   
-- name: Abdel-Rahim Mezidi
+- id: abdel-rahim-mezidi
+  name: Abdel-Rahim Mezidi
+  author_names: [A.-R. Mezidi]
   type: internship  
   year: 2023
   month: April-September

@@ -1,6 +1,15 @@
 /* Metadata on individual publication pages. */
 .publication-authors { font-size: var(--text-secondary); line-height: var(--leading-compact); }
 .publication-info { font-size: var(--text-meta); line-height: var(--leading-compact); }
+
+.publication-supervised-author {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: auto;
+  cursor: help;
+}
 .publication-info.publications-page {
   display: flex;
   align-items: baseline;
@@ -38,6 +47,13 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     color: var(--pub-muted);
+  }
+
+  .publication-authors-note {
+    margin: .35rem 0 0;
+    color: var(--pub-muted);
+    font-size: var(--text-meta);
+    line-height: var(--leading-compact);
   }
 
   .publications-controls { margin-top: 1.75rem; }

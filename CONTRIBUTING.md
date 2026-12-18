@@ -42,3 +42,27 @@ The system and edition remain in the tooltip and accessible label.
 The same venue information appears on Publications,
 Related Publications, and individual publication pages. Grant metadata stays
 hidden from publication lists.
+
+Supervised authors are linked explicitly to papers using stable person IDs from
+`_data/students.yml`:
+
+```yaml
+supervised_authors:
+  - abdel-rahim-mezidi
+  - ben-gao
+```
+
+Use the same `id` for every supervision entry belonging to one person. For
+example, Mezidi's internship and PhD entries share `abdel-rahim-mezidi`.
+Each student record has `author_names` for the exact abbreviated or alternative
+spellings used in publication author lists; its full `name` also matches.
+
+Only authors explicitly listed in `supervised_authors` and matching a student
+name or alias receive a dotted underline. Their tooltip and screen-reader text
+explain the supervision relationship. Other co-authors keep their usual styling,
+and J. Patracone / J. Frecon stay bold. The same renderer is used by the main
+list, related lists and publication detail pages.
+
+Omit `supervised_authors` when there are none; its default is an empty array.
+These IDs provide the associations for later publication and ranking summaries;
+no counts are currently displayed.

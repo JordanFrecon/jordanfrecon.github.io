@@ -13,6 +13,7 @@ weight: 5
   <header class="publications-header">
     <h1 class="publications-title">Publications</h1>
     <p class="publications-intro">Research in machine learning, optimization and signal processing.</p>
+    {% include publications/authors-note.html publications=publications %}
   </header>
 
   <div class="publications-controls">

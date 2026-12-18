@@ -6,7 +6,7 @@ layout: default
 <div class="page">
   <h1 class="mt-4 publication-title">{{ page.title }}</h1>
   <div class="publication-authors">
-    {{ page.authors }}
+    {% include publications/authors.html publication=page %}
   </div>
   <div class="publication-info publications-page">
     <span>{{ publication_venue_name | escape }}, {{ page.year }}</span>

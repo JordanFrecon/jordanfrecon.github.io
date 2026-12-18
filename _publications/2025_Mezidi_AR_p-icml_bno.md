@@ -2,6 +2,8 @@
 layout: publication
 title: A Bregman Proximal Viewpoint on Neural Operators
 authors: A.-R. Mezidi, J. Patracone, S. Salzo, A. Habrard, M. Pontil, R. Emonet and M. Sebban
+supervised_authors:
+  - abdel-rahim-mezidi
 publication: icml
 year: 2025
 doi:

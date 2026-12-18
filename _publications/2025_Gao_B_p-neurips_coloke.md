@@ -2,6 +2,8 @@
 layout: publication
 title: Conformal Online Learning of Deep Koopman Linear Embeddings
 authors: B. Gao, J. Patracone, O. Alata, and S. Chrétien
+supervised_authors:
+  - ben-gao
 publication: neurips
 year: 2025
 doi:

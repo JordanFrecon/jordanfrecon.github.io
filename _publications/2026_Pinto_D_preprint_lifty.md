@@ -2,6 +2,8 @@
 layout: publication
 title: Principled Backpropagation-Free Training via Layerwise Fenchel-Young Lifting
 authors: D. Pinto-Suarez, J. Patracone and M. Sebban
+supervised_authors:
+  - diego-pinto-suarez
 publication: preprint
 hal: https://hal.science/hal-05624884
 year: 2026

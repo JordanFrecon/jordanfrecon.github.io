@@ -106,6 +106,7 @@ defaults:
       type: "publications"
     values:
       grants: []
+      supervised_authors: []
   - scope:
       path: ""
       type: "projects"

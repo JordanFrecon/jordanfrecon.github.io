@@ -1,0 +1,17 @@
+{%- assign author_source = include.publication.authors | default: "" -%}
+{%- assign author_names = author_source | replace: ", and ", ", " | replace: " and ", ", " | split: "," -%}
+{%- for author_token in author_names -%}
+  {%- assign author_name = author_token | strip -%}
+  {%- unless forloop.first -%}
+    {%- assign author_separator = ", " -%}
+    {%- if forloop.last -%}
+      {%- if author_source contains ", and " -%}
+        {%- assign author_separator = ", and " -%}
+      {%- elsif author_source contains " and " -%}
+        {%- assign author_separator = " and " -%}
+      {%- endif -%}
+    {%- endif -%}
+    {{- author_separator -}}
+  {%- endunless -%}
+  {%- include publications/author-name.html publication=include.publication name=author_name -%}
+{%- endfor -%}

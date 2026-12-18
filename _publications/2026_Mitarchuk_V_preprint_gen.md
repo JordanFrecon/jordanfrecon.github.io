@@ -2,6 +2,8 @@
 layout: publication
 title: "The Metric Matters: Certifying Generative Models with Validation and PAC-Bayes Bounds"
 authors: V. Mitarchuk, A. Habrard, Q. Bertrand, J. Patracone, G. Gasso and R. Emonet
+supervised_authors:
+  - volodimir-mitarchuk
 publication: preprint
 year: 2026
 doi:

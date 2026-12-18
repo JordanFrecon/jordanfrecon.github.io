@@ -2,6 +2,8 @@
 layout: publication
 title: Apprentissage incrémental de l'opérateur de Koopman pour systèmes non-autonomes via prédiction conforme
 authors: B. Gao, J. Patracone, O. Alata, and S. Chrétien
+supervised_authors:
+  - ben-gao
 publication: gretsi
 hal: https://hal.science/hal-05024738
 year: 2025

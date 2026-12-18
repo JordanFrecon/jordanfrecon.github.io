@@ -1,0 +1,6 @@
+{% for publication_with_authors in include.publications %}
+  {% if publication_with_authors.supervised_authors.size > 0 %}
+    <p class="publication-authors-note">Underlined names indicate students or postdocs I have supervised or co-supervised.</p>
+    {% break %}
+  {% endif %}
+{% endfor %}

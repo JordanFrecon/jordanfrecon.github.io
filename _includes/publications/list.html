@@ -2,6 +2,7 @@
 {% assign list_id = include.id_prefix | default: "related" %}
 
 <div class="publications-page" data-publication-list>
+  {% include publications/authors-note.html publications=publication_list %}
   <ol class="publication-rows">
     {% for publication in publication_list %}
       {% include publications/catalog-item.html publication=publication id_prefix=list_id show_year=true %}
