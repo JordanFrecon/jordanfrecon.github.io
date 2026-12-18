@@ -42,9 +42,9 @@ a:hover { color: var(--site-accent-hover); }
 
 .answer {
     display:none;
-    background-color: rgba($primary, 0.08);
+    background-color: var(--site-subtle);
     padding:5px;
-    border: 2px solid $primary;
+    border: 2px solid var(--site-accent);
     border-radius: 10px;
 }
 

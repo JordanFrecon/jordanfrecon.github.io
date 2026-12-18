@@ -137,7 +137,7 @@
   }
 
   pre {
-    background: $light;
+    background: var(--site-subtle);
     border: 1px solid #ddd;
     color: $dark;
     font-family: var(--font-mono);
@@ -153,7 +153,7 @@
   }
 
   code.highlighter-rouge {
-    background-color: $light;
+    background-color: var(--site-subtle);
     color: $dark;
     border-radius: 3px;
     margin: 0;
@@ -182,12 +182,12 @@
       padding-bottom: 12px;
       font-weight: 500;
       text-align: left;
-      background-color: $primary;
+      background-color: var(--site-accent-fill);
       color: white;
     }
 
     tr:nth-child(even) {
-      background-color: $light;
+      background-color: var(--site-subtle);
     }
   }
   

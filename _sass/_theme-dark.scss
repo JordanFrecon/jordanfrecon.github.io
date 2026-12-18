@@ -41,7 +41,7 @@ $dark-900: #17191a;
 
   // Cards
   .card {
-    background-color: $dark-600;
+    background-color: var(--site-subtle);
   }
 
   .card.border {

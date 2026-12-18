@@ -17,7 +17,7 @@
 .navbar-themed {
   .navbar-brand,
   .navbar-nav .nav-link.active {
-    @include themed(color, $text-black, $text-white);
+    color: var(--site-text);
   }
 
   .navbar-nav .nav-link {
@@ -26,11 +26,11 @@
 }
 
 .text-themed {
-  @include themed(color, $text-black, $text-white);
+  color: var(--site-text);
 }
 
 .bg-themed {
-  @include themed(background-color, $light, $dark);
+  background-color: var(--site-subtle);
 }
 
 .switch-toggle .btn-holder {
