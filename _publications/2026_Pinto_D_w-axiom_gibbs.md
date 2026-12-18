@@ -7,6 +7,9 @@ year: 2026
 doi:
 image: False
 type: workshop
+grants:
+  - 2025_monalisa
+  - 2024_melissa
 project: deepLearning
 nopdf: True
 nobib: True

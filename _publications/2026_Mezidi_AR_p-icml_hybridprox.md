@@ -10,6 +10,8 @@ type: conference
 grants:
   - 2023_unikpiml
   - 2024_unikpiml
+  - 2025_monalisa
+  - 2024_melissa
 project: physics
 nobib: True
 nopdf: True
