@@ -1,6 +1,6 @@
 {%- assign items = accordion_items | strip | newline_to_br | split: '---<br />' -%}
 
-<div class="list-group my-3" id="{{ include.id }}">
+<div class="list-group my-3 course-accordion" id="{{ include.id }}">
 
   {% assign counter = 0 %}
   {% for item in items %}
@@ -10,9 +10,9 @@
   <div class="card">
     <div class="card-header" id="heading-{{ include.id }}-{{ counter }}">
       <h5 class="mb-0">
-        <a class="btn btn-link" data-toggle="collapse" data-target="#collapse-{{ include.id }}-{{ counter }}" aria-expanded="false" aria-controls="collapse-{{ include.id }}-{{ counter }}">
-          {{ item_object[0] }}
-        </a>
+        <button class="btn btn-link accordion-toggle" type="button" data-toggle="collapse" data-target="#collapse-{{ include.id }}-{{ counter }}" aria-expanded="false" aria-controls="collapse-{{ include.id }}-{{ counter }}">
+          <span class="accordion-label">{{ item_object[0] }}</span>
+        </button>
       </h5>
     </div>
 

@@ -4,7 +4,7 @@
     {% for course in site.courses %}
       <li class="course-item">
         <a class="course-link no-underline" href="{{ course.url | relative_url }}">{{ course.title | escape }}</a>
-        {% if course.year %}<span class="course-level">({{ course.year | replace: "Msc", "MSc" | escape }})</span>{% endif %}
+        {% if course.year %}<span class="course-level">({{ course.year | replace: "2nd year", "MSc 1" | replace: "1st year", "BSc 3" | replace: "Msc", "MSc" | escape }})</span>{% endif %}
       </li>
     {% endfor %}
   </ul>
