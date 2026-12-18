@@ -26,8 +26,10 @@
 
   {% assign interns = supervision_students | where: "type", "internship" %}
   {% if interns.size > 0 %}
-    <section class="supervision-interns" aria-labelledby="supervision-interns-title">
-      <h2 class="supervision-group-title supervision-interns-title" id="supervision-interns-title">Interns</h2>
+    <details class="supervision-interns" aria-labelledby="supervision-interns-title">
+      <summary class="supervision-interns-toggle">
+        <h2 class="supervision-group-title" id="supervision-interns-title">Interns</h2>
+      </summary>
       <ul>
         {% for student in interns %}
           <li data-student-id="{{ student.id | escape }}" data-supervision-type="internship">
@@ -36,6 +38,6 @@
           </li>
         {% endfor %}
       </ul>
-    </section>
+    </details>
   {% endif %}
 </section>
