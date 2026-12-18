@@ -8,7 +8,7 @@
     {% assign researchers = supervision_students | where: "type", researcher_type %}
     {% if researchers.size > 0 %}
       <section class="supervision-group" aria-labelledby="supervision-{{ researcher_type }}-title">
-        <h2 class="supervision-group-title" id="supervision-{{ researcher_type }}-title">{% if researcher_type == "postdoc" %}Postdoctoral researchers{% else %}PhD students{% endif %}</h2>
+        <h2 class="supervision-group-title" id="supervision-{{ researcher_type }}-title">{% if researcher_type == "postdoc" %}Postdocs{% else %}PhD students{% endif %}</h2>
         <ul class="supervision-researchers">
           {% for student in researchers %}
             <li class="supervision-researcher" data-student-id="{{ student.id | escape }}" data-supervision-type="{{ researcher_type }}">

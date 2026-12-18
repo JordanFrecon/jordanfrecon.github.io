@@ -1,13 +1,16 @@
-<div class="col mt-4">
-  <div class="timeline-body bg-themed">
+<section class="col mt-4 career-timeline" aria-labelledby="career-timeline-title">
+  <h2 class="timeline-title" id="career-timeline-title">Experience &amp; Education</h2>
+  <ol class="timeline-body publications-page">
     {% for item in site.data.timeline %}
-      <div class="timeline-item">
-        <div class="content">
-          <h2>{{ item.title }}</h2>
-          <h6 class="date">{{ item.from }} — {{ item.to }}</h6>
-          <p>{{ item.description }}</p>
+      <li class="timeline-item{% if item.to == 'Present' %} timeline-item--current{% endif %}">
+        <div class="timeline-date">
+          <time datetime="{{ item.from }}">{{ item.from }}</time><span aria-hidden="true"> — </span><span class="sr-only"> to </span>{% if item.to == 'Present' %}<span class="timeline-present">Present</span>{% else %}<time datetime="{{ item.to }}">{{ item.to }}</time>{% endif %}
         </div>
-      </div>
+        <div class="timeline-content">
+          <h3 class="timeline-role">{{ item.title | escape }}</h3>
+          <p class="timeline-description">{{ item.description }}</p>
+        </div>
+      </li>
     {% endfor %}
-  </div>
-</div>
+  </ol>
+</section>
