@@ -4,6 +4,14 @@ permalink: /grants/
 weight: 3
 ---
 
+<p class="grants-intro">
+  Since my appointment as a tenured faculty member, I have led
+  (<span class="grant-tag grant--lead">PI</span>) or co-led
+  (<span class="grant-tag grant--co">Co-PI</span>) several research grants.
+  I am very grateful to all my colleagues who have invited me to contribute my expertise
+  to their projects (<span class="grant-tag grant--part">Partner</span>).
+</p>
+
 {% assign current_year = site.time | date: "%Y" | plus: 0 %}
 {% assign grants = site.grants | sort: "start" | reverse %}
 {% assign pi_grants = grants | where: "role", "PI" %}

@@ -1,3 +1,4 @@
+.grants-intro,
 .grants-section{
   --grant-surface:#ffffff;
   --grant-text:#283440;
@@ -6,6 +7,22 @@
   --grant-hover-border:#9aa8b5;
   --grant-badge-bg:#edf2f5;
   --grant-badge-text:#435866;
+}
+
+.grants-intro{
+  margin:1.75rem 0 0;
+  font-size:.95rem;
+  line-height:1.9;
+}
+
+.grants-intro .grant-tag{
+  display:inline-block;
+  font-size:.8em;
+  line-height:1.5;
+  white-space:nowrap;
+}
+
+.grants-section{
   margin-top:1.75rem;
 }
 
@@ -186,6 +203,7 @@ a.grant-card:focus-visible{
   --grant-badge-text:#4c5d80;
 }
 
+[data-theme="dark"] .grants-intro,
 [data-theme="dark"] .grants-section{
   --grant-surface:#20252a;
   --grant-text:#e2e7ec;
