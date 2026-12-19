@@ -1,6 +1,13 @@
 - title: Associate Professor, MALICE Inria, LabHC
   from: 2023
   to: Present
+  logos:
+    - light: /images/logos/inria.png
+      dark: /images/logos/inria-white.png
+      alt: Inria
+    - light: /images/logos/labhc.png
+      dark: /images/logos/labhc-white.png
+      alt: Laboratoire Hubert Curien
   description: <b>Team:</b> MALICE Inria<br>
                <b>Laboratory:</b> Laboratoire Hubert Curien (LabHC)<br>
                <b>Teaching institution:</b> Télécom Saint-Etienne, Jean Monnet University, Université de Lyon<br>
@@ -8,6 +15,10 @@
 - title: Associate Professor, Data Intelligence, LabHC
   from: 2022
   to: 2023
+  logos:
+    - light: /images/logos/labhc.png
+      dark: /images/logos/labhc-white.png
+      alt: Laboratoire Hubert Curien
   description: <b>Team:</b> Data Intelligence<br>
                <b>Laboratory:</b> Laboratoire Hubert Curien (LabHC)<br>
                <b>Teaching institution:</b> Télécom Saint-Etienne, Jean Monnet University, Université de Lyon<br>
@@ -35,6 +46,9 @@
 - title: Ph.D., Sisyphe, LPENSL
   from: 2013
   to: 2016
+  logos:
+    - light: /images/logos/lpensl.jpg
+      alt: Laboratoire de Physique de l’ENS de Lyon
   description: <b>Team:</b> Signaux, systèmes et physique (Sisyphe)<br>
                <b>Laboratory:</b> Laboratoire de Physique de l'ENS de Lyon (LPENSL)<br>
                <b>Supervisors:</b> Patrice Abry and Nelly Pustelnik<br>
