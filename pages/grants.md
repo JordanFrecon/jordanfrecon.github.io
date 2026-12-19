@@ -5,6 +5,8 @@ permalink: /grants/
 weight: 3
 ---
 
+<h1>Grants</h1>
+
 <p class="grants-intro">
   Since my appointment as a tenured faculty member, I have led
   (<span class="grant-tag grant--lead">PI</span>) or co-led
