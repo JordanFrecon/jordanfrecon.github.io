@@ -13,8 +13,7 @@ weight: 5
 <div class="publications-page" data-publication-catalog>
   <header class="publications-header">
     <h1 class="publications-title">Publications</h1>
-    <p class="publications-intro">Research in machine learning, optimization and signal processing.</p>
-    {% include publications/authors-note.html publications=publications %}
+    <p class="publications-intro">Underlined names indicate students or postdocs I have supervised or co-supervised.</p>
   </header>
 
   <div class="publications-controls">

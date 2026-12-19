@@ -1,5 +1,6 @@
 <div class="projects-page publications-page col-lg-10 mx-auto mt-5">
   <h1>Projects</h1>
+  <p>My research has evolved from scale invariance and statistical signal analysis toward the mathematical foundations of machine learning, with a growing focus on structured neural models and dynamical systems.</p>
   {% assign project_groups = "present,past" | split: "," %}
   {% for project_group in project_groups %}
     {% assign grouped_projects = site.projects | where: "status", project_group | sort: "order" %}
