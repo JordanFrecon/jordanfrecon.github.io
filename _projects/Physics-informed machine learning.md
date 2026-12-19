@@ -1,14 +1,15 @@
 ---
-name: Physics-informed Machine Learning
+name: Physics-Informed Machine Learning
 status: present
-order: 4
-tools: [Neural operators, Physics-informed models, Dynamical systems]
+order: 3
+tools: [Neural operators, PINNs, Hybrid models]
 image: /images/projects/physics_preview.png
-description: Incorporating physical knowledge into learned models and uncovering structure from data.
+description: Integrating physical prior knowledge into learned models and uncovering missing physics from data.
+research_question: How can prior physical knowledge guide learning?
 layout: project
 keyword: physics
 year_added: 2024
 ---
 
-This topic studies how physical knowledge can guide machine learning. Neural operators and hybrid differentiable models connect data-driven learning with the structure of physical problems.
+This topic studies how physical knowledge can guide machine learning and how missing physical structure can be inferred from observations. Neural operators, physics-informed neural networks and hybrid models connect data-driven learning with physical principles.
 

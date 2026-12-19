@@ -3,9 +3,15 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{{ site.description }}">
+  {% assign meta_description = site.description %}
+  {% assign meta_title = site.title %}
+  {% if page.layout == "project" %}
+    {% assign meta_description = page.description %}
+    {% capture meta_title %}{{ page.name }} | {{ site.title }}{% endcapture %}
+  {% endif %}
+  <meta name="description" content="{{ meta_description | strip_html | strip_newlines | escape }}">
 
-  <title>{{ site.title }}</title>
+  <title>{{ meta_title | escape }}</title>
   <link rel="shortcut icon" type="image/x-icon" href="{{ '/assets/favicon.ico' | relative_url }}">
 
   <!-- Theme style -->

@@ -7,6 +7,10 @@ layout: page
 {{ page.description }}
 </p>
 
+{% if page.research_question %}
+  <p class="project-question"><strong>Research question:</strong> {{ page.research_question | escape }}</p>
+{% endif %}
+
 {{ content }}
 
 

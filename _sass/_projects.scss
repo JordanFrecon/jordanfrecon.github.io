@@ -23,6 +23,12 @@
 
 .projects-group { margin-top: 1.75rem; }
 .projects-group-title { margin: 0 0 1rem; font-size: var(--text-section); }
+.project-question {
+  margin: .75rem 0 1.5rem;
+  color: var(--site-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
 
 .projects-masonry {
   display: grid;

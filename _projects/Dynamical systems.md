@@ -1,10 +1,11 @@
 ---
 name: Learning Dynamical Systems
 status: present
-order: 5
-tools: [Koopman operator, Online learning, Dynamical systems]
+order: 4
+tools: [Koopman operators, Operator learning, Forecasting]
 image: /images/projects/dynamical_system.png
-description: Learning representations and predictive models of nonlinear and evolving dynamical systems.
+description: Learning representations, evolution operators and governing laws of dynamical systems.
+research_question: How can we identify and predict evolution laws?
 layout: project
 keyword: dynamicalSyst
 year_added: 2025

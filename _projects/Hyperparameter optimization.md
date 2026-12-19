@@ -1,10 +1,11 @@
 ---
 name: Hyperparameter Optimization
 status: present
-order: 2
+order: 7
 tools: [Bilevel optimization, Nonsmooth optimization, Model selection]
 image: /images/projects/hyperparamOpt_preview.png
-description: Learning model hyperparameters through bilevel and nonsmooth optimization.
+description: Learning model hyperparameters and structural properties through optimization.
+research_question: How can we automatically learn model structure and hyperparameters?
 layout: project
 keyword: hyperparamOpt
 year_added: 2018

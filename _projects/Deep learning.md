@@ -2,9 +2,10 @@
 name: Structured Neural Architectures
 status: present
 order: 1
-tools: [Unrolled networks, Proximal methods, Neural operators]
+tools: [Proximal operators, Bregman geometry, Unrolled networks]
 image: /images/projects/deepLearning_preview.jpg
-description: Designing neural architectures from optimization algorithms, proximal operators and mathematical structure.
+description: Designing neural architectures grounded in variational principles and operator theory.
+research_question: What structure should models have?
 layout: project
 keyword: deepLearning
 year_added: 2022
