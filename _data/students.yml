@@ -1,3 +1,38 @@
+- id: tiago-eche
+  name: Tiago Eche
+  author_names: [T. Eche]
+  type: internship
+  year: 2026
+  month: May-July
+  title: Online learning under conformal-based model selection
+
+- id: abdoul-diagne
+  name: Abdoul Diagne
+  author_names: [A. Diagne]
+  type: internship
+  year: 2026
+  month: April-June
+  title: Improving the robustness of COLoKe to outliers and noise in dynamical systems
+  cosupervisor: Olivier Alata
+
+- id: taha-el-fakir
+  name: Taha El Fakir
+  author_names: [T. El Fakir]
+  type: internship
+  year: 2026
+  month: April-June
+  title: Extending COLoKe to non-autonomous dynamical systems
+  cosupervisor: Stéphane Chrétien
+
+- id: loris-cassoulet
+  name: Loris Cassoulet
+  author_names: [L. Cassoulet]
+  type: internship
+  year: 2026
+  month: April-August
+  title: "Neural networks: representation theorems, sparsity, and stochastic interpolation"
+  cosupervisor: Stéphane Chrétien
+
 - id: matthieu-muller
   name: Matthieu Muller
   author_names: [M. Muller]

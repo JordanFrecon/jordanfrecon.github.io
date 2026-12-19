@@ -1,4 +1,6 @@
-{% assign supervision_students = site.data.students | sort: "year" | reverse %}
+{% assign dated_students = site.data.students | where_exp: "student", "student.year != nil" | sort: "year" | reverse %}
+{% assign undated_students = site.data.students | where_exp: "student", "student.year == nil" %}
+{% assign supervision_students = dated_students | concat: undated_students %}
 {% assign researcher_types = "postdoc,phd" | split: "," %}
 
 <section class="supervision publications-page" aria-labelledby="supervision-title">
@@ -32,9 +34,10 @@
       </summary>
       <ul>
         {% for student in interns %}
+          {% assign internship_period = student.month | append: " " | append: student.year | strip %}
           <li data-student-id="{{ student.id | escape }}" data-supervision-type="internship">
             <strong>{{ student.name | escape }}</strong>
-            <span class="supervision-intern-meta">({{ student.month | escape }} {{ student.year }}){% if student.cosupervisor %} · Co-supervised with {{ student.cosupervisor | escape }}{% endif %}</span>
+            <span class="supervision-intern-meta">{% if internship_period != "" %}({{ internship_period | escape }}){% endif %}{% if student.cosupervisor %}{% if internship_period != "" %} · {% endif %}Co-supervised with {{ student.cosupervisor | escape }}{% endif %}</span>
           </li>
         {% endfor %}
       </ul>
