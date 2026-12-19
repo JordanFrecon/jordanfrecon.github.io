@@ -65,8 +65,10 @@ permalink: /teaching-load/
               {% for course in record.courses %}
                 {% assign course_eqtd = course.hours.CM | times: site.data.teaching_load.cm_coefficient | plus: course.hours.TD | plus: course.hours.TP | round: 2 %}
                 {% assign course_labels = load_labels.courses[course.title] %}
+                {% assign french_view_title = course_labels.fr | default: course.title %}
+                {% if course_labels.source_language == 'en' %}{% assign french_view_title = course_labels.en | default: course.title %}{% endif %}
                 <tr>
-                  <th scope="row"><span class="teaching-load-course" data-course-title-language="en" lang="en">{{ course_labels.en | default: course.title | escape }}</span><span class="teaching-load-course" data-course-title-language="fr" lang="fr" hidden>{{ course_labels.fr | default: course.title | escape }}</span><span class="teaching-load-programme">{{ load_labels.components[course.component] | default: course.component | escape }} · {{ course.program | escape }}{% if course.period %} · {{ course.period | escape }}{% endif %}</span></th>
+                  <th scope="row"><span class="teaching-load-course" data-course-title-language="en" lang="en">{{ course_labels.en | default: course.title | escape }}</span><span class="teaching-load-course" data-course-title-language="fr" lang="{{ course_labels.source_language | default: 'fr' }}" hidden>{{ french_view_title | escape }}</span><span class="teaching-load-programme">{{ load_labels.components[course.component] | default: course.component | escape }} · {{ course.program | escape }}{% if course.period %} · {{ course.period | escape }}{% endif %}</span></th>
                   <td>{{ course.hours.CM }}</td><td>{{ course.hours.TD }}</td><td>{{ course.hours.TP }}</td><td>{{ course_eqtd }}</td>
                 </tr>
               {% endfor %}

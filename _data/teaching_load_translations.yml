@@ -13,32 +13,32 @@ courses:
     en: Python and Data Science
     fr: Python et sciences de données
   Machine learning:
+    source_language: en
     en: Machine Learning
-    fr: Apprentissage automatique
   Stage fin d'études:
     en: Final-Year Internship
     fr: Stage de fin d'études
   Deep Learning:
+    source_language: en
     en: Deep Learning
-    fr: Apprentissage profond
   Alternance:
     en: Work-Study Supervision
     fr: Alternance
   Algorithms for data analysis:
+    source_language: en
     en: Algorithms for Data Analysis
-    fr: Algorithmes pour l'analyse de données
   Statistiques inférentielles:
     en: Statistical Inference
     fr: Statistiques inférentielles
   Big Data project:
+    source_language: en
     en: Big Data Project
-    fr: Projet Big Data
   Qualité de fonctionnement:
     en: System Dependability
     fr: Qualité de fonctionnement
   UE Advanced Machine Learning:
+    source_language: en
     en: Advanced Machine Learning
-    fr: Apprentissage automatique avancé
   Projet d'ingénierie:
     en: Engineering Project
     fr: Projet d'ingénierie
