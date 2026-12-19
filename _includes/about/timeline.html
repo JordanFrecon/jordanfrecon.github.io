@@ -10,7 +10,7 @@
           {% if item.logos.size > 0 %}
             <div class="timeline-logos">
               {% for logo in item.logos %}
-                <div class="timeline-logo{% if logo.dark %} timeline-logo--themed{% endif %}{% if logo.dark_filter == 'white' %} timeline-logo--dark-white{% endif %}{% if logo.light_filter == 'invert' %} timeline-logo--light-invert{% endif %}">
+                <div class="timeline-logo{% if logo.size == 'compact' %} timeline-logo--compact{% endif %}{% if logo.dark %} timeline-logo--themed{% endif %}{% if logo.dark_filter == 'white' %} timeline-logo--dark-white{% endif %}{% if logo.light_filter == 'invert' %} timeline-logo--light-invert{% endif %}">
                   <img class="timeline-logo-light" src="{{ logo.light | relative_url }}" alt="{{ logo.alt | escape }}">
                   {% if logo.dark %}<img class="timeline-logo-dark" src="{{ logo.dark | relative_url }}" alt="{{ logo.alt | escape }}">{% endif %}
                 </div>

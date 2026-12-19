@@ -29,6 +29,7 @@
   to: 2022
   logos:
     - light: /images/logos/litis.png
+      size: compact
       dark_filter: white
       alt: LITIS
       source: https://litislab.fr/img/logo2.png
@@ -43,6 +44,7 @@
   to: 2020
   logos:
     - light: /images/logos/iit-white.png
+      size: compact
       light_filter: invert
       alt: Istituto Italiano di Tecnologia
       source: https://www.iit.it/o/iit-theme/images/iit-logo_w.png
@@ -72,6 +74,7 @@
   to: 2013
   logos:
     - light: /images/logos/ens-lyon.svg
+      size: compact
       dark_filter: white
       alt: ENS de Lyon
       source: https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg

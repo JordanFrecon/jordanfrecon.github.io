@@ -87,12 +87,15 @@
     width: auto;
     height: auto;
     max-width: 100%;
-    max-height: 3.25rem;
+    max-height: 4rem;
     margin: 0;
     object-fit: contain;
   }
 
   .timeline-logo .timeline-logo-dark { display: none; }
+
+  /* Balance visible artwork, accounting for wide wordmarks and padded files. */
+  .timeline-logo--compact img { width: 6.5rem; }
 
   .timeline-logo--light-invert img { filter: invert(1); }
 
@@ -149,20 +152,17 @@
     }
 
     .timeline-sidebar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem;
+      display: block;
     }
 
     .timeline-logos {
       flex-direction: row;
-      width: 7.5rem;
-      max-width: 45%;
+      width: 100%;
+      min-height: 4rem;
+      margin-top: .4rem;
       padding: .25rem 0;
     }
 
-    .timeline-logo { flex: 1; }
-    .timeline-logo img { max-height: 2.5rem; }
+    .timeline-logo { flex: 0 1 7.5rem; }
   }
 }
