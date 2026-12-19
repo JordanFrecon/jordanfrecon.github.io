@@ -2,7 +2,7 @@
 name: Adversarial and Robust Machine Learning
 status: present
 order: 7
-tools: [Neural networks, Proximal algorithms]
+tools: [Adversarial attacks, Data corruption]
 image: /images/projects/adversary_preview.png
 description: Establishing guarantees for crafting and defending against adversarial attacks or outliers.
 layout: project
