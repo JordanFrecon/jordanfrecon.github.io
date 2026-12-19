@@ -165,6 +165,13 @@ axiom:
   acronym: AXIOM
   type: workshop
 
+optique-bfc:
+  name: Congrès OPTIQUE Bourgogne Franche-Comté
+  acronym: OPTIQUE BFC
+  type: workshop
+  url: https://www.sfoptique.org/pages/sfo/congres-optique/optique-bfc-2026/
+  location: Dijon, France
+
 preprint:
   name: Preprint
   type: preprint
