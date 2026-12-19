@@ -1,18 +1,14 @@
 ---
-name: Training of Neural Networks
+name: Hyperparameter Optimization
 status: present
 order: 2
-tools: [Optimization, Initialization, Bilevel learning]
-image: /images/projects/training-neural-networks.webp
-description: Optimization, initialization and hyperparameter learning for reliable neural network training.
+tools: [Bilevel optimization, Nonsmooth optimization, Model selection]
+image: /images/projects/hyperparamOpt_preview.png
+description: Learning model hyperparameters through bilevel and nonsmooth optimization.
 layout: project
 keyword: hyperparamOpt
 year_added: 2018
 --- 
-
-This topic covers optimization-based training, activation-aware initialization and learning methods with mathematical guarantees. It also includes earlier work on bilevel optimization and the selection of model hyperparameters.
-
-## Bilevel and hyperparameter optimization
 
 ![preview](/images/projects/hyperparamOpt_space.png)
 

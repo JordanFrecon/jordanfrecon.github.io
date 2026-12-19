@@ -1,7 +1,7 @@
 ---
 name: Learning Dynamical Systems
 status: present
-order: 4
+order: 5
 tools: [Koopman operator, Online learning, Dynamical systems]
 image: /images/projects/dynamical_system.png
 description: Learning representations and predictive models of nonlinear and evolving dynamical systems.

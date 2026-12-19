@@ -1,7 +1,7 @@
 ---
 name: Physics-informed Machine Learning
 status: present
-order: 3
+order: 4
 tools: [Neural operators, Physics-informed models, Dynamical systems]
 image: /images/projects/physics_preview.png
 description: Incorporating physical knowledge into learned models and uncovering structure from data.

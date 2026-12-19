@@ -8,7 +8,7 @@ publication: preprint
 year: 2026
 doi:
 image: False
-project: hyperparamOpt
+project: neuralTraining
 nopdf: True
 nobib: True
 ---

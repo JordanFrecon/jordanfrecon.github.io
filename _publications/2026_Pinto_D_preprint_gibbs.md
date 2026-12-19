@@ -12,7 +12,7 @@ image: False
 grants:
   - 2025_monalisa
   - 2024_melissa
-project: hyperparamOpt
+project: neuralTraining
 nopdf: True
 nobib: True
 ---

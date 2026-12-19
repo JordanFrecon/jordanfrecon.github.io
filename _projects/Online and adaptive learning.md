@@ -1,7 +1,7 @@
 ---
 name: Online and Adaptive Learning
 status: present
-order: 5
+order: 6
 tools: [Online learning, Conformal methods, Concept drift]
 image: /images/projects/online-adaptive-learning.webp
 description: Adapting models to evolving data streams while deciding when an update is warranted.
