@@ -4,6 +4,8 @@ title: Teaching Load
 permalink: /teaching-load/
 ---
 
+{% assign load_labels = site.data.teaching_load_translations %}
+
 <div class="teaching-load" data-teaching-load>
   <header class="teaching-load-header">
     <h1>Teaching Load</h1>
@@ -11,12 +13,21 @@ permalink: /teaching-load/
   </header>
 
   <div class="teaching-load-controls" data-load-controls hidden>
-    <label for="teaching-load-year">Academic year</label>
-    <select id="teaching-load-year" aria-controls="teaching-load-years">
-      {% for record in site.data.teaching_load.years %}
-        <option value="{{ record.year }}">{{ record.year | replace: '-', '–' }}</option>
-      {% endfor %}
-    </select>
+    <div class="teaching-load-year-control">
+      <label for="teaching-load-year">Academic year</label>
+      <select id="teaching-load-year" aria-controls="teaching-load-years">
+        {% for record in site.data.teaching_load.years %}
+          <option value="{{ record.year }}">{{ record.year | replace: '-', '–' }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="teaching-load-language">
+      <span class="teaching-load-language-label">Course names</span>
+      <div class="teaching-load-language-buttons" role="group" aria-label="Course name language">
+        <button type="button" data-course-language="en" aria-pressed="true" aria-label="Show course names in English">EN</button>
+        <button type="button" data-course-language="fr" aria-pressed="false" aria-label="Show course names in French">FR</button>
+      </div>
+    </div>
   </div>
 
   <p class="teaching-load-key">CM: lectures · TD: tutorials · TP: practical classes. Hours are converted to tutorial equivalents (EqTD) using {{ site.data.teaching_load.cm_coefficient }} × CM + TD + TP.</p>
@@ -53,8 +64,9 @@ permalink: /teaching-load/
             <tbody>
               {% for course in record.courses %}
                 {% assign course_eqtd = course.hours.CM | times: site.data.teaching_load.cm_coefficient | plus: course.hours.TD | plus: course.hours.TP | round: 2 %}
+                {% assign course_labels = load_labels.courses[course.title] %}
                 <tr>
-                  <th scope="row"><span class="teaching-load-course">{{ course.title | escape }}</span><span class="teaching-load-programme">{{ course.component | escape }} · {{ course.program | escape }}{% if course.period %} · {{ course.period | escape }}{% endif %}</span></th>
+                  <th scope="row"><span class="teaching-load-course" data-course-title-language="en" lang="en">{{ course_labels.en | default: course.title | escape }}</span><span class="teaching-load-course" data-course-title-language="fr" lang="fr" hidden>{{ course_labels.fr | default: course.title | escape }}</span><span class="teaching-load-programme">{{ load_labels.components[course.component] | default: course.component | escape }} · {{ course.program | escape }}{% if course.period %} · {{ course.period | escape }}{% endif %}</span></th>
                   <td>{{ course.hours.CM }}</td><td>{{ course.hours.TD }}</td><td>{{ course.hours.TP }}</td><td>{{ course_eqtd }}</td>
                 </tr>
               {% endfor %}
@@ -71,7 +83,7 @@ permalink: /teaching-load/
               <thead><tr><th scope="col">Role / responsibility</th><th scope="col">Structure</th><th scope="col">EqTD</th></tr></thead>
               <tbody>
                 {% for duty in record.institutional_duties %}
-                  <tr><th scope="row"><span class="teaching-load-course">{{ duty.function | escape }}</span>{% if duty.comments %}<span class="teaching-load-programme">{{ duty.comments | escape }}</span>{% endif %}</th><td>{{ duty.structure | escape }}</td><td>{{ duty.eqTD }}</td></tr>
+                  <tr><th scope="row"><span class="teaching-load-course">{{ load_labels.functions[duty.function] | default: duty.function | escape }}</span>{% if duty.comments %}<span class="teaching-load-programme">{{ load_labels.responsibilities[duty.comments] | default: duty.comments | escape }}</span>{% endif %}</th><td>{{ load_labels.components[duty.structure] | default: duty.structure | escape }}</td><td>{{ duty.eqTD }}</td></tr>
                 {% endfor %}
               </tbody>
               <tfoot><tr><th scope="row" colspan="2">Total institutional duties</th><td>{{ load_duties }}</td></tr></tfoot>

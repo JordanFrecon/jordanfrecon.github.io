@@ -14,6 +14,23 @@
   showYear(hasYear(yearFromHash()) ? yearFromHash() : select.value);
   root.querySelector('[data-load-controls]').hidden = false;
 
+  const languageButtons = [...root.querySelectorAll('[data-course-language]')];
+  const courseTitles = [...root.querySelectorAll('[data-course-title-language]')];
+  const showLanguage = language => {
+    courseTitles.forEach(title => { title.hidden = title.dataset.courseTitleLanguage !== language; });
+    languageButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.courseLanguage === language));
+    });
+  };
+  let savedLanguage = 'en';
+  try { if (window.localStorage.getItem('teaching-load-language') === 'fr') savedLanguage = 'fr'; } catch { /* Use English by default. */ }
+  showLanguage(savedLanguage);
+  languageButtons.forEach(button => button.addEventListener('click', () => {
+    const language = button.dataset.courseLanguage;
+    showLanguage(language);
+    try { window.localStorage.setItem('teaching-load-language', language); } catch { /* The switch still works. */ }
+  }));
+
   select.addEventListener('change', () => {
     if (!hasYear(select.value)) return;
     showYear(select.value);

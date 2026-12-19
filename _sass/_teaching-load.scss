@@ -31,6 +31,31 @@
     font-size: var(--text-meta);
     line-height: var(--leading-body);
   }
+  .teaching-load-year-control,
+  .teaching-load-language { display: flex; align-items: center; gap: .6rem 1rem; }
+  .teaching-load-language { margin-left: auto; }
+  .teaching-load-language-label { color: var(--site-muted); font-size: var(--text-meta); }
+  .teaching-load-language-buttons {
+    display: inline-flex;
+    gap: .15rem;
+    padding: .2rem;
+    border: 1px solid var(--site-border);
+    border-radius: 5px;
+    background: var(--site-subtle);
+    button {
+      padding: .3rem .55rem;
+      border: 0;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--site-muted);
+      font: inherit;
+      font-size: var(--text-meta);
+      font-weight: 500;
+      cursor: pointer;
+      &[aria-pressed="true"] { background: var(--site-accent-fill); color: var(--site-on-accent); }
+      &:hover:not([aria-pressed="true"]) { color: var(--site-accent); }
+    }
+  }
   .teaching-load-key { margin: 1rem 0 1.5rem; }
   .teaching-load-scroll-hint { display: none; }
   .teaching-load-note { margin: .8rem 0 0; }
@@ -93,6 +118,7 @@
   .teaching-load-back { margin: 2rem 0 0; font-size: var(--text-control); }
 
   select:focus-visible,
+  .teaching-load-language-buttons button:focus-visible,
   .teaching-load-table-wrap:focus-visible {
     outline: 2px solid var(--site-accent);
     outline-offset: 3px;
@@ -103,6 +129,7 @@
 
 @media (max-width: 575px) {
   .teaching-load {
+    .teaching-load-language { margin-left: 0; }
     .teaching-load-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
     .teaching-load-scroll-hint { display: block; margin: -.75rem 0 1rem; color: var(--site-muted); font-size: var(--text-meta); }
     .teaching-load-table { min-width: 28rem; }

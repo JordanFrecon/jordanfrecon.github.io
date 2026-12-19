@@ -1,0 +1,64 @@
+# Keys match the tracker titles, so importing updated hours preserves translations.
+courses:
+  Langage C, Algorithmie et structures de données:
+    en: C Programming, Algorithms and Data Structures
+    fr: Langage C, Algorithmie et structures de données
+  Algorithmique et structures de données:
+    en: Algorithms and Data Structures
+    fr: Algorithmique et structures de données
+  Stage opérationnel:
+    en: Professional Internship
+    fr: Stage opérationnel
+  Python et sciences de données:
+    en: Python and Data Science
+    fr: Python et sciences de données
+  Machine learning:
+    en: Machine Learning
+    fr: Apprentissage automatique
+  Stage fin d'études:
+    en: Final-Year Internship
+    fr: Stage de fin d'études
+  Deep Learning:
+    en: Deep Learning
+    fr: Apprentissage profond
+  Alternance:
+    en: Work-Study Supervision
+    fr: Alternance
+  Algorithms for data analysis:
+    en: Algorithms for Data Analysis
+    fr: Algorithmes pour l'analyse de données
+  Statistiques inférentielles:
+    en: Statistical Inference
+    fr: Statistiques inférentielles
+  Big Data project:
+    en: Big Data Project
+    fr: Projet Big Data
+  Qualité de fonctionnement:
+    en: System Dependability
+    fr: Qualité de fonctionnement
+  UE Advanced Machine Learning:
+    en: Advanced Machine Learning
+    fr: Apprentissage automatique avancé
+  Projet d'ingénierie:
+    en: Engineering Project
+    fr: Projet d'ingénierie
+  Projet recherche et innovation:
+    en: Research and Innovation Project
+    fr: Projet recherche et innovation
+  Innovation en data:
+    en: Data Innovation
+    fr: Innovation en data
+functions:
+  Responsable de bloc: Teaching Block Coordinator
+  Responsable pédagogique: Academic Coordinator
+responsibilities:
+  Fondamentaux Scientifiques: Scientific Foundations
+  Numérique et transmission: Digital Technologies and Communications
+  Numérique et transmission (1): Digital Technologies and Communications (1)
+  Data science and engineering (1): Data Science and Engineering (1)
+  Data Science (1): Data Science (1)
+  Développement d'Applications Informatiques: Software Application Development
+  Alternance FISE 3: Work-Study Programme, FISE 3
+  FM37 Alternance FISE 3: FM37 · Work-Study Programme, FISE 3
+components:
+  UFR des Sciences: Faculty of Science
