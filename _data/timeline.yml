@@ -27,6 +27,11 @@
 - title: Postdoc, App, LITIS
   from: 2020
   to: 2022
+  logos:
+    - light: /images/logos/litis.png
+      dark_filter: white
+      alt: LITIS
+      source: https://litislab.fr/img/logo2.png
   description: <b>Team:</b> Apprentissage (App)<br>
                <b>Laboratory:</b> Laboratoire d’informatique, du traitement de l’information et des systèmes (LITIS)<br>
                <b>Supervisor:</b> Stéphane Canu<br>
@@ -36,6 +41,11 @@
 - title: Postdoc, CSML, IIT
   from: 2017
   to: 2020
+  logos:
+    - light: /images/logos/iit-white.png
+      light_filter: invert
+      alt: Istituto Italiano di Tecnologia
+      source: https://www.iit.it/o/iit-theme/images/iit-logo_w.png
   description: <b>Team:</b> Computational statistics and machine learning (CSML)<br>
                <b>Laboratory:</b> Italian Institute of Technology (IIT)<br>
                <b>Supervisor:</b> Massimiliano Pontil<br>
@@ -47,8 +57,10 @@
   from: 2013
   to: 2016
   logos:
-    - light: /images/logos/lpensl.jpg
+    - light: /images/logos/lpensl-transparent.png
+      dark_filter: white
       alt: Laboratoire de Physique de l’ENS de Lyon
+      source: https://physique.ens-lyon.fr/sites/default/files/inline-images/Logo_LAB_PHY_COUL_02_TRANS.png
   description: <b>Team:</b> Signaux, systèmes et physique (Sisyphe)<br>
                <b>Laboratory:</b> Laboratoire de Physique de l'ENS de Lyon (LPENSL)<br>
                <b>Supervisors:</b> Patrice Abry and Nelly Pustelnik<br>
@@ -58,6 +70,11 @@
 - title: B.Sc. & M.Sc., Ecole Normale Supérieure de Lyon
   from: 2010
   to: 2013
+  logos:
+    - light: /images/logos/ens-lyon.svg
+      dark_filter: white
+      alt: ENS de Lyon
+      source: https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg
   description: <b>Program:</b> Sciences de la matière<br>
                <b>Major:</b> Physics<br>
                <b>Specialty:</b> Complex systems

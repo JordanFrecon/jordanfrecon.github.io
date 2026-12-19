@@ -94,6 +94,8 @@
 
   .timeline-logo .timeline-logo-dark { display: none; }
 
+  .timeline-logo--light-invert img { filter: invert(1); }
+
   .timeline-present {
     color: var(--pub-accent);
     font-weight: 600;
@@ -123,6 +125,11 @@
 [data-theme="dark"] .timeline-body .timeline-logo--themed {
   .timeline-logo-light { display: none; }
   .timeline-logo-dark { display: block; }
+}
+
+[data-theme="dark"] .timeline-body {
+  .timeline-logo--dark-white img { filter: brightness(0) invert(1); }
+  .timeline-logo--light-invert img { filter: none; }
 }
 
 @media (max-width: 575px) {
