@@ -5,7 +5,8 @@ permalink: /publications/
 weight: 5
 ---
 
-{% assign publications = site.publications | sort: "year" | reverse %}
+{% include publications/sort.html publications=site.publications %}
+{% assign publications = sorted_publications %}
 {% assign publication_years = publications | group_by: "year" %}
 {% assign publication_types = "preprint,conference,journal,workshop,thesis,unpublished" | split: "," %}
 

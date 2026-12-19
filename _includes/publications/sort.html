@@ -1,0 +1,26 @@
+{%- comment -%}
+Newest years first; within each year: A*/Q1, A/Q2, preprints, then all other venues.
+Use the same verified ranking rules as the displayed badges.
+{%- endcomment -%}
+{%- assign sorted_publications = "" | split: "," -%}
+{%- assign sorting_years = include.publications | sort: "year" | reverse | group_by: "year" -%}
+{%- for sorting_year in sorting_years -%}
+  {%- assign sorting_preprints = "" | split: "," -%}
+  {%- assign sorting_top_ranked = "" | split: "," -%}
+  {%- assign sorting_next_ranked = "" | split: "," -%}
+  {%- assign sorting_remaining = "" | split: "," -%}
+  {%- for sorting_paper in sorting_year.items -%}
+    {%- include publications/resolve-venue.html publication=sorting_paper -%}
+    {%- include publications/rank-class.html venue=publication_venue type=publication_type -%}
+    {%- if publication_type == "preprint" -%}
+      {%- assign sorting_preprints = sorting_preprints | push: sorting_paper -%}
+    {%- elsif rank_class == " publication-ranking--a-star" or rank_class == " publication-ranking--q1" -%}
+      {%- assign sorting_top_ranked = sorting_top_ranked | push: sorting_paper -%}
+    {%- elsif rank_class == " publication-ranking--a" or rank_class == " publication-ranking--q2" -%}
+      {%- assign sorting_next_ranked = sorting_next_ranked | push: sorting_paper -%}
+    {%- else -%}
+      {%- assign sorting_remaining = sorting_remaining | push: sorting_paper -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign sorted_publications = sorted_publications | concat: sorting_top_ranked | concat: sorting_next_ranked | concat: sorting_preprints | concat: sorting_remaining -%}
+{%- endfor -%}

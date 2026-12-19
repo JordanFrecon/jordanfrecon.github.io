@@ -1,4 +1,5 @@
-{% assign publication_list = include.publications | sort: "year" | reverse %}
+{% include publications/sort.html publications=include.publications %}
+{% assign publication_list = sorted_publications %}
 {% assign list_id = include.id_prefix | default: "related" %}
 
 <div class="publications-page" data-publication-list>
