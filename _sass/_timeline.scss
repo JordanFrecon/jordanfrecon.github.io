@@ -147,15 +147,19 @@
     }
 
     .timeline-date {
+      grid-row: 1;
       padding-top: 0;
       text-align: left;
     }
 
     .timeline-sidebar {
-      display: block;
+      display: contents;
     }
 
+    .timeline-content { grid-row: 2; }
+
     .timeline-logos {
+      grid-row: 3;
       flex-direction: row;
       width: 100%;
       min-height: 4rem;
