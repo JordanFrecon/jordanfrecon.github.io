@@ -11,7 +11,7 @@ image: True
 grants:
   - 2023_unikpiml
   - 2024_unikpiml
-project: physics
+project: [physics, deepLearning]
 ---
 
 

@@ -1,13 +1,18 @@
 ---
-name: Hyperparameter Optimization
-tools: [Bilevel optimization, Nonsmooth, Bregman]
-image: /images/projects/hyperparamOpt_preview.png
-description: This project aims at optimizing the hyperparameters of models learned by minimizing nonsmooth functionals
+name: Training of Neural Networks
+status: present
+order: 2
+tools: [Optimization, Initialization, Bilevel learning]
+image: /images/projects/training-neural-networks.webp
+description: Optimization, initialization and hyperparameter learning for reliable neural network training.
 layout: project
 keyword: hyperparamOpt
 year_added: 2018
 --- 
 
+This topic covers optimization-based training, activation-aware initialization and learning methods with mathematical guarantees. It also includes earlier work on bilevel optimization and the selection of model hyperparameters.
+
+## Bilevel and hyperparameter optimization
 
 ![preview](/images/projects/hyperparamOpt_space.png)
 

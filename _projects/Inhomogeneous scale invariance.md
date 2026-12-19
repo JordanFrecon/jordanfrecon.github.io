@@ -1,5 +1,7 @@
 ---
-name: Inhomogenous Scale Invariance
+name: Inhomogeneous Scale Invariance
+status: past
+order: 4
 tools: [Multifractal, Segmentation, Textures]
 image: /images/projects/inhomogeneousScaleInvariance_preview.png
 description: This project deals with the case where the scale invariance properties are inhomogenous in time or in space.

@@ -7,7 +7,7 @@ year: 2022
 doi:
 image: True
 slides: True
-project: deepLearning
+project: [deepLearning, hyperparamOpt]
 idbib: 2022_Frecon_J_hal_bnn
 toolbox: https://github.com/JordanFrecon/bregmanet
 spotlight: https://icml.cc/virtual/2022/spotlight/17634

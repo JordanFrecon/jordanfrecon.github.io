@@ -8,7 +8,7 @@ publication: neurips
 year: 2025
 doi:
 image: True
-project: dynamicalSyst
+project: [dynamicalSyst, onlineLearning]
 nobib: True
 ---
 

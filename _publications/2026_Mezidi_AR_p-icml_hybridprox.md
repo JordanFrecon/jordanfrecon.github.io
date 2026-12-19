@@ -14,7 +14,7 @@ grants:
   - 2024_unikpiml
   - 2025_monalisa
   - 2024_melissa
-project: physics
+project: [physics, deepLearning]
 nobib: True
 nopdf: True
 ---

@@ -12,7 +12,7 @@ image: False
 grants:
   - 2025_monalisa
   - 2024_melissa
-project: deepLearning
+project: [deepLearning, hyperparamOpt]
 nopdf: True
 nobib: True
 ---

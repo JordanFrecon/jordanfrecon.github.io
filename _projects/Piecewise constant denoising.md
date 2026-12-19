@@ -1,5 +1,7 @@
 ---
-name: Piecewise constant denoising
+name: Piecewise Constant Denoising
+status: past
+order: 2
 tools: [Potts model, Total-variation, Online denoising, Regularization parameter, Multivariate denoising]
 image: /images/projects/piecewiseConstantDenoising_preview.png
 description: Various contributions about piecewise constant denoising.

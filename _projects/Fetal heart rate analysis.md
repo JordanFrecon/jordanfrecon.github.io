@@ -1,5 +1,7 @@
 ---
 name: Fetal Heart Rate Analysis
+status: past
+order: 3
 tools: [Multifractal, FHR, Fetal Acidosis, Sparse SVM]
 image: /images/projects/fhr_preview.jpg
 description: Scale invariance analysis of fetal heart rate.

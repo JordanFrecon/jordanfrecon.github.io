@@ -1,24 +1,33 @@
-<script src="{{ '/assets/js/remote-projects.js' | relative_url }}"></script>
+<div class="projects-page publications-page col-lg-10 mx-auto mt-5">
+  <h1>Projects</h1>
+  {% assign project_groups = "present,past" | split: "," %}
+  {% for project_group in project_groups %}
+    {% assign grouped_projects = site.projects | where: "status", project_group | sort: "order" %}
+    {% if grouped_projects.size > 0 %}
+      <section class="projects-group" aria-labelledby="projects-{{ project_group }}-title">
+        <h2 class="projects-group-title" id="projects-{{ project_group }}-title">{{ project_group | capitalize }}</h2>
+        <div class="projects-masonry">
+          {% for project in grouped_projects %}
 
-<div class="projects-masonry m-3 mt-5">
-  {% assign sorted_projects = site.projects | sort: "year_added" | reverse %}
-  {% for project in sorted_projects %}
+            {%- assign project_type  = "local" -%}
+            {%- assign project_id    = project.name | slugify -%}
+            {%- assign project_img   = project.image -%}
+            {%- assign project_name  = project.name -%}
+            {%- assign project_desc  = project.description -%}
+            {%- assign project_tools = project.tools -%}
 
-    {%- assign project_type  = "local" -%}
-    {%- assign project_id    = project.name | slugify -%}
-    {%- assign project_img   = project.image -%}
-    {%- assign project_name  = project.name -%}
-    {%- assign project_desc  = project.description -%}
-    {%- assign project_tools = project.tools -%}
+            {%- if project.external_url -%}
+              {%- assign project_url = project.external_url -%}
+            {%- else -%}
+              {%- assign project_url = project.url | relative_url -%}
+            {%- endif -%}
 
-    {%- if project.external_url -%}
-      {%- assign project_url = project.external_url -%}
-    {%- else -%}
-      {%- assign project_url = project.url | relative_url -%}
-    {%- endif -%}
+            {% include projects/project-card.html %}
 
-    {% include projects/project-card.html %}
-
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
   {% endfor %}
 </div>
 

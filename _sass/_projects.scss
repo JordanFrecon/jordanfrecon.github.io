@@ -1,10 +1,15 @@
 .project.card {
   border-radius: $rounded-borders;
   text-decoration: none !important;
-  margin: 10px auto;
+  margin: 0;
+  height: 100%;
+  border-color: var(--site-border);
+  background: var(--site-surface);
 
   .card-img-top {
     border-radius: $rounded-borders $rounded-borders 0 0;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 
   transition: transform 400ms;
@@ -16,21 +21,24 @@
 }
 
 
+.projects-group { margin-top: 1.75rem; }
+.projects-group-title { margin: 0 0 1rem; font-size: var(--text-section); }
+
 .projects-masonry {
-  column-count: 3;
-  column-gap: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .projects-masonry > * {
-  break-inside: avoid;
-  margin-bottom: 1.25rem;
+  min-width: 0;
 }
 
 /* Responsive */
 @media (max-width: 992px) {
-  .projects-masonry { column-count: 2; }
+  .projects-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 576px) {
-  .projects-masonry { column-count: 1; }
+  .projects-masonry { grid-template-columns: minmax(0, 1fr); }
 }
 

@@ -9,7 +9,7 @@ hal: https://hal.science/hal-05224472
 year: 2025
 doi:
 image: False
-project: dynamicalSyst
+project: [dynamicalSyst, onlineLearning]
 nopdf: True
 nobib: True
 ---

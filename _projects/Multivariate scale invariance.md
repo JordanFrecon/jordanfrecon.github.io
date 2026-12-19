@@ -1,5 +1,7 @@
 ---
 name: Multivariate Scale Invariance
+status: past
+order: 1
 tools: [Monofractal, Multivariate data, Branch and bound algorithm, Internet traffic]
 image: /images/projects/multivariateScaleInvariance_preview.jpg
 description: Joint analysis of the scale invariance of multivariate data.
