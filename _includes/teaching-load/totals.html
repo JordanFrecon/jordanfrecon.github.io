@@ -1,0 +1,16 @@
+{%- assign load_cm = 0 -%}
+{%- assign load_td = 0 -%}
+{%- assign load_tp = 0 -%}
+{%- for course in include.record.courses -%}
+  {%- assign load_cm = load_cm | plus: course.hours.CM -%}
+  {%- assign load_td = load_td | plus: course.hours.TD -%}
+  {%- assign load_tp = load_tp | plus: course.hours.TP -%}
+{%- endfor -%}
+{%- assign load_teaching = load_cm | times: site.data.teaching_load.cm_coefficient | plus: load_td | plus: load_tp | round: 2 -%}
+{%- assign load_duties = 0 -%}
+{%- for duty in include.record.institutional_duties -%}
+  {%- assign load_duties = load_duties | plus: duty.eqTD -%}
+{%- endfor -%}
+{%- assign load_reductions = include.record.load_reductions_eqtd | default: 0 -%}
+{%- assign load_credited = load_teaching | plus: load_duties | plus: load_reductions | round: 2 -%}
+{%- assign load_balance = load_credited | minus: site.data.teaching_load.required_eqtd | round: 2 -%}

@@ -1,0 +1,87 @@
+---
+layout: page
+title: Teaching Load
+permalink: /teaching-load/
+---
+
+<div class="teaching-load" data-teaching-load>
+  <header class="teaching-load-header">
+    <h1>Teaching Load</h1>
+    <p>A year-by-year overview of my teaching activities and credited workload.</p>
+  </header>
+
+  <div class="teaching-load-controls" data-load-controls hidden>
+    <label for="teaching-load-year">Academic year</label>
+    <select id="teaching-load-year" aria-controls="teaching-load-years">
+      {% for record in site.data.teaching_load.years %}
+        <option value="{{ record.year }}">{{ record.year | replace: '-', '–' }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <p class="teaching-load-key">CM: lectures · TD: tutorials · TP: practical classes. Hours are converted to tutorial equivalents (EqTD) using {{ site.data.teaching_load.cm_coefficient }} × CM + TD + TP.</p>
+  <p class="teaching-load-scroll-hint">Scroll tables horizontally to see all columns.</p>
+
+  <div id="teaching-load-years">
+    {% assign calendar_year = site.time | date: '%Y' | plus: 0 %}
+    {% assign calendar_month = site.time | date: '%m' | plus: 0 %}
+    {% assign academic_start = calendar_year %}
+    {% if calendar_month < 9 %}{% assign academic_start = calendar_year | minus: 1 %}{% endif %}
+    {% for record in site.data.teaching_load.years %}
+      {% include teaching-load/totals.html record=record %}
+      {% assign record_start = record.year | split: '-' | first | plus: 0 %}
+      <section class="teaching-load-year" data-load-year="{{ record.year }}" aria-labelledby="load-year-{{ record.year }}">
+        <div class="teaching-load-year-title">
+          <h2 id="load-year-{{ record.year }}">{{ record.year | replace: '-', '–' }}</h2>
+          {% if record_start >= academic_start %}<span class="teaching-load-provisional">Provisional</span>{% endif %}
+        </div>
+
+        <dl class="teaching-load-summary" aria-label="Annual summary in EqTD hours">
+          <div><dt>Teaching</dt><dd data-load-total="teaching">{{ load_teaching }} <small>EqTD h</small></dd></div>
+          <div><dt>Institutional duties</dt><dd data-load-total="duties">{{ load_duties }} <small>EqTD h</small></dd></div>
+          <div><dt>Load reductions</dt><dd data-load-total="reductions">{{ load_reductions }} <small>EqTD h</small></dd></div>
+          <div><dt>Total credited</dt><dd data-load-total="credited">{{ load_credited }} <small>EqTD h</small></dd></div>
+          <div><dt>Annual reference</dt><dd>{{ site.data.teaching_load.required_eqtd }} <small>EqTD h</small></dd></div>
+          <div><dt>Balance</dt><dd class="teaching-load-balance" data-load-total="balance">{% if load_balance > 0 %}+{% endif %}{{ load_balance }} <small>EqTD h</small></dd></div>
+        </dl>
+
+        <h3 id="load-activities-{{ record.year }}">Teaching activities</h3>
+        <div class="teaching-load-table-wrap" role="region" aria-labelledby="load-activities-{{ record.year }}" tabindex="0">
+          <table class="teaching-load-table">
+            <caption class="sr-only">Teaching activities and hours, {{ record.year }}</caption>
+            <thead><tr><th scope="col">Course / programme</th><th scope="col">CM</th><th scope="col">TD</th><th scope="col">TP</th><th scope="col">EqTD</th></tr></thead>
+            <tbody>
+              {% for course in record.courses %}
+                {% assign course_eqtd = course.hours.CM | times: site.data.teaching_load.cm_coefficient | plus: course.hours.TD | plus: course.hours.TP | round: 2 %}
+                <tr>
+                  <th scope="row"><span class="teaching-load-course">{{ course.title | escape }}</span><span class="teaching-load-programme">{{ course.component | escape }} · {{ course.program | escape }}{% if course.period %} · {{ course.period | escape }}{% endif %}</span></th>
+                  <td>{{ course.hours.CM }}</td><td>{{ course.hours.TD }}</td><td>{{ course.hours.TP }}</td><td>{{ course_eqtd }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+            <tfoot><tr><th scope="row">Total teaching activities</th><td>{{ load_cm }}</td><td>{{ load_td }}</td><td>{{ load_tp }}</td><td>{{ load_teaching }}</td></tr></tfoot>
+          </table>
+        </div>
+
+        {% if record.institutional_duties.size > 0 %}
+          <h3 id="load-duties-{{ record.year }}">Institutional duties</h3>
+          <div class="teaching-load-table-wrap" role="region" aria-labelledby="load-duties-{{ record.year }}" tabindex="0">
+            <table class="teaching-load-table teaching-load-duties">
+              <caption class="sr-only">Institutional duties and credited hours, {{ record.year }}</caption>
+              <thead><tr><th scope="col">Role / responsibility</th><th scope="col">Structure</th><th scope="col">EqTD</th></tr></thead>
+              <tbody>
+                {% for duty in record.institutional_duties %}
+                  <tr><th scope="row"><span class="teaching-load-course">{{ duty.function | escape }}</span>{% if duty.comments %}<span class="teaching-load-programme">{{ duty.comments | escape }}</span>{% endif %}</th><td>{{ duty.structure | escape }}</td><td>{{ duty.eqTD }}</td></tr>
+                {% endfor %}
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="2">Total institutional duties</th><td>{{ load_duties }}</td></tr></tfoot>
+            </table>
+          </div>
+        {% endif %}
+        <p class="teaching-load-note">Credited workload combines teaching equivalents, institutional duties and load reductions.</p>
+      </section>
+    {% endfor %}
+  </div>
+  <p class="teaching-load-back"><a class="no-underline" href="{{ '/courses/#teaching-experience' | relative_url }}">← Back to Teaching Experience</a></p>
+</div>
+<script src="{{ '/assets/js/teaching-load.js' | relative_url }}" defer></script>

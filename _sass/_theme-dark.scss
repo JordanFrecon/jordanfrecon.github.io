@@ -51,7 +51,7 @@ $dark-900: #17191a;
   }
 
   // Tables
-  table:not(.highlight) {
+  table:not(.highlight):not(.teaching-load-table) {
     td {
       border-color: $dark-600;
     }

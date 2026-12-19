@@ -1,0 +1,113 @@
+.teaching-load {
+  color: var(--site-text);
+
+  [hidden] { display: none !important; }
+
+  .teaching-load-header h1 { margin: 0 0 .45rem; }
+  .teaching-load-header p { margin: 0; color: var(--site-muted); }
+
+  .teaching-load-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
+    margin: 1.75rem 0 1rem;
+
+    label { margin: 0; font-size: var(--text-control); font-weight: 500; }
+    select {
+      padding: .45rem 2rem .45rem .7rem;
+      border: 1px solid var(--site-border);
+      border-radius: 5px;
+      color: var(--site-text);
+      background: var(--site-subtle);
+      font: inherit;
+      font-size: var(--text-control);
+    }
+  }
+
+  .teaching-load-key,
+  .teaching-load-note {
+    color: var(--site-muted);
+    font-size: var(--text-meta);
+    line-height: var(--leading-body);
+  }
+  .teaching-load-key { margin: 1rem 0 1.5rem; }
+  .teaching-load-scroll-hint { display: none; }
+  .teaching-load-note { margin: .8rem 0 0; }
+
+  .teaching-load-year { margin-top: 1.75rem; }
+  .teaching-load-year-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    h2 { margin: 0; font-size: var(--text-section); }
+  }
+  .teaching-load-provisional {
+    padding: .15rem .45rem;
+    border-radius: 4px;
+    background: var(--site-subtle);
+    color: var(--site-accent);
+    font-size: var(--text-label);
+  }
+  .teaching-load-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 1rem 0 1.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--site-border);
+    border-bottom: 1px solid var(--site-border);
+    dt { color: var(--site-muted); font-size: var(--text-meta); font-weight: 400; }
+    dd { margin: .2rem 0 0; font-size: var(--text-subheading); font-weight: 500; font-variant-numeric: tabular-nums; }
+    small { color: var(--site-muted); font-size: var(--text-label); font-weight: 400; white-space: nowrap; }
+    .teaching-load-balance { color: var(--site-accent); }
+  }
+  h3 { margin: 1.75rem 0 .75rem; font-size: var(--text-subheading); }
+
+  .teaching-load-table-wrap { max-width: 100%; overflow-x: auto; }
+  .teaching-load-table {
+    display: table;
+    width: 100%;
+    min-width: 36rem;
+    margin: 0;
+    border-collapse: collapse;
+    color: var(--site-text);
+    font-size: var(--text-secondary);
+    line-height: var(--leading-compact);
+    th, td { padding: .6rem .65rem; border: 0; border-bottom: 1px solid var(--site-border); color: inherit; background: transparent; vertical-align: middle; }
+    tr:nth-child(even) { background: transparent; }
+    th { font-weight: 500; }
+    th:first-child { width: 58%; padding-left: 0; text-align: left; }
+    td, thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr > :last-child { padding-right: .25rem; }
+    thead th { color: var(--site-muted); font-size: var(--text-meta); }
+    tfoot { background: var(--site-subtle); }
+    tfoot th, tfoot td { font-weight: 600; }
+    tfoot th:first-child { padding-left: .65rem; }
+  }
+  .teaching-load-course, .teaching-load-programme { display: block; }
+  .teaching-load-programme { margin-top: .15rem; color: var(--site-muted); font-size: var(--text-meta); font-weight: 400; }
+  .teaching-load-duties { min-width: 30rem; }
+  .teaching-load-duties tbody td:not(:last-child) { color: var(--site-muted); }
+  .teaching-load-back { margin: 2rem 0 0; font-size: var(--text-control); }
+
+  select:focus-visible,
+  .teaching-load-table-wrap:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+}
+
+.teaching-load-link { margin: 1rem 0 0; font-size: var(--text-control); }
+
+@media (max-width: 575px) {
+  .teaching-load {
+    .teaching-load-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .teaching-load-scroll-hint { display: block; margin: -.75rem 0 1rem; color: var(--site-muted); font-size: var(--text-meta); }
+    .teaching-load-table { min-width: 28rem; }
+    .teaching-load-table th:first-child { width: 40%; }
+    .teaching-load-duties { min-width: 26rem; }
+    .teaching-load-duties th:first-child { width: 55%; }
+  }
+}
