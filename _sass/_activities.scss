@@ -24,7 +24,6 @@
     font-size: var(--text-subheading);
     font-weight: 400;
   }
-  .activity-upcoming { font-size: var(--text-meta); color: var(--pub-accent); }
   .activity-list { margin: 0; padding: 0; list-style: none; }
   .activity-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .2rem 1rem; padding: .5rem 0; }
   .activity-date { padding-top: .1rem; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-compact); font-variant-numeric: tabular-nums; }

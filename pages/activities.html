@@ -11,34 +11,32 @@ weight: 5.75
     <p>Talks, scientific events, reviewing and service to the research community.</p>
   </header>
   <nav class="activities-nav" aria-label="Activities sections">
-    <a class="no-underline" href="#talks">Talks &amp; seminars</a>
-    <a class="no-underline" href="#workshops">Workshop talks</a>
+    <a class="no-underline" href="#talks">Invited lectures</a>
     <a class="no-underline" href="#events">Event organization</a>
     <a class="no-underline" href="#service">Academic service</a>
     <a class="no-underline" href="#outreach">Outreach</a>
   </nav>
 
   <section class="activities-section" id="talks" aria-labelledby="activities-talks-title">
-    <h2 id="activities-talks-title">Invited talks &amp; seminars</h2>
+    <h2 id="activities-talks-title">Invited lectures</h2>
     {% assign current_year = site.time | date: '%Y' | plus: 0 %}
-    {% assign talks = site.data.invited_talks | sort: 'year' | reverse %}
+    {% assign today = site.time | date: '%Y-%m-%d' %}
+    {% assign all_lectures = site.data.invited_talks | concat: site.data.presentations %}
+    {% assign talks = '' | split: ',' %}
+    {% for lecture in all_lectures %}
+      {% if lecture.status == 'upcoming' or lecture.year > current_year %}{% continue %}{% endif %}
+      {% if lecture.date and lecture.date > today %}{% continue %}{% endif %}
+      {% assign talks = talks | push: lecture %}
+    {% endfor %}
+    {% assign talks = talks | sort: 'year' | reverse %}
     {% assign talk_years = talks | group_by: 'year' %}
     {% for group in talk_years %}
-      {% assign talk_year = group.name | plus: 0 %}
-      <h3 class="activity-year">{{ group.name }}{% if talk_year > current_year %}<span class="activity-upcoming">Upcoming</span>{% endif %}</h3>
+      <h3 class="activity-year">{{ group.name }}</h3>
       {% assign dated_talks = group.items | sort: 'date' | reverse %}
       <ul class="activity-list">
         {% for talk in dated_talks %}{% include activities/entry.html entry=talk %}{% endfor %}
       </ul>
     {% endfor %}
-  </section>
-
-  <section class="activities-section" id="workshops" aria-labelledby="activities-workshops-title">
-    <h2 id="activities-workshops-title">Workshop talks</h2>
-    {% assign workshop_talks = site.data.presentations | sort: 'year' | reverse %}
-    <ul class="activity-list">
-      {% for talk in workshop_talks %}{% include activities/entry.html entry=talk heading_level=3 %}{% endfor %}
-    </ul>
   </section>
 
   <section class="activities-section" id="events" aria-labelledby="activities-events-title">

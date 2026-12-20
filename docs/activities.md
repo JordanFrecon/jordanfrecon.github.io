@@ -4,8 +4,7 @@
 
 Sources:
 
-- `_data/invited_talks.yaml`: invited talks and seminars. Dates use `YYYY-MM-DD` for known days or `YYYY-MM` when only the month is known; omit the date when only the year is known. Add optional `url`, `url_label`, `slides` and `recording` links. Future years are labelled Upcoming.
-- `_data/presentations.yaml`: other documented workshop talks, including the 2019 IIT–RIKEN talk and the 2026 MLDS/DEDS presentation recovered from News. These are separate from invited talks.
+- `_data/invited_talks.yaml` and `_data/presentations.yaml`: combined into one **Invited lectures** list, grouped by year with the newest first. Dates use `YYYY-MM-DD` for known days or `YYYY-MM` when only the month is known; omit the date when only the year is known. Dated lectures are sorted newest first within each year, followed by entries with no known date. Optional `url`, `url_label`, `slides` and `recording` links are supported. Entries marked `status: upcoming`, future-year entries and future-dated lectures are hidden. SampTA remains in the source as upcoming until its occurrence is confirmed.
 - `_data/scientific_animation.yaml`: event organization and session-chair roles. `years` is an array.
 - `_data/reviews.yaml`: reviewing roles, summarized in three lines for conferences (including explicitly named workshops), journals and funding agencies. Entries use `Venue’YY`, with optional `short_name` labels and full names on hover. Repeated venue/year pairs are merged. Reviewing is labelled as such; it is not presented as an editorial-board appointment.
 - `_data/responsibilities.yaml`: research responsibilities and committees. Set `ongoing: true` for a role shown as continuing to the present.
