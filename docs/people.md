@@ -1,17 +1,17 @@
 # People page
 
-`pages/people.html` is the dedicated research-supervision page at `/people/`. Teaching links to it instead of repeating the supervision lists.
+`pages/people.html` is the People page at `/people/`. Research supervision is grouped under its own `Supervision` section, leaving room for a future `Collaborators` section. Teaching links to it instead of repeating the supervision lists.
 
 People are maintained in `_data/students.yml`. Researchers use `status: current` or `status: past`; research internships remain a separate collapsible list. Keep the existing student IDs, since publications use them in `supervised_authors`.
 
 Optional metadata:
 
-- `research_topics`: a short description rather than the full thesis title.
-- `research_projects`: project keywords, linking to the corresponding research themes.
-- `profile_url` and `profile_label`: a verified personal or institutional profile.
-- `next_position` and `next_position_url`: a verified subsequent position for former researchers.
+- `research_projects`: project keywords, displayed as linked theme bubbles matching the Projects badges.
+- `next_position`: a verified subsequent position for former researchers, displayed as plain text.
+- `research_topics`, `profile_url` and `profile_label`: retained for future use, but not displayed. Research descriptions, thesis titles and research-profile links are omitted from the supervision lists.
+- `next_position_url`: retained as the source for verifying a subsequent position.
 
-Publication summaries and Related Publications are derived from `supervised_authors`. Related lists have no search controls, year headings, explanatory supervision note or thumbnails. Photos are intentionally omitted.
+Compact publication counts and venue highlights are derived from `supervised_authors`. People does not display full Related Publications lists. Photos are intentionally omitted.
 
 External profile checks, 20 December 2026:
 

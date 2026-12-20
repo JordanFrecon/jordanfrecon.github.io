@@ -1,18 +1,30 @@
 .people-page {
   > h1 { margin-top: 0; }
+  .people-section-title { margin: 1.75rem 0 .45rem; font-size: var(--text-section); }
   .people-intro { margin: 0 0 1.75rem; color: var(--pub-muted); }
   .supervision-group,
   .supervision-interns { margin-top: 1.75rem; }
+  .supervision-group-title { font-size: var(--text-subheading); }
   .people-researcher { margin-bottom: 1.2rem; }
-  .people-research-topics { margin: .35rem 0 0; font-size: var(--text-secondary); line-height: var(--leading-body); }
-  .people-profile,
-  .people-next-position,
-  .people-projects { margin: .3rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-body); }
-  .people-projects > span:first-child { margin-right: .25rem; }
-  .people-publications {
-    margin-top: .5rem;
-    > summary { width: fit-content; color: var(--pub-accent); font-size: var(--text-secondary); cursor: pointer; }
-    > .publications-page { margin-top: .6rem; }
-    > summary:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 4px; }
+  .people-next-position { margin: .3rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-body); }
+  .people-themes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+    margin: .5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .people-theme {
+    max-width: 100%;
+    padding: .15rem .5rem;
+    font-size: var(--text-label);
+    line-height: 1.5;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    &:hover { background: var(--pub-subtle); }
+    &:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 3px; }
   }
 }

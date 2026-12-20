@@ -1,24 +1,16 @@
 <li class="supervision-researcher people-researcher" id="person-{{ include.person.id | escape }}" data-student-id="{{ include.person.id | escape }}" data-supervision-type="{{ include.person.type | escape }}">
   <header class="supervision-researcher-header">
-    <h3 class="supervision-name">{{ include.person.name | escape }}</h3>
+    <h4 class="supervision-name">{{ include.person.name | escape }}</h4>
     <span class="supervision-meta">· {% if include.person.type == 'postdoc' %}Postdoc{% else %}PhD student{% endif %} · {% if include.person.status == 'current' %}Since {% endif %}{{ include.person.month | remove: 'starting: ' | escape }} {{ include.person.year }}{% if include.person.cosupervisor %} · Co-supervised with {{ include.person.cosupervisor | escape }}{% endif %}</span>
   </header>
-  {% if include.person.research_topics %}<p class="people-research-topics">{{ include.person.research_topics | escape }}</p>{% endif %}
-  {% if include.person.profile_url %}<p class="people-profile"><a class="no-underline" href="{{ include.person.profile_url | escape }}">{{ include.person.profile_label | default: 'Personal webpage' | escape }} <span aria-hidden="true">↗</span></a></p>{% endif %}
-  {% if include.person.next_position %}<p class="people-next-position">Next position: {% if include.person.next_position_url %}<a class="no-underline" href="{{ include.person.next_position_url | escape }}">{{ include.person.next_position | escape }}</a>{% else %}{{ include.person.next_position | escape }}{% endif %}</p>{% endif %}
+  {% if include.person.next_position %}<p class="people-next-position">Next position: {{ include.person.next_position | escape }}</p>{% endif %}
   {% if include.person.research_projects.size > 0 %}
-    <p class="people-projects"><span>Research themes:</span>
+    <ul class="people-themes" aria-label="Research themes">
       {% for project_key in include.person.research_projects %}
         {% assign associated_project = site.projects | where: 'keyword', project_key | first %}
-        {% if associated_project %}<a class="no-underline" href="{{ associated_project.url | relative_url }}">{{ associated_project.name | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endif %}
+        {% if associated_project %}<li><a class="people-theme badge badge-pill text-primary border border-primary no-underline" href="{{ associated_project.url | relative_url }}">{{ associated_project.name | escape }}</a></li>{% endif %}
       {% endfor %}
-    </p>
+    </ul>
   {% endif %}
   {% include about/student-publications.html student=include.person %}
-  {% if student_papers.size > 0 %}
-    <details class="people-publications">
-      <summary>Related Publications<span class="sr-only"> for {{ include.person.name | escape }}</span></summary>
-      {% include publications/list.html publications=student_papers id_prefix=include.person.id %}
-    </details>
-  {% endif %}
 </li>

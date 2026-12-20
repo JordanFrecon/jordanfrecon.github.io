@@ -5,8 +5,11 @@ permalink: /people/
 weight: 5.5
 ---
 
-<div class="people-page supervision publications-page">
+<div class="people-page publications-page">
   <h1>People</h1>
+
+  <section class="people-supervision supervision" aria-labelledby="people-supervision-title">
+  <h2 class="people-section-title" id="people-supervision-title">Supervision</h2>
   <p class="people-intro">I supervise and co-supervise PhD students, postdocs and research interns, working closely with colleagues in the MALICE Inria project-team and partner laboratories.</p>
 
   {% assign people = site.data.students | sort: 'year' | reverse %}
@@ -15,7 +18,7 @@ weight: 5.5
     {% assign researchers = people | where: 'status', researcher_status %}
     {% if researchers.size > 0 %}
       <section class="supervision-group" aria-labelledby="people-{{ researcher_status }}-title">
-        <h2 class="supervision-group-title" id="people-{{ researcher_status }}-title">{% if researcher_status == 'current' %}Current researchers{% else %}Former researchers{% endif %}</h2>
+        <h3 class="supervision-group-title" id="people-{{ researcher_status }}-title">{% if researcher_status == 'current' %}Current researchers{% else %}Former researchers{% endif %}</h3>
         <ul class="supervision-researchers">
           {% for person in researchers %}
             {% include people/researcher.html person=person %}
@@ -28,7 +31,7 @@ weight: 5.5
   {% assign interns = people | where: 'type', 'internship' %}
   {% if interns.size > 0 %}
     <details class="supervision-interns" aria-labelledby="people-interns-title">
-      <summary class="supervision-interns-toggle"><h2 class="supervision-group-title" id="people-interns-title">Research interns</h2></summary>
+      <summary class="supervision-interns-toggle"><h3 class="supervision-group-title" id="people-interns-title">Research interns</h3></summary>
       <ul>
         {% for person in interns %}
           <li data-student-id="{{ person.id | escape }}" data-supervision-type="internship">
@@ -39,4 +42,5 @@ weight: 5.5
       </ul>
     </details>
   {% endif %}
+  </section>
 </div>
