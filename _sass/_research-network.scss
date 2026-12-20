@@ -51,7 +51,6 @@
   }
   .network-map-caption { display: flex; flex-wrap: wrap; gap: .3rem; padding: 0 .75rem .65rem; font-size: var(--text-label); color: var(--pub-muted); }
   .network-home-key { color: var(--pub-accent); }
-  .network-map-attribution { margin-left: auto; font-size: var(--text-label); }
   .network-tooltip {
     position: absolute;
     z-index: 2;

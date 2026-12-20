@@ -139,7 +139,6 @@
     status.textContent = description;
     renderList();
     if (map) map.update(state);
-    root.querySelector("[data-network-weight-note]").textContent = filter === "active" ? "· Connections indicate ongoing collaboration." : "· Line width reflects unique joint publications.";
   }
   filters.forEach(button => button.addEventListener("click", () => changeFilter(button.dataset.networkFilter)));
   root.querySelector(".network-filters").hidden = false;

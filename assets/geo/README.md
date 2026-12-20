@@ -12,4 +12,4 @@ Institution city-centre coordinates in `_data/institutions.yml` are from the Geo
 - GeoNames: https://www.geonames.org/
 - License: https://creativecommons.org/licenses/by/4.0/ — CC BY 4.0, attribution GeoNames. Coordinate records are redistributed as selected city coordinates without numerical changes.
 
-Retrieved 20 December 2026. All geometry and coordinates are hosted locally. The map caption links to both sources.
+Retrieved 20 December 2026. All geometry and coordinates are hosted locally. Source and license credits are retained here and in the institution coordinate-source metadata.
