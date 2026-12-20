@@ -28,12 +28,12 @@
   role: Reviewer
   years: [2024, 2026]
   
-- id: Gretsi
+- id: GRETSI
   category: Conference
   role: Reviewer
   years: [2025]
   
-- id: Journal on Machine Learning Research
+- id: Journal of Machine Learning Research
   category: Journal
   role: Reviewer
   years: [2021, 2022, 2023]

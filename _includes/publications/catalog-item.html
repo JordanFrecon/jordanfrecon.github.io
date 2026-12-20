@@ -34,6 +34,14 @@
         {% if publication.spotlight %}
           <a class="publication-action no-underline" href="{{ publication.spotlight }}">Spotlight</a>
         {% endif %}
+        {% if include.show_media %}
+          {% if publication.slides %}
+            {% capture slides_path %}/download/{{ publication.slug }}_slides.pdf{% endcapture %}
+            {% assign slides_file = site.static_files | where: 'path', slides_path | first %}
+            {% if slides_file %}<a class="publication-action no-underline" href="{{ slides_path | relative_url }}">Slides</a>{% endif %}
+          {% endif %}
+          {% if publication.video %}<a class="publication-action no-underline" href="https://www.youtube.com/watch?v={{ publication.video | escape }}">Recording</a>{% endif %}
+        {% endif %}
         {% if bib_file and publication.nobib != true %}
           <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ panel_id }}-bib">BibTeX</button>
         {% endif %}

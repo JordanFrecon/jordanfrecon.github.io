@@ -1,0 +1,8 @@
+{%- assign activity_years = include.years | sort | uniq -%}
+{%- if include.ongoing -%}
+  {{- activity_years.first -}}–present
+{%- elsif include.range and activity_years.size > 1 -%}
+  {{- activity_years.first -}}–{{- activity_years.last -}}
+{%- else -%}
+  {{- activity_years | join: ', ' -}}
+{%- endif -%}

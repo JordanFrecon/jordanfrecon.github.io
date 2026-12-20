@@ -1,0 +1,48 @@
+.activities-page {
+  .activities-header h1 { margin: 0 0 .45rem; }
+  .activities-header p,
+  .activities-section-intro { margin: 0; color: var(--pub-muted); font-size: var(--text-body); line-height: var(--leading-body); }
+  .activities-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1.15rem;
+    margin: 1.25rem 0 2rem;
+    font-size: var(--text-meta);
+  }
+  .activities-section { margin-top: 2rem; scroll-margin-top: 1.5rem; }
+  .activities-section > h2 { margin: 0 0 .65rem; font-size: var(--text-section); }
+  .activities-section-intro { margin-bottom: .85rem; }
+  .activity-year {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: .55rem;
+    margin: 1.25rem 0 .6rem;
+    padding-top: .6rem;
+    border-top: 1px solid var(--pub-border);
+    color: var(--pub-muted);
+    font-size: var(--text-subheading);
+    font-weight: 400;
+  }
+  .activity-upcoming { font-size: var(--text-meta); color: var(--pub-accent); }
+  .activity-list { margin: 0; padding: 0; list-style: none; }
+  .activity-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .2rem 1rem; padding: .5rem 0; }
+  .activity-date { padding-top: .1rem; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-compact); font-variant-numeric: tabular-nums; }
+  .activity-body { min-width: 0; }
+  .activity-title { margin: 0; font-size: var(--text-item-title); font-weight: 500; line-height: 1.5; letter-spacing: normal; overflow-wrap: anywhere; }
+  .activity-context { margin: .2rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-body); overflow-wrap: anywhere; }
+  .activity-context:empty { display: none; }
+  .activity-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
+  .activities-archive { margin-top: 1rem; }
+  .activities-archive > summary { width: fit-content; color: var(--pub-accent); font-size: var(--text-secondary); cursor: pointer; }
+  .activities-archive[open] > summary { margin-bottom: .75rem; }
+  .activities-subheading { margin: 1.25rem 0 .5rem; font-size: var(--text-subheading); }
+  .activity-service-list .activity-row { padding: .3rem 0; }
+  .activities-nav a:focus-visible,
+  .activities-archive > summary:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 3px; }
+}
+
+@media (max-width: 575px) {
+  .activities-page .activity-row { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .activities-page .activity-date { padding-top: 0; }
+}

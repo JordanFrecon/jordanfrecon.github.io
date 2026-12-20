@@ -1,0 +1,127 @@
+---
+layout: page
+title: Activities
+permalink: /activities/
+weight: 5.75
+---
+
+<div class="activities-page publications-page">
+  <header class="activities-header">
+    <h1>Activities</h1>
+    <p>Talks, scientific events, reviewing and service to the research community.</p>
+  </header>
+  <nav class="activities-nav" aria-label="Activities sections">
+    <a class="no-underline" href="#talks">Talks &amp; seminars</a>
+    <a class="no-underline" href="#workshops">Workshop contributions</a>
+    <a class="no-underline" href="#resources">Slides &amp; recordings</a>
+    <a class="no-underline" href="#events">Event organization</a>
+    <a class="no-underline" href="#service">Academic service</a>
+    <a class="no-underline" href="#outreach">Outreach</a>
+  </nav>
+
+  <section class="activities-section" id="talks" aria-labelledby="activities-talks-title">
+    <h2 id="activities-talks-title">Invited talks &amp; seminars</h2>
+    {% assign current_year = site.time | date: '%Y' | plus: 0 %}
+    {% assign talks = site.data.invited_talks | sort: 'year' | reverse %}
+    {% assign talk_years = talks | group_by: 'year' %}
+    {% for group in talk_years %}
+      {% assign talk_year = group.name | plus: 0 %}
+      <h3 class="activity-year">{{ group.name }}{% if talk_year > current_year %}<span class="activity-upcoming">Upcoming</span>{% endif %}</h3>
+      {% assign dated_talks = group.items | sort: 'date' | reverse %}
+      <ul class="activity-list">
+        {% for talk in dated_talks %}{% include activities/entry.html entry=talk %}{% endfor %}
+      </ul>
+    {% endfor %}
+  </section>
+
+  <section class="activities-section" id="workshops" aria-labelledby="activities-workshops-title">
+    <h2 id="activities-workshops-title">Workshop contributions</h2>
+    <p class="activities-section-intro">Workshop talks and contributions co-authored with students and collaborators.</p>
+    <h3 class="activities-subheading">Workshop talks</h3>
+    {% assign workshop_talks = site.data.presentations | sort: 'year' | reverse %}
+    <ul class="activity-list">
+      {% for talk in workshop_talks %}{% include activities/entry.html entry=talk %}{% endfor %}
+    </ul>
+    <h3 class="activities-subheading">Co-authored workshop papers</h3>
+    {% assign recent_workshops = '' | split: ',' %}
+    {% assign earlier_workshops = '' | split: ',' %}
+    {% assign recent_workshop_start = current_year | minus: 2 %}
+    {% for paper in site.publications %}
+      {% include publications/resolve-venue.html publication=paper %}
+      {% if publication_type == 'workshop' %}
+        {% if paper.year >= recent_workshop_start %}{% assign recent_workshops = recent_workshops | push: paper %}{% else %}{% assign earlier_workshops = earlier_workshops | push: paper %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    {% include publications/list.html publications=recent_workshops id_prefix='activities-workshops' show_media=true %}
+    {% if earlier_workshops.size > 0 %}
+      <details class="activities-archive">
+        <summary>Earlier workshop contributions ({{ earlier_workshops.size }})</summary>
+        {% include publications/list.html publications=earlier_workshops id_prefix='activities-workshops-archive' show_media=true %}
+      </details>
+    {% endif %}
+  </section>
+
+  <section class="activities-section" id="resources" aria-labelledby="activities-resources-title">
+    <h2 id="activities-resources-title">Slides &amp; recordings</h2>
+    <p class="activities-section-intro">Presentation materials and videos accompanying selected publications. Seminar slides are linked with the corresponding talks above.</p>
+    {% assign media_papers = '' | split: ',' %}
+    {% for paper in site.publications %}
+      {% if paper.slides or paper.video %}{% assign media_papers = media_papers | push: paper %}{% endif %}
+    {% endfor %}
+    {% include publications/list.html publications=media_papers id_prefix='activities-media' show_media=true %}
+  </section>
+
+  <section class="activities-section" id="events" aria-labelledby="activities-events-title">
+    <h2 id="activities-events-title">Event organization &amp; scientific sessions</h2>
+    <ul class="activity-list">
+      {% assign scientific_events = site.data.scientific_animation | reverse %}
+      {% for event in scientific_events %}
+        <li class="activity-row" data-activity-id="{{ event.id | escape }}">
+          <div class="activity-date">{% include activities/period.html years=event.years range=true %}</div>
+          <div class="activity-body">
+            <h3 class="activity-title">{{ event.event | escape }}</h3>
+            <p class="activity-context">{{ event.role | escape }}{% if event.place %} · {{ event.place | escape }}{% endif %}</p>
+            {% if event.url %}<div class="activity-actions"><a class="publication-action no-underline" href="{{ event.url | escape }}">Event</a></div>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="activities-section" id="service" aria-labelledby="activities-service-title">
+    <h2 id="activities-service-title">Reviewing &amp; academic service</h2>
+    {% assign review_categories = 'Conference,Workshop,Journal,Funding agency' | split: ',' %}
+    {% assign reviewing = site.data.reviews | uniq %}
+    {% for category in review_categories %}
+      {% assign review_entries = reviewing | where: 'category', category | sort: 'id' %}
+      {% if review_entries.size > 0 %}
+        <h3 class="activities-subheading">{% case category %}{% when 'Conference' %}Conferences{% when 'Workshop' %}Workshops{% when 'Journal' %}Journals{% else %}Funding agencies{% endcase %}</h3>
+        <ul class="activity-list activity-service-list">
+          {% for review in review_entries %}
+            <li class="activity-row" data-review-id="{{ review.id | escape }}">
+              <div class="activity-date">{% include activities/period.html years=review.years %}</div>
+              <div class="activity-body"><h4 class="activity-title">{{ review.id | escape }}</h4><p class="activity-context">{{ review.role | escape }}{% if review.note %} · {{ review.note | escape }}{% endif %}</p></div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endfor %}
+    <h3 class="activities-subheading">Responsibilities &amp; committees</h3>
+    <ul class="activity-list">
+      {% assign responsibilities = site.data.responsibilities | reverse %}
+      {% for responsibility in responsibilities %}
+        <li class="activity-row" data-responsibility-id="{{ responsibility.id | escape }}">
+          <div class="activity-date">{% include activities/period.html years=responsibility.years range=true ongoing=responsibility.ongoing %}</div>
+          <div class="activity-body"><h4 class="activity-title">{{ responsibility.title | default: responsibility.organization | escape }}</h4><p class="activity-context">{{ responsibility.role | escape }}{% if responsibility.title %} · {{ responsibility.organization | escape }}{% endif %}</p></div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="activities-section" id="outreach" aria-labelledby="activities-outreach-title">
+    <h2 id="activities-outreach-title">Scientific outreach</h2>
+    <ul class="activity-list">
+      {% for activity in site.data.dissemination %}{% include activities/entry.html entry=activity heading_level=3 %}{% endfor %}
+    </ul>
+  </section>
+</div>

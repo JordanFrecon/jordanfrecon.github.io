@@ -1,0 +1,11 @@
+{%- assign activity_date = include.date | append: '' -%}
+{%- if activity_date != '' -%}
+  {%- if activity_date.size == 7 -%}
+    {%- assign month_date = activity_date | append: '-01' -%}
+    <time datetime="{{ activity_date }}">{{ month_date | date: '%b %Y' }}</time>
+  {%- else -%}
+    <time datetime="{{ activity_date }}">{{ activity_date | date: '%-d %b %Y' }}</time>
+  {%- endif -%}
+{%- else -%}
+  <time datetime="{{ include.year }}">{{ include.year }}</time>
+{%- endif -%}

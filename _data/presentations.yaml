@@ -1,0 +1,13 @@
+- id: 2026-mlds-deds
+  year: 2026
+  event: MLDS/DEDS 2026
+  place: Kyoto University
+  title: Online learning of dynamical systems
+  url: https://sites.google.com/view/mlds-deds-2026
+  source: _news/2026-01-mlds.md
+
+- id: 2019-iit-riken
+  year: 2019
+  event: IIT–RIKEN Advancement of Artificial Intelligence Workshop
+  title: Smooth bilevel optimization
+  source: _news/_old/2019-09-riken_talk.md
