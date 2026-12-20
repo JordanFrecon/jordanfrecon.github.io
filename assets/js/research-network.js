@@ -23,6 +23,18 @@
     return node;
   }
   function plural(count, word) { return `${count} ${word}${count === 1 ? "" : "s"}`; }
+  function locationPin() {
+    const namespace = "http://www.w3.org/2000/svg";
+    const icon = document.createElementNS(namespace, "svg");
+    const attributes = {viewBox: "0 0 24 24", width: "16", height: "16", fill: "none", stroke: "currentColor", "stroke-width": "1.75", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false"};
+    Object.entries(attributes).forEach(([key, value]) => icon.setAttribute(key, value));
+    const outline = document.createElementNS(namespace, "path");
+    outline.setAttribute("d", "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z");
+    const centre = document.createElementNS(namespace, "circle");
+    centre.setAttribute("cx", "12"); centre.setAttribute("cy", "10"); centre.setAttribute("r", "2.5");
+    icon.append(outline, centre);
+    return icon;
+  }
   function groupHeading(group) { return group.institution ? group.institution.name : "Affiliation to confirm"; }
   function groupLocation(group) { return group.institution ? `${group.institution.city}, ${group.institution.country}` : "These collaborators remain in the list without an unverified map location."; }
   function publicationDetails(person) {
@@ -52,8 +64,10 @@
       else title.textContent = groupHeading(group);
       header.append(title);
       if (!mapUnavailable && state.mapped.includes(group)) {
-        const locate = element("button", "publication-action network-locate", "Locate on map");
+        const locate = element("button", "publication-action network-locate");
+        locate.append(locationPin());
         locate.type = "button";
+        locate.title = "Locate on map";
         locate.setAttribute("aria-label", `Locate ${groupHeading(group)} on the map`);
         locate.setAttribute("aria-pressed", String(group.id === selectedId));
         locate.addEventListener("click", () => {
@@ -62,7 +76,7 @@
         });
         header.append(locate);
       }
-      section.append(header, element("p", "network-location", groupLocation(group)), element("p", "network-institution-count", `${plural(group.people.length, "collaborator")} · ${plural(group.publications.size, "unique joint publication")}`));
+      section.append(header, element("p", "network-location", groupLocation(group)));
       const peopleList = element("ul", "network-collaborators");
       group.people.forEach(person => {
         const row = element("li", "network-collaborator");
@@ -236,7 +250,6 @@
       const group = network.institutions.find(g => g.id === id);
       tooltip.replaceChildren(element("strong", "", entry.institution.name), element("span", "", `${entry.institution.city}, ${entry.institution.country}`));
       tooltip.append(element("span", "", group ? group.people.map(p => p.name).join(", ") : "Home institution"));
-      if (group) tooltip.append(element("span", "", plural(group.publications.size, "unique joint publication")));
       tooltip.hidden = false;
       entry.marker.setAttribute("aria-describedby", "network-tooltip");
       const bounds = figure.getBoundingClientRect(), markerBounds = entry.marker.getBoundingClientRect();
@@ -261,13 +274,10 @@
           line = svgNode("path", {class: "network-connection", d: `M${homePoint[0]},${homePoint[1]} Q${(homePoint[0] + point[0]) / 2},${(homePoint[1] + point[1]) / 2 - bend} ${point[0]},${point[1]}`, "stroke-width": next.filter === "active" ? 1.6 : Math.min(3.8, 1 + .65 * Math.sqrt(group.publications.size))});
           lines.append(line);
         }
-        const marker = svgNode("g", {class: "network-marker", tabindex: "0", role: "button", "data-map-institution": institution.id, "aria-pressed": "false", "aria-label": `${institution.name}, ${institution.city}, ${institution.country}. ${group ? `${plural(group.publications.size, "joint publication")}. Show collaborators.` : "Home institution reference."}`});
+        const marker = svgNode("g", {class: "network-marker", tabindex: "0", role: "button", "data-map-institution": institution.id, "aria-pressed": "false", "aria-label": `${institution.name}, ${institution.city}, ${institution.country}. ${group ? "Show collaborators." : "Home institution reference."}`});
         marker.append(svgNode("circle", {r: 17, class: "network-marker-hit"}), svgNode("circle", {r: 10, class: "network-marker-ring"}));
         if (institution.id === home.id) {
           marker.append(svgNode("path", {d: "M0,-7 L7,0 L0,7 L-7,0Z", class: "network-marker-dot"}));
-          const label = svgNode("text", {x: 11, y: 18, class: "network-home-label", "aria-hidden": "true"});
-          label.textContent = "Saint-Étienne";
-          marker.append(label);
         } else marker.append(svgNode("circle", {r: 5, class: "network-marker-dot"}));
         const activate = () => { if (group) onSelect(institution.id); else showTooltip(institution.id); };
         marker.addEventListener("click", activate);

@@ -60,9 +60,11 @@ All geographic assets and JavaScript are served locally. No API key, map tiles, 
 
 Connections use bounded square-root thickness for historical counts. Home is a diamond; institutions are circular markers. Nearby markers are separated in screen space, with dotted leaders to their true city positions. This never changes stored coordinates. There are no arrowheads or animations.
 
-Mouse wheel scrolling and normal touch scrolling are left to the page. Panning is opt-in via **Move map**; buttons and keyboard arrows, +/− and Home/0 provide alternatives. Institution markers are keyboard buttons with labels and tooltips. Selecting one highlights its curve and focuses the corresponding list entry; **Locate on map** works in the other direction. Filters reset the view to the selected network's extent. Tooltips use the current theme variables. No institution labels overlap on mobile.
+Mouse wheel scrolling and normal touch scrolling are left to the page. Panning is opt-in via **Move map**; buttons and keyboard arrows, +/− and Home/0 provide alternatives. Institution markers are keyboard buttons with accessible labels and tooltips. Selecting one highlights its curve and focuses the corresponding list entry; the compact pin-icon button works in the other direction, with an accessible label and native tooltip. Filters reset the view to the selected network's extent. Tooltips use the current theme variables. The home marker has no permanent city-name label.
 
 The visible map-instruction paragraph has been removed. Keyboard instructions remain in the SVG's accessible description.
+
+The network introduction and affiliation explanation are omitted from the page. Institution entries show their location, researchers, themes and funded projects without collaborator/publication totals; map tooltips also omit these totals. Per-researcher publication links and the overall filter summary remain available.
 
 The collaborator list and filters work independently if the map asset/library fails. Without JavaScript, the active collaborators and their institutions remain listed in a `noscript` fallback.
 

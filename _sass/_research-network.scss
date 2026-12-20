@@ -1,6 +1,5 @@
 .people-page .research-network {
   margin-top: 3rem;
-  .people-intro { margin-bottom: 1.15rem; }
   .network-filters { margin: 0; }
   .network-status { margin: .85rem 0 1rem; color: var(--pub-muted); font-size: var(--text-meta); }
   .network-map {
@@ -50,15 +49,6 @@
     &:focus .network-marker-ring { opacity: 1; }
     &:focus { outline: none; }
   }
-  .network-home-label {
-    font: 500 11px Poppins, sans-serif;
-    fill: var(--pub-text);
-    paint-order: stroke;
-    stroke: var(--pub-surface);
-    stroke-width: 3px;
-    stroke-linejoin: round;
-    pointer-events: none;
-  }
   .network-map-caption { display: flex; flex-wrap: wrap; gap: .3rem; padding: 0 .75rem .65rem; font-size: var(--text-label); color: var(--pub-muted); }
   .network-home-key { color: var(--pub-accent); }
   .network-map-attribution { margin-left: auto; font-size: var(--text-label); }
@@ -79,7 +69,7 @@
     strong, span { display: block; }
     span { margin-top: .2rem; color: var(--pub-muted); }
   }
-  .network-affiliation-note, .network-map-message {
+  .network-map-message {
     margin: .6rem 0;
     color: var(--pub-muted);
     font-size: var(--text-label);
@@ -95,10 +85,10 @@
     &:focus { outline: none; }
     &:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 3px; }
   }
-  .network-institution-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .6rem; }
-  .network-institution-name { margin: 0; font-size: var(--text-subheading); line-height: var(--leading-compact); a { color: var(--pub-text); } }
-  .network-location, .network-institution-count { margin: .2rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); }
-  .network-locate { margin-left: auto; }
+  .network-institution-header { display: flex; align-items: flex-start; gap: .3rem .6rem; }
+  .network-institution-name { flex: 1; min-width: 0; margin: 0; font-size: var(--text-subheading); line-height: var(--leading-compact); a { color: var(--pub-text); } }
+  .network-location { margin: .2rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); }
+  .network-locate { flex-shrink: 0; width: 30px; height: 30px; margin-left: auto; padding: 5px; }
   .network-collaborators { margin: .65rem 0 0; padding: 0; list-style: none; }
   .network-collaborator { margin: .45rem 0; font-size: var(--text-secondary); line-height: var(--leading-compact); }
   .network-person-name { font-weight: 500; }
@@ -124,8 +114,6 @@
     .network-map-svg { min-height: 280px; }
     .network-institution { padding-left: .5rem; }
     .network-institution-name { font-size: var(--text-item-title); }
-    .network-locate { margin-left: 0; }
     .network-marker-hit { r: 20px; }
-    .network-home-label { display: none; }
   }
 }
