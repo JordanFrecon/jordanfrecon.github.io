@@ -6,7 +6,7 @@ publication: tsp
 year: 2016
 doi: 10.1109/TSP.2016.2516962
 toolbox: https://github.com/JordanFrecon/TV_OnTheFly
-project: piecewiseCstDenoising
+research: piecewiseCstDenoising
 video: plHJDZFR_fc
 ---
 

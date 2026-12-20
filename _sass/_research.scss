@@ -1,4 +1,4 @@
-.project.card {
+.research.card {
   border-radius: $rounded-borders;
   text-decoration: none !important;
   margin: 0;
@@ -21,30 +21,30 @@
 }
 
 
-.projects-group { margin-top: 1.75rem; }
-.projects-group-title { margin: 0 0 1rem; font-size: var(--text-section); }
-.project-question {
+.research-group { margin-top: 1.75rem; }
+.research-group-title { margin: 0 0 1rem; font-size: var(--text-section); }
+.research-question {
   margin: .75rem 0 1.5rem;
   color: var(--site-text);
   font-size: var(--text-body);
   line-height: var(--leading-body);
 }
 
-.projects-masonry {
+.research-masonry {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
-.projects-masonry > * {
+.research-masonry > * {
   min-width: 0;
 }
 
 /* Responsive */
 @media (max-width: 992px) {
-  .projects-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .research-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 576px) {
-  .projects-masonry { grid-template-columns: minmax(0, 1fr); }
+  .research-masonry { grid-template-columns: minmax(0, 1fr); }
 }
 

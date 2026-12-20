@@ -6,7 +6,7 @@ publication: tmlr
 year: 2025
 doi:
 image: False
-project: hyperparamOpt
+research: hyperparamOpt
 ---
 
 

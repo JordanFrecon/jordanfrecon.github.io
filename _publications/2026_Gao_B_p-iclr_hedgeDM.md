@@ -9,7 +9,7 @@ pdf_url: https://openreview.net/pdf?id=Bc8c54iApj
 year: 2027
 doi:
 image: False
-project: [dynamicalSyst, onlineLearning]
+research: [dynamicalSyst, onlineLearning]
 nopdf: True
 nobib: True
 ---

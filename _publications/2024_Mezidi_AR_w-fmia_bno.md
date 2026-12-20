@@ -10,6 +10,6 @@ year: 2024
 grants:
   - 2023_unikpiml
   - 2024_unikpiml
-project: [physics, deepLearning, neuralTraining, hyperparamOpt]
+research: [physics, deepLearning, neuralTraining, hyperparamOpt]
 ---
 

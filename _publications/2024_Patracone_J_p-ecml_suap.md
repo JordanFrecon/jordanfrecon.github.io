@@ -5,7 +5,7 @@ authors: J. Patracone, P. Viallard, E. Morvant, G. Gasso, A. Habrard and S. Canu
 publication: ecml-pkdd
 year: 2024
 doi:
-project: adversarialLearning
+research: adversarialLearning
 ---
 
 

@@ -3,15 +3,18 @@ name: Fetal Heart Rate Analysis
 status: past
 order: 3
 tools: [Multifractal, FHR, Fetal Acidosis, Sparse SVM]
-image: /images/projects/fhr_preview.jpg
+image: /images/research/fhr_preview.jpg
 description: Scale invariance analysis of fetal heart rate.
-layout: project
+layout: research
 keyword: fhr
 year_added: 2017
+redirect_from:
+  - /projects/fetal-heart-rate-analysis.html
+  - /projects/fetal-heart-rate-analysis/
 ---
 
 
-![preview](/images/projects/fhr_figoTable.jpg)
+![preview](/images/research/fhr_figoTable.jpg)
 
 {:.image-caption}
 *Image Credit: The 2015 FIGO intrapartum cardiotocography classification system in summary*

@@ -8,7 +8,7 @@ publication: preprint
 year: 2026
 doi:
 image: False
-project: adversarialLearning
+research: adversarialLearning
 nopdf: True
 nobib: True
 ---

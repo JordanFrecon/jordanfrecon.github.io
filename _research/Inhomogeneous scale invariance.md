@@ -3,14 +3,17 @@ name: Inhomogeneous Scale Invariance
 status: past
 order: 4
 tools: [Multifractal, Segmentation, Textures]
-image: /images/projects/inhomogeneousScaleInvariance_preview.png
+image: /images/research/inhomogeneousScaleInvariance_preview.png
 description: This project deals with the case where the scale invariance properties are inhomogenous in time or in space.
-layout: project
+layout: research
 keyword: piecewiseMF
 year_added: 2015
+redirect_from:
+  - /projects/inhomogeneous-scale-invariance.html
+  - /projects/inhomogeneous-scale-invariance/
 ---
 
-![preview](/images/projects/inhomogeneousScaleInvariance.png)
+![preview](/images/research/inhomogeneousScaleInvariance.png)
 
 {:.image-caption}
 *Image Credit: NASA image courtesy LANCE/EOSDIS MODIS Rapid Response Team at NASA GSFC*

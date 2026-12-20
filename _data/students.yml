@@ -43,7 +43,7 @@
   cosupervisor: Loïc Denis
   status: current
   research_topics: Proximal neural operators and inverse problems in imaging.
-  research_projects: [deepLearning, physics]
+  research_themes: [deepLearning, physics]
 
 - id: diego-pinto-suarez
   name: Diego Pinto-Suarez
@@ -55,7 +55,7 @@
   cosupervisor: Marc Sebban
   status: current
   research_topics: Monotone operators, structured neural architectures and neural network training.
-  research_projects: [deepLearning, neuralTraining]
+  research_themes: [deepLearning, neuralTraining]
   profile_url: https://cv.hal.science/diego-pinto-suarez
   profile_label: HAL profile
 
@@ -68,7 +68,7 @@
   title: Operator learning in reproducing kernel Banach spaces
   status: past
   research_topics: Operator learning and guarantees for generative models.
-  research_projects: [adversarialLearning]
+  research_themes: [adversarialLearning]
   profile_url: https://github.com/23Vladymir57
   profile_label: Research profile
   next_position: Postdoc at LITIS, INSA Rouen Normandie
@@ -101,7 +101,7 @@
   cosupervisor: Olivier Alata
   status: current
   research_topics: Physics-informed models, Koopman operators and adaptive learning for dynamical systems.
-  research_projects: [physics, dynamicalSyst, onlineLearning]
+  research_themes: [physics, dynamicalSyst, onlineLearning]
 
 - id: aubin-sionville
   name: Aubin Sionville
@@ -130,7 +130,7 @@
   cosupervisor: Amaury Habrard
   status: current
   research_topics: Physics-informed machine learning, neural operators and proximal optimization.
-  research_projects: [physics, deepLearning, hyperparamOpt]
+  research_themes: [physics, deepLearning, hyperparamOpt]
   profile_url: https://manutech-sleight.com/research-innovation/sleight-s-research-projects/abdel-rahim-mezidi-365756.kjsp
   profile_label: Research profile
   

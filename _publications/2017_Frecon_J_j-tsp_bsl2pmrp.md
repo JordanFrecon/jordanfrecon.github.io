@@ -6,7 +6,7 @@ publication: tsp
 year: 2017
 doi:
 toolbox: https://github.com/JordanFrecon/TVL0_select
-project: piecewiseCstDenoising
+research: piecewiseCstDenoising
 video: Yb7K4m_wfFw
 ---
 

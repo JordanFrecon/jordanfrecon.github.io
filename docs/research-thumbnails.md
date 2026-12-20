@@ -1,10 +1,10 @@
-# Generated project thumbnails
+# Generated research thumbnails
 
 Generated with the built-in image generation tool. Final website assets are compressed WebP files at **640 × 360 pixels**; the original high-resolution outputs are not used by the site.
 
 ## training-neural-networks
 
-Saved asset: [training-neural-networks.webp](../images/projects/training-neural-networks.webp)
+Saved asset: [training-neural-networks.webp](../images/research/training-neural-networks.webp)
 
 Final prompt:
 
@@ -14,7 +14,7 @@ Use case: stylized-concept. Asset type: small landscape thumbnail for an academi
 
 ## online-adaptive-learning
 
-Saved asset: [online-adaptive-learning.webp](../images/projects/online-adaptive-learning.webp)
+Saved asset: [online-adaptive-learning.webp](../images/research/online-adaptive-learning.webp)
 
 Final prompt:
 

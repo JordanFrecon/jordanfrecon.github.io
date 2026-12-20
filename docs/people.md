@@ -6,7 +6,7 @@ People are maintained in `_data/students.yml`. Researchers use `status: current`
 
 Optional metadata:
 
-- `research_projects`: project keywords, displayed as linked theme bubbles matching the Projects badges.
+- `research_themes`: research-theme keywords, displayed as linked theme bubbles matching the Research badges.
 - `next_position`: a verified subsequent position for former researchers, displayed as plain text.
 - `research_topics`, `profile_url` and `profile_label`: retained for future use, but not displayed. Research descriptions, thesis titles and research-profile links are omitted from the supervision lists.
 - `next_position_url`: retained as the source for verifying a subsequent position.

@@ -21,6 +21,7 @@ plugins:
   - jekyll-paginate-v2
   - jekyll-sitemap
   - jekyll-link-attributes
+  - jekyll-redirect-from
   - jekyll-twitter-plugin
 
 ### Navbar Settings ###
@@ -64,9 +65,9 @@ permalink: /blog/:title
 
 ### Collections ###
 collections:
-  projects:
+  research:
     output: true
-    permalink: /projects/:name
+    permalink: /research/:name
   publications:
     output: true
     permalink: /:collection/:name
@@ -113,7 +114,7 @@ defaults:
       supervised_authors: []
   - scope:
       path: ""
-      type: "projects"
+      type: "research"
     values:
       layout: "page"
   - scope:

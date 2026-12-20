@@ -8,7 +8,7 @@ layout: page
 </p>
 
 {% if page.research_question %}
-  <p class="project-question"><strong>Research question:</strong> {{ page.research_question | escape }}</p>
+  <p class="research-question"><strong>Research question:</strong> {{ page.research_question | escape }}</p>
 {% endif %}
 
 {{ content }}
@@ -16,11 +16,11 @@ layout: page
 
 
 
-{% assign project_publications = site.publications | where: "project", page.keyword %}
-{% if project_publications.size > 0 %}
+{% assign research_publications = site.publications | where: "research", page.keyword %}
+{% if research_publications.size > 0 %}
   <section class="related-publications" aria-labelledby="related-publications">
     <h2 id="related-publications">Related Publications</h2>
-    {% include publications/list.html publications=project_publications id_prefix="project" %}
+    {% include publications/list.html publications=research_publications id_prefix="research" %}
   </section>
 {% endif %}
 

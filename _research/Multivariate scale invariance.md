@@ -3,14 +3,17 @@ name: Multivariate Scale Invariance
 status: past
 order: 1
 tools: [Monofractal, Multivariate data, Branch and bound algorithm, Internet traffic]
-image: /images/projects/multivariateScaleInvariance_preview.jpg
+image: /images/research/multivariateScaleInvariance_preview.jpg
 description: Joint analysis of the scale invariance of multivariate data.
-layout: project
+layout: research
 keyword: multiScaleInvariance
 year_added: 2016
+redirect_from:
+  - /projects/multivariate-scale-invariance.html
+  - /projects/multivariate-scale-invariance/
 ---
 
-![preview](/images/projects/multivariateScaleInvariance_internet.png)
+![preview](/images/research/multivariateScaleInvariance_internet.png)
 
 {:.image-caption}
 *Example of aggregated packet and byte aggregated time series from the MAWI repository*

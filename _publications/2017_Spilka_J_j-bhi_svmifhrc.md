@@ -7,7 +7,7 @@ year: 2017
 doi: 10.1109/JBHI.2016.2546312
 image: True
 toolbox: https://github.com/JordanFrecon/Sparse_SVM_imbalanced
-project: fhr
+research: fhr
 ---
 
 

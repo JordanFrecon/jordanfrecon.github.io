@@ -5,6 +5,6 @@ authors: B. Girault, R. Emonet, A. Habrard, J. Patracone and M. Sebban
 publication: cap
 hal: https://hal.science/hal-04518335
 year: 2024
-project: physics
+research: physics
 ---
 

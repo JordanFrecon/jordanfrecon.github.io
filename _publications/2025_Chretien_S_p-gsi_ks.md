@@ -9,7 +9,7 @@ hal: https://hal.science/hal-05224359
 year: 2025
 doi:
 image: False
-project: dynamicalSyst
+research: dynamicalSyst
 nopdf: True
 nobib: True
 ---

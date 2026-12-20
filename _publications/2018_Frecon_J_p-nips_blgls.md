@@ -9,7 +9,7 @@ image: True
 supplementary: True
 slides: True
 toolbox: https://github.com/JordanFrecon/BiGLasso
-project: hyperparamOpt
+research: hyperparamOpt
 spotlight: https://youtu.be/MYPB7dQMXzk
 ---
 

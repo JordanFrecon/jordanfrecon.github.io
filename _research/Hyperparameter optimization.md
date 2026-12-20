@@ -3,15 +3,18 @@ name: Hyperparameter Optimization
 status: present
 order: 7
 tools: [Bilevel optimization, Nonsmooth optimization, Model selection]
-image: /images/projects/hyperparamOpt_preview.png
+image: /images/research/hyperparamOpt_preview.png
 description: Learning model hyperparameters and structural properties through optimization.
 research_question: How can we automatically learn model structure and hyperparameters?
-layout: project
+layout: research
 keyword: hyperparamOpt
 year_added: 2018
+redirect_from:
+  - /projects/hyperparameter-optimization.html
+  - /projects/hyperparameter-optimization/
 --- 
 
-![preview](/images/projects/hyperparamOpt_space.png)
+![preview](/images/research/hyperparamOpt_space.png)
 
 {:.image-caption}
 *Image Credit: Franceschi, L., et al. "Bilevel programming for hyperparameter optimization and meta-learning." (2018).*

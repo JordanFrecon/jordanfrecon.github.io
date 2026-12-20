@@ -1,0 +1,27 @@
+<!-- Remote Research JS -->
+<script src="{{ '/assets/js/remote-research.js' | relative_url }}"></script>
+
+<div class="card-columns m-3 mt-5">
+
+
+  <!-- Local Research -->
+  {% for research in site.research %}
+
+    {%- assign research_type  = "local" -%}
+    {%- assign research_id    = research.name | slugify -%}
+    {%- assign research_img   = research.image -%}
+    {%- assign research_name  = research.name -%}
+    {%- assign research_desc  = research.description -%}
+    {%- assign research_tools = research.tools -%}
+
+    {%- if research.external_url -%}
+      {%- assign research_url = research.external_url -%}
+    {%- else -%}
+      {%- assign research_url = research.url | relative_url -%}
+    {%- endif -%}
+
+    {% include research/research-card.html %}
+
+  {% endfor %}
+
+</div>

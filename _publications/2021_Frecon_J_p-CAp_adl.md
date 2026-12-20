@@ -4,7 +4,7 @@ title: Adversarial Dictionary Learning
 authors: J. Frecon, L. Anquetil, G. Gasso and S. Canu
 publication: cap
 year: 2021
-project: adversarialLearning
+research: adversarialLearning
 slides: True
 poster: True
 ---

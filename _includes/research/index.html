@@ -1,0 +1,34 @@
+<div class="research-page publications-page col-lg-10 mx-auto mt-5">
+  <h1>Research</h1>
+  <p>My research has evolved from scale invariance and statistical signal analysis toward the mathematical foundations of machine learning, with a growing focus on physics-informed machine learning, structured neural models and dynamical systems.</p>
+  {% assign research_groups = "present,past" | split: "," %}
+  {% for research_group in research_groups %}
+    {% assign grouped_research = site.research | where: "status", research_group | sort: "order" %}
+    {% if grouped_research.size > 0 %}
+      <section class="research-group" aria-labelledby="research-{{ research_group }}-title">
+        <h2 class="research-group-title" id="research-{{ research_group }}-title">{{ research_group | capitalize }}</h2>
+        <div class="research-masonry">
+          {% for research in grouped_research %}
+
+            {%- assign research_type  = "local" -%}
+            {%- assign research_id    = research.name | slugify -%}
+            {%- assign research_img   = research.image -%}
+            {%- assign research_name  = research.name -%}
+            {%- assign research_desc  = research.description -%}
+            {%- assign research_tools = research.tools -%}
+
+            {%- if research.external_url -%}
+              {%- assign research_url = research.external_url -%}
+            {%- else -%}
+              {%- assign research_url = research.url | relative_url -%}
+            {%- endif -%}
+
+            {% include research/research-card.html %}
+
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  {% endfor %}
+</div>
+

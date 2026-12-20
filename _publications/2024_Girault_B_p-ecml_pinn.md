@@ -5,7 +5,7 @@ authors: B. Girault, R. Emonet, A. Habrard, J. Patracone and M. Sebban
 publication: ecml-pkdd
 year: 2024
 doi:
-project: physics
+research: physics
 ---
 
 

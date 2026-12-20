@@ -16,6 +16,9 @@
       {%- for html_page in html_pages -%} 
 
         {%- assign exclude = false -%}
+        {%- if html_page.layout == 'redirect' -%}
+          {%- assign exclude = true -%}
+        {%- endif -%}
 
         {%- for exclude_path in site.nav_exclude -%}
 
