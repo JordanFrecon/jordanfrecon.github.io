@@ -24,18 +24,18 @@ An optional `affiliation_history` array supports verified former affiliations us
 
 Counts represent unique entries in the site's publication database. Distinct workshop and conference entries remain separate, consistent with the site's publication counts. Duplicate author aliases or multiple co-authors at one institution cannot duplicate that institution's paper count. A joint paper spanning several institutions counts once in the overall total and once for each relevant institution.
 
-## Affiliations needing manual completion
+## Publication-time affiliations confirmed by Jordan
 
-These four identities are resolved, but their current affiliation is not reliable enough to plot:
+For these four collaborators, use the affiliation at the time of our joint publications, as explicitly confirmed by Jordan on 20 December 2026:
 
-| Researcher | Available evidence / remaining uncertainty |
-| --- | --- |
-| Lucas Anquetil | [Personal page](https://lucasanquetil.github.io/) lists an INSA Rouen PhD ending in 2023; current employer not confirmed. |
-| Yuan Liu | The local 2024 ECML paper identifies LITIS, but no reliable current professional profile was located. Keep distinct from unrelated researchers with this common name. |
-| Roberto F. Leonarduzzi | [DBLP identity](https://dblp.uni-trier.de/pid/147/7872.html) matches the joint papers, but current affiliation was not established. |
-| Jiří Spilka | [Institutional page](https://people.ciirc.cvut.cz/~spilkjir/) and its linked CV describe different appointments; current institution needs confirmation. |
+| Researcher | Institution | Joint publication years | Joint publications |
+| --- | --- | --- | --- |
+| Lucas Anquetil | LITIS | 2021, 2024 | 2 |
+| Yuan Liu | LITIS | 2024 | 1 |
+| Roberto F. Leonarduzzi | ENS de Lyon | 2015, 2017 | 3 |
+| Jiří Spilka | ENS de Lyon | 2015, 2017 | 3 |
 
-Leave `institution` absent until verified. All four stay visible with their joint publication links in the relevant historical filters. No active collaborator is missing a verified location.
+These are stored in `affiliation_history`, covering the existing joint publication years, without asserting a current affiliation. They now appear in their respective institution lists and map markers in the relevant historical filters. No existing co-author or active collaborator is missing a location. If a new paper falls outside these documented years and no newer affiliation is provided, the researcher remains visible under **Affiliation to confirm** for that paper.
 
 Vladimir Kostić is placed at the **University of Novi Sad**, confirmed by its [institutional profile](https://matematika.pmf.uns.ac.rs/en/about-us/people/vkostic/) and the [current CSML affiliated-researcher profile](https://csml-iit-ucl.github.io/csml-website/people/vladimir-kostic/). Older personal/DYNAMO material describes an IIT research position; IIT's directory now marks him as a former colleague. The preferred institution can be changed without changing his stable ID.
 

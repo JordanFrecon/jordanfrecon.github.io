@@ -336,16 +336,22 @@
   - L. Anquetil
   active: false
   website: https://lucasanquetil.github.io/
-  affiliation_note: Current affiliation to confirm; the listed LITIS PhD ended in
-    2023.
+  affiliation_history:
+  - institution: litis
+    from: 2021
+    to: 2024
+  affiliation_note: Affiliation at the time of our joint publications, confirmed by Jordan.
   verified_on: '2026-12-20'
 - id: yuan-liu
   name: Yuan Liu
   author_names:
   - Y. Liu
   active: false
-  affiliation_note: Current affiliation to confirm; affiliated with LITIS on the 2024
-    ECML paper.
+  affiliation_history:
+  - institution: litis
+    from: 2024
+    to: 2024
+  affiliation_note: Affiliation at the time of our joint publication, confirmed by Jordan.
   verified_on: '2026-12-20'
 - id: roberto-leonarduzzi
   name: Roberto F. Leonarduzzi
@@ -354,7 +360,11 @@
   - R. Leonarduzzi
   active: false
   source: https://dblp.uni-trier.de/pid/147/7872.html
-  affiliation_note: Current affiliation to confirm.
+  affiliation_history:
+  - institution: ens-lyon
+    from: 2015
+    to: 2017
+  affiliation_note: Affiliation at the time of our joint publications, confirmed by Jordan.
   verified_on: '2026-12-20'
 - id: jiri-spilka
   name: Jiří Spilka
@@ -363,6 +373,9 @@
   - Jiri Spilka
   active: false
   website: https://people.ciirc.cvut.cz/~spilkjir/
-  affiliation_note: Current affiliation to confirm; the institutional page and CV
-    describe different appointments.
+  affiliation_history:
+  - institution: ens-lyon
+    from: 2015
+    to: 2017
+  affiliation_note: Affiliation at the time of our joint publications, confirmed by Jordan.
   verified_on: '2026-12-20'

@@ -128,8 +128,11 @@ process.stdout.write(JSON.stringify(result));
         reference = {'people': len(expected_people), 'papers': len(selected_papers), 'institutions': {k: {field: sorted(values) for field, values in g.items()} for k, g in groups.items()}}
         assert reference == result[period], f'Count mismatch for {period}'
         print(f"  {period:6}: {len(expected_people):2} collaborators, {len(selected_papers):2} unique publications — counts verified")
-    missing = [c.get('name', students.get(c.get('student_id'), {}).get('name')) for c in collaborators if not c.get('institution')]
-    print('Affiliations requiring manual completion: ' + ', '.join(missing))
+    unlocated = set()
+    for period in ['active', 'all']:
+        unlocated.update(result[period]['institutions'].get('unverified', {}).get('people', []))
+    missing = [people[person_id]['name'] for person_id in sorted(unlocated)]
+    print('Affiliations requiring manual completion: ' + (', '.join(missing) or 'none'))
     print('PASS: author aliases, references, coordinates and unique person/institution publication counts.')
 
 
