@@ -63,8 +63,9 @@
       if (group.institution) title.append(link(groupHeading(group), group.institution.website, "no-underline"));
       else title.textContent = groupHeading(group);
       header.append(title);
+      const location = element("p", "network-location", groupLocation(group));
       if (!mapUnavailable && state.mapped.includes(group)) {
-        const locate = element("button", "publication-action network-locate");
+        const locate = element("button", "network-locate");
         locate.append(locationPin());
         locate.type = "button";
         locate.title = "Locate on map";
@@ -74,9 +75,9 @@
           selectInstitution(group.id, false);
           if (map) { map.reveal(group.id); root.querySelector(".network-map").scrollIntoView({block: "center"}); map.focusMarker(group.id); }
         });
-        header.append(locate);
+        location.append(locate);
       }
-      section.append(header, element("p", "network-location", groupLocation(group)));
+      section.append(header, location);
       const peopleList = element("ul", "network-collaborators");
       group.people.forEach(person => {
         const row = element("li", "network-collaborator");

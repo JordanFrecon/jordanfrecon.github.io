@@ -87,7 +87,21 @@
   .network-institution-header { display: flex; align-items: flex-start; gap: .3rem .6rem; }
   .network-institution-name { flex: 1; min-width: 0; margin: 0; font-size: var(--text-subheading); line-height: var(--leading-compact); a { color: var(--pub-text); } }
   .network-location { margin: .2rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); }
-  .network-locate { flex-shrink: 0; width: 30px; height: 30px; margin-left: auto; padding: 5px; }
+  .network-locate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-left: .25rem;
+    padding: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--pub-accent);
+    vertical-align: middle;
+    cursor: pointer;
+    &:hover, &[aria-pressed="true"] { color: var(--site-accent-hover); }
+  }
   .network-collaborators { margin: .65rem 0 0; padding: 0; list-style: none; }
   .network-collaborator { margin: .45rem 0; font-size: var(--text-secondary); line-height: var(--leading-compact); }
   .network-person-name { font-weight: 500; }

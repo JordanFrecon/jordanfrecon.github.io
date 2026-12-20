@@ -60,7 +60,7 @@ All geographic assets and JavaScript are served locally. No API key, map tiles, 
 
 Connections use bounded square-root thickness for historical counts. Home is a diamond; institutions are circular markers. Nearby markers are separated in screen space, with dotted leaders to their true city positions. This never changes stored coordinates. There are no arrowheads or animations.
 
-Mouse wheel scrolling and normal touch scrolling are left to the page. Panning is opt-in via **Move map**; buttons and keyboard arrows, +/− and Home/0 provide alternatives. Institution markers are keyboard buttons with accessible labels and tooltips. Selecting one highlights its curve and focuses the corresponding list entry; the compact pin-icon button works in the other direction, with an accessible label and native tooltip. Filters reset the view to the selected network's extent. Tooltips use the current theme variables. The home marker has no permanent city-name label.
+Mouse wheel scrolling and normal touch scrolling are left to the page. Panning is opt-in via **Move map**; buttons and keyboard arrows, +/− and Home/0 provide alternatives. Institution markers are keyboard buttons with accessible labels and tooltips. Selecting one highlights its curve and focuses the corresponding list entry; the unboxed pin icon beside the city/country works in the other direction, with an accessible label and native tooltip. Filters reset the view to the selected network's extent. Tooltips use the current theme variables. The home marker has no permanent city-name label.
 
 The visible map-instruction paragraph has been removed. Keyboard instructions remain in the SVG's accessible description.
 
