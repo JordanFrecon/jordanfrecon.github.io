@@ -1,0 +1,30 @@
+{%- comment -%}Build directly from Jekyll collections; no copied publication catalogue or custom plugin.{%- endcomment -%}
+<script type="application/json" data-network-data>
+{
+  "settings": {{ site.data.research_network | jsonify | replace: '<', '\u003c' }},
+  "collaborators": {{ site.data.collaborators | jsonify | replace: '<', '\u003c' }},
+  "institutions": {{ site.data.institutions | jsonify | replace: '<', '\u003c' }},
+  "students": [
+    {% assign network_students = site.data.students | uniq: 'id' %}
+    {% for student in network_students %}
+      {"id": {{ student.id | jsonify }}, "name": {{ student.name | jsonify }}, "author_names": {{ student.author_names | jsonify }}, "research_themes": {{ student.research_themes | jsonify }}, "website": {{ student.profile_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "publications": [
+    {% for publication in site.publications %}
+      {% include publications/resolve-venue.html publication=publication %}
+      {"id": {{ publication.slug | jsonify }}, "title": {{ publication.title | jsonify | replace: '<', '\u003c' }}, "authors": {{ publication.authors | jsonify }}, "year": {{ publication.year | jsonify }}, "type": {{ publication_type | jsonify }}, "status": {{ publication.status | jsonify }}, "url": {{ publication.url | relative_url | jsonify }}, "research": {{ publication.research | jsonify }}, "grants": {{ publication.grants | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "themes": [
+    {% for theme in site.research %}
+      {"id": {{ theme.keyword | jsonify }}, "name": {{ theme.name | jsonify }}, "url": {{ theme.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "grants": [
+    {% for grant in site.grants %}
+      {"id": {{ grant.slug | jsonify }}, "name": {{ grant.title | jsonify }}, "start": {{ grant.start | jsonify }}, "url": {{ grant.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>

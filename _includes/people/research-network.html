@@ -1,0 +1,45 @@
+<section class="research-network" id="research-network" aria-labelledby="research-network-title" data-research-network data-world-url="{{ '/assets/geo/countries-110m.json' | relative_url }}">
+  <h2 class="people-section-title" id="research-network-title">Research Network</h2>
+  <p class="people-intro">Explore my scientific collaborations across institutions, countries and research areas.</p>
+
+  <div class="publication-filters network-filters" role="group" aria-label="Collaboration period" hidden>
+    <button class="publication-filter" type="button" data-network-filter="active" aria-pressed="true">Active collaborations</button>
+    <button class="publication-filter" type="button" data-network-filter="5" aria-pressed="false">Last 5 years</button>
+    <button class="publication-filter" type="button" data-network-filter="10" aria-pressed="false">Last 10 years</button>
+    <button class="publication-filter" type="button" data-network-filter="all" aria-pressed="false">All time</button>
+  </div>
+  <p class="network-status" data-network-status role="status" aria-live="polite"></p>
+
+  <figure class="network-map" aria-label="Geographic collaboration network" hidden>
+    <div class="network-map-toolbar" role="group" aria-label="Map controls">
+      <button class="publication-action" type="button" data-map-action="in" aria-label="Zoom in">+</button>
+      <button class="publication-action" type="button" data-map-action="out" aria-label="Zoom out">−</button>
+      <button class="publication-action" type="button" data-map-action="reset">Reset view</button>
+      <button class="publication-action" type="button" data-map-action="pan" aria-pressed="false">Move map</button>
+    </div>
+    <svg class="network-map-svg" viewBox="0 0 960 470" tabindex="0" role="group" aria-label="Collaboration map. Use the institution markers or the list below." aria-describedby="network-map-help"></svg>
+    <div class="network-tooltip" id="network-tooltip" role="tooltip" hidden></div>
+    <figcaption class="network-map-caption"><span><span class="network-home-key" aria-hidden="true">◆</span> Saint-Étienne · Home institution <span data-network-weight-note></span></span><span class="network-map-attribution"><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://www.geonames.org/">GeoNames</a></span></figcaption>
+  </figure>
+  <p class="network-map-help" id="network-map-help" hidden>Use + and − to zoom. Enable “Move map” to drag, or focus the map and use the arrow keys. Page scrolling stays available when “Move map” is off.</p>
+  <p class="network-map-message" data-network-map-message hidden></p>
+  <p class="network-affiliation-note">Historical views use documented affiliation histories where available; other locations show the latest verified affiliation. Positions are approximate city centres; dotted leaders indicate markers separated for readability.</p>
+
+  <div class="network-institutions" data-network-list></div>
+  <noscript>
+    <p>Enable JavaScript to filter the network and explore the map. Active collaborators:</p>
+    <ul>
+      {% assign active_collaborators = site.data.collaborators | where: 'active', true %}
+      {% for collaborator in active_collaborators %}
+        {% assign institution = site.data.institutions | where: 'id', collaborator.institution | first %}
+        <li>{% if collaborator.website %}<a href="{{ collaborator.website | escape }}">{{ collaborator.name | escape }}</a>{% else %}{{ collaborator.name | escape }}{% endif %}{% if institution %} — {{ institution.name | escape }}, {{ institution.city | escape }}, {{ institution.country | escape }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </noscript>
+
+  {% include people/network-data.html %}
+</section>
+<script defer src="{{ '/assets/vendor/d3/d3-array.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/vendor/d3/d3-geo.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/research-network-model.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/research-network.js' | relative_url }}"></script>

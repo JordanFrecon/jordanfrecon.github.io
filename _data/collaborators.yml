@@ -1,0 +1,368 @@
+# Active status is manually confirmed by Jordan; never inferred from publications.
+# student_id reuses name, aliases, themes and profile from students.yml.
+- id: paul-viallard
+  name: Paul Viallard
+  author_names:
+  - P. Viallard
+  active: false
+  institution: inria-rennes
+  website: https://paulviallard.github.io/
+  verified_on: '2026-12-20'
+- id: saverio-salzo
+  name: Saverio Salzo
+  author_names:
+  - S. Salzo
+  active: true
+  institution: sapienza
+  website: https://corsidilaurea.uniroma1.it/en/lecturer/05fd5b57cce9673317cab2c93728addbdd36ee8952dc4d91aea63891
+  grants:
+  - 2025_dynamo
+  affiliation_history:
+  - institution: iit
+    from: 2016
+    to: 2021
+  verified_on: '2026-12-20'
+  source: https://www.corsodrupal.uniroma1.it/users/saverio_salzo
+- id: massimiliano-pontil
+  name: Massimiliano Pontil
+  author_names:
+  - M. Pontil
+  active: true
+  institution: iit
+  website: https://www.iit.it/it/people-profile/-/people/massimiliano-pontil
+  grants:
+  - 2025_dynamo
+  verified_on: '2026-12-20'
+- id: vladimir-kostic
+  name: Vladimir R. Kostić
+  author_names:
+  - V. Kostic
+  - V. Kostić
+  active: true
+  institution: novi-sad
+  website: https://matematika.pmf.uns.ac.rs/en/about-us/people/vkostic/
+  source: https://csml-iit-ucl.github.io/csml-website/people/vladimir-kostic/
+  research_themes:
+  - dynamicalSyst
+  grants:
+  - 2025_dynamo
+  verified_on: '2026-12-20'
+- id: gilles-gasso
+  name: Gilles Gasso
+  author_names:
+  - G. Gasso
+  - Gilles-Komi Gasso
+  active: true
+  institution: litis
+  website: https://gasso.pages.insa-rouen.fr/home/
+  verified_on: '2026-12-20'
+- id: stephane-canu
+  name: Stéphane Canu
+  author_names:
+  - S. Canu
+  active: true
+  institution: litis
+  website: https://scanu.pages.insa-rouen.fr/pages_perso/
+  source: https://www.litislab.fr/personnel/groupe/permanents-insa
+  verified_on: '2026-12-20'
+- id: isao-ishikawa
+  name: Isao Ishikawa
+  author_names:
+  - I. Ishikawa
+  active: true
+  institution: kyoto
+  website: https://kdb.iimc.kyoto-u.ac.jp/profile/en.489558c3cb98012e.html
+  research_themes:
+  - dynamicalSyst
+  affiliation_history:
+  - institution: ehime
+    from: 2020
+    to: 2024
+  verified_on: '2026-12-20'
+- id: stephane-chretien
+  name: Stéphane Chrétien
+  author_names:
+  - S. Chrétien
+  - S. Chretien
+  active: true
+  institution: eric
+  website: https://sgchretien.github.io/
+  verified_on: '2026-12-20'
+- id: anis-fradi
+  name: Anis Fradi
+  author_names:
+  - A. Fradi
+  active: true
+  institution: eric
+  website: https://eric.univ-lyon2.fr/weberic/?page_id=2185
+  verified_on: '2026-12-20'
+- id: amaury-habrard
+  name: Amaury Habrard
+  author_names:
+  - A. Habrard
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: marc-sebban
+  name: Marc Sebban
+  author_names:
+  - M. Sebban
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: remi-emonet
+  name: Rémi Emonet
+  author_names:
+  - R. Emonet
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: quentin-bertrand
+  name: Quentin Bertrand
+  author_names:
+  - Q. Bertrand
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: benjamin-girault
+  name: Benjamin Girault
+  author_names:
+  - B. Girault
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: emilie-morvant
+  name: Emilie Morvant
+  author_names:
+  - E. Morvant
+  active: false
+  institution: labhc
+  website: https://emorvant.github.io/
+  verified_on: '2026-12-20'
+- id: olivier-alata
+  name: Olivier Alata
+  author_names:
+  - O. Alata
+  active: false
+  institution: labhc
+  website: https://perso.univ-st-etienne.fr/ao29170h/Research_keywords.html
+  verified_on: '2026-12-20'
+- id: abdel-rahim-mezidi
+  student_id: abdel-rahim-mezidi
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: ben-gao
+  student_id: ben-gao
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: diego-pinto-suarez
+  student_id: diego-pinto-suarez
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: volodimir-mitarchuk
+  student_id: volodimir-mitarchuk
+  active: false
+  institution: litis
+  source: https://github.com/23Vladymir57
+  verified_on: '2026-12-20'
+- id: zakaria-zouaoui
+  name: Zakaria Zouaoui
+  author_names:
+  - Z. Zouaoui
+  active: false
+  institution: labhc
+  source: https://labhc-malice.github.io/team/
+  verified_on: '2026-12-20'
+- id: victor-kalt
+  name: Victor Kalt
+  author_names:
+  - V. Kalt
+  active: false
+  institution: labhc
+  source: https://laboratoirehubertcurien.univ-st-etienne.fr/en/teams/functional-materials-and-surfaces/job-opportunities/post-doc-optimal-color-selection-algorithms-for-multiplexed-image-inscription.html
+  verified_on: '2026-12-20'
+- id: jean-philippe-banon
+  name: Jean-Philippe Banon
+  author_names:
+  - J.-P. Banon
+  active: false
+  institution: labhc
+  website: https://orcid.org/0000-0003-0479-5464
+  source: https://www.univ-st-etienne.fr/_attachment/les-dossiers-de-presse-article/DP-rentr%C3%A9e%20universitaire%202025-2026-UJM-web.pdf?download=true
+  verified_on: '2026-12-20'
+- id: patrice-abry
+  name: Patrice Abry
+  author_names:
+  - P. Abry
+  active: false
+  institution: ens-lyon
+  source: https://www.ens-lyon.fr/PHYSIQUE/presentation/documents/organigramme?lang=fr
+  verified_on: '2026-12-20'
+- id: nelly-pustelnik
+  name: Nelly Pustelnik
+  author_names:
+  - N. Pustelnik
+  active: false
+  institution: ens-lyon
+  source: https://www.ens-lyon.fr/PHYSIQUE/presentation/documents/organigramme?lang=fr
+  verified_on: '2026-12-20'
+- id: nicolas-dobigeon
+  name: Nicolas Dobigeon
+  author_names:
+  - N. Dobigeon
+  active: false
+  institution: irit
+  website: https://ndobigeon.github.io/
+  verified_on: '2026-12-20'
+- id: herwig-wendt
+  name: Herwig Wendt
+  author_names:
+  - H. Wendt
+  active: false
+  institution: irit
+  website: https://www.irit.fr/~Herwig.Wendt/
+  source: https://ellis.eu/person/herwig-wendt
+  verified_on: '2026-12-20'
+- id: gustavo-didier
+  name: Gustavo Didier
+  author_names:
+  - G. Didier
+  active: false
+  institution: tulane
+  website: https://sse.tulane.edu/gustavo-didier
+  verified_on: '2026-12-20'
+- id: laurent-condat
+  name: Laurent Condat
+  author_names:
+  - L. Condat
+  active: false
+  institution: kaust
+  website: https://lcondat.github.io/
+  source: https://cemse.kaust.edu.sa/profiles/laurent-condat
+  verified_on: '2026-12-20'
+  affiliation_history:
+  - institution: gipsa
+    from: 2012
+    to: 2018
+- id: stephane-jaffard
+  name: Stéphane Jaffard
+  author_names:
+  - S. Jaffard
+  active: false
+  institution: upec
+  source: https://lama-umr8050.fr/index.php/membres/jaffard.stephane
+  verified_on: '2026-12-20'
+  profile_note: Personal and laboratory pages currently have TLS certificate errors;
+    name remains unlinked.
+- id: muriel-doret
+  name: Muriel Doret-Dion
+  author_names:
+  - M. Doret
+  active: false
+  institution: lyon1
+  source: https://lyon-sud.univ-lyon1.fr/faculte/direction-et-conseil
+  verified_on: '2026-12-20'
+- id: romain-fontugne
+  name: Romain Fontugne
+  author_names:
+  - R. Fontugne
+  active: false
+  institution: iij
+  website: https://www.iijlab.net/members/romain.html
+  verified_on: '2026-12-20'
+- id: kensuke-fukuda
+  name: Kensuke Fukuda
+  author_names:
+  - K. Fukuda
+  active: false
+  institution: nii
+  website: https://www.nii.ac.jp/en/faculty/architecture/fukuda_kensuke/
+  source: https://www.nii.ac.jp/en/research/centers/network/
+  verified_on: '2026-12-20'
+- id: sara-venturini
+  name: Sara Venturini
+  author_names:
+  - S. Venturini
+  active: false
+  institution: northeastern
+  website: https://saraventurini.github.io/
+  verified_on: '2026-12-20'
+- id: marianna-de-santis
+  name: Marianna De Santis
+  author_names:
+  - M. De Santis
+  active: false
+  institution: florence
+  website: https://cercachi.unifi.it/p-doc2-0-0-A-3f2c372f3a2e2a.html
+  verified_on: '2026-12-20'
+- id: francesco-rinaldi
+  name: Francesco Rinaldi
+  author_names:
+  - F. Rinaldi
+  active: false
+  institution: padua
+  website: https://www.unipd.it/en/contatti/francesco.rinaldi
+  verified_on: '2026-12-20'
+- id: martin-schmidt
+  name: Martin Schmidt
+  author_names:
+  - M. Schmidt
+  active: false
+  institution: trier
+  website: https://martin-schmidt.science/about/
+  verified_on: '2026-12-20'
+- id: riccardo-grazzi
+  name: Riccardo Grazzi
+  author_names:
+  - R. Grazzi
+  active: false
+  institution: msr-cambridge
+  website: https://prolearner.github.io/riccardograzzi.github.io/
+  verified_on: '2026-12-20'
+- id: lucas-anquetil
+  name: Lucas Anquetil
+  author_names:
+  - L. Anquetil
+  active: false
+  website: https://lucasanquetil.github.io/
+  affiliation_note: Current affiliation to confirm; the listed LITIS PhD ended in
+    2023.
+  verified_on: '2026-12-20'
+- id: yuan-liu
+  name: Yuan Liu
+  author_names:
+  - Y. Liu
+  active: false
+  affiliation_note: Current affiliation to confirm; affiliated with LITIS on the 2024
+    ECML paper.
+  verified_on: '2026-12-20'
+- id: roberto-leonarduzzi
+  name: Roberto F. Leonarduzzi
+  author_names:
+  - R.F. Leonarduzzi
+  - R. Leonarduzzi
+  active: false
+  source: https://dblp.uni-trier.de/pid/147/7872.html
+  affiliation_note: Current affiliation to confirm.
+  verified_on: '2026-12-20'
+- id: jiri-spilka
+  name: Jiří Spilka
+  author_names:
+  - J. Spilka
+  - Jiri Spilka
+  active: false
+  website: https://people.ciirc.cvut.cz/~spilkjir/
+  affiliation_note: Current affiliation to confirm; the institutional page and CV
+    describe different appointments.
+  verified_on: '2026-12-20'

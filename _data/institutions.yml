@@ -1,0 +1,208 @@
+# Map positions are verified city centres, not campus addresses (GeoNames, CC BY 4.0).
+- id: labhc
+  name: Laboratoire Hubert Curien — Université Jean Monnet / CNRS
+  city: Saint-Étienne
+  country: France
+  latitude: 45.43389
+  longitude: 4.39
+  website: https://laboratoirehubertcurien.univ-st-etienne.fr/
+  coordinates_source: https://www.geonames.org/2980291/
+  location_precision: city
+- id: iit
+  name: Italian Institute of Technology
+  city: Genoa
+  country: Italy
+  latitude: 44.40478
+  longitude: 8.94439
+  website: https://www.iit.it/
+  coordinates_source: https://www.geonames.org/3176219/
+  location_precision: city
+- id: sapienza
+  name: Sapienza University of Rome
+  city: Rome
+  country: Italy
+  latitude: 41.89193
+  longitude: 12.51133
+  website: https://www.uniroma1.it/en
+  coordinates_source: https://www.geonames.org/3169070/
+  location_precision: city
+- id: litis
+  name: LITIS — INSA Rouen Normandie
+  city: Saint-Étienne-du-Rouvray
+  country: France
+  latitude: 49.37794
+  longitude: 1.10467
+  website: https://www.litislab.fr/
+  coordinates_source: https://www.geonames.org/2980236/
+  location_precision: city
+- id: novi-sad
+  name: University of Novi Sad
+  city: Novi Sad
+  country: Serbia
+  latitude: 45.25167
+  longitude: 19.83694
+  website: https://www.uns.ac.rs/
+  coordinates_source: https://www.geonames.org/3194360/
+  location_precision: city
+- id: kyoto
+  name: Kyoto University
+  city: Kyoto
+  country: Japan
+  latitude: 35.02107
+  longitude: 135.75385
+  website: https://www.kyoto-u.ac.jp/en
+  coordinates_source: https://www.geonames.org/1857910/
+  location_precision: city
+- id: eric
+  name: ERIC — Université Lumière Lyon 2
+  city: Bron
+  country: France
+  latitude: 45.73865
+  longitude: 4.91303
+  website: https://eric.univ-lyon2.fr/
+  coordinates_source: https://www.geonames.org/3029931/
+  location_precision: city
+- id: ens-lyon
+  name: Laboratoire de Physique — ENS de Lyon / CNRS
+  city: Lyon
+  country: France
+  latitude: 45.74906
+  longitude: 4.84789
+  website: https://www.ens-lyon.fr/PHYSIQUE/
+  coordinates_source: https://www.geonames.org/2996944/
+  location_precision: city
+- id: irit
+  name: IRIT — University of Toulouse
+  city: Toulouse
+  country: France
+  latitude: 43.60426
+  longitude: 1.44367
+  website: https://www.irit.fr/
+  coordinates_source: https://www.geonames.org/2972315/
+  location_precision: city
+- id: tulane
+  name: Tulane University
+  city: New Orleans
+  country: United States
+  latitude: 29.95465
+  longitude: -90.07507
+  website: https://tulane.edu/
+  coordinates_source: https://www.geonames.org/4335045/
+  location_precision: city
+- id: kaust
+  name: King Abdullah University of Science and Technology
+  city: Thuwal
+  country: Saudi Arabia
+  latitude: 22.28272
+  longitude: 39.11245
+  website: https://www.kaust.edu.sa/
+  coordinates_source: https://www.geonames.org/409682/
+  location_precision: city
+- id: upec
+  name: LAMA — Université Paris-Est Créteil
+  city: Créteil
+  country: France
+  latitude: 48.79266
+  longitude: 2.46569
+  website: https://www.u-pec.fr/fr/recherche/laboratoires/laboratoire-d-analyse-et-de-mathematiques-appliquees-lama-umr-8050
+  coordinates_source: https://www.geonames.org/3022530/
+  location_precision: city
+- id: lyon1
+  name: Université Claude Bernard Lyon 1
+  city: Lyon
+  country: France
+  latitude: 45.74906
+  longitude: 4.84789
+  website: https://www.univ-lyon1.fr/
+  coordinates_source: https://www.geonames.org/2996944/
+  location_precision: city
+- id: iij
+  name: IIJ Research Laboratory
+  city: Tokyo
+  country: Japan
+  latitude: 35.6895
+  longitude: 139.69171
+  website: https://www.iijlab.net/en/
+  coordinates_source: https://www.geonames.org/1850147/
+  location_precision: city
+- id: nii
+  name: National Institute of Informatics
+  city: Tokyo
+  country: Japan
+  latitude: 35.6895
+  longitude: 139.69171
+  website: https://www.nii.ac.jp/en/
+  coordinates_source: https://www.geonames.org/1850147/
+  location_precision: city
+- id: northeastern
+  name: Northeastern University
+  city: Boston
+  country: United States
+  latitude: 42.35843
+  longitude: -71.05977
+  website: https://www.northeastern.edu/
+  coordinates_source: https://www.geonames.org/4930956/
+  location_precision: city
+- id: florence
+  name: University of Florence
+  city: Florence
+  country: Italy
+  latitude: 43.77925
+  longitude: 11.24626
+  website: https://www.unifi.it/en
+  coordinates_source: https://www.geonames.org/3176959/
+  location_precision: city
+- id: padua
+  name: University of Padua
+  city: Padua
+  country: Italy
+  latitude: 45.40797
+  longitude: 11.88586
+  website: https://www.unipd.it/en/
+  coordinates_source: https://www.geonames.org/3171728/
+  location_precision: city
+- id: trier
+  name: Trier University
+  city: Trier
+  country: Germany
+  latitude: 49.75565
+  longitude: 6.63935
+  website: https://www.uni-trier.de/en/
+  coordinates_source: https://www.geonames.org/2821164/
+  location_precision: city
+- id: msr-cambridge
+  name: Microsoft Research Cambridge
+  city: Cambridge
+  country: United Kingdom
+  latitude: 52.2
+  longitude: 0.11667
+  website: https://www.microsoft.com/en-us/research/lab/microsoft-research-cambridge/
+  coordinates_source: https://www.geonames.org/2653941/
+  location_precision: city
+- id: inria-rennes
+  name: Inria Rennes — MALT
+  city: Rennes
+  country: France
+  latitude: 48.11109
+  longitude: -1.67431
+  website: https://team.inria.fr/malt/
+  coordinates_source: https://www.geonames.org/2983990/
+  location_precision: city
+- id: gipsa
+  name: GIPSA-lab — CNRS / Université Grenoble Alpes
+  city: Grenoble
+  country: France
+  latitude: 45.17869
+  longitude: 5.71479
+  website: https://www.gipsa-lab.grenoble-inp.fr/
+  coordinates_source: https://www.geonames.org/3014728/
+  location_precision: city
+- id: ehime
+  name: Ehime University
+  city: Matsuyama
+  country: Japan
+  latitude: 33.83916
+  longitude: 132.76574
+  website: https://www.ehime-u.ac.jp/en/
+  coordinates_source: https://www.geonames.org/1926099/
+  location_precision: city
