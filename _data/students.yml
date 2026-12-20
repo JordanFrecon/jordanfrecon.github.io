@@ -41,6 +41,9 @@
   month: "starting: February"
   title: Unfolded Proximal Neural Operators for Inverse Problems in Imaging
   cosupervisor: Loïc Denis
+  status: current
+  research_topics: Proximal neural operators and inverse problems in imaging.
+  research_projects: [deepLearning, physics]
 
 - id: diego-pinto-suarez
   name: Diego Pinto-Suarez
@@ -50,6 +53,11 @@
   month: December
   title: Leveraging monotone operators theory for studying and designing neural architectures
   cosupervisor: Marc Sebban
+  status: current
+  research_topics: Monotone operators, structured neural architectures and neural network training.
+  research_projects: [deepLearning, neuralTraining]
+  profile_url: https://cv.hal.science/diego-pinto-suarez
+  profile_label: HAL profile
 
 - id: volodimir-mitarchuk
   name: Volodimir Mitarchuk
@@ -58,6 +66,13 @@
   year: 2025
   month: January-October
   title: Operator learning in reproducing kernel Banach spaces
+  status: past
+  research_topics: Operator learning and guarantees for generative models.
+  research_projects: [adversarialLearning]
+  profile_url: https://github.com/23Vladymir57
+  profile_label: Research profile
+  next_position: Postdoc at LITIS, INSA Rouen Normandie
+  next_position_url: https://github.com/23Vladymir57
 
 - id: alexin-choisnet
   name: Alexin Choisnet
@@ -84,6 +99,9 @@
   month: October
   title: Toward frugal machine learning with physics-aware models
   cosupervisor: Olivier Alata
+  status: current
+  research_topics: Physics-informed models, Koopman operators and adaptive learning for dynamical systems.
+  research_projects: [physics, dynamicalSyst, onlineLearning]
 
 - id: aubin-sionville
   name: Aubin Sionville
@@ -110,6 +128,11 @@
   month: October
   title: Unveiling and incorporating knowledge in physics-guided machine learning models
   cosupervisor: Amaury Habrard
+  status: current
+  research_topics: Physics-informed machine learning, neural operators and proximal optimization.
+  research_projects: [physics, deepLearning, hyperparamOpt]
+  profile_url: https://manutech-sleight.com/research-innovation/sleight-s-research-projects/abdel-rahim-mezidi-365756.kjsp
+  profile_label: Research profile
   
 - id: antoine-grand
   name: Antoine Grand

@@ -34,3 +34,12 @@
   line-height: var(--leading-body);
   overflow-wrap: anywhere;
 }
+
+.landing-research {
+  margin-top: 1.4rem;
+  color: var(--site-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+
+  p { margin: 0; }
+}

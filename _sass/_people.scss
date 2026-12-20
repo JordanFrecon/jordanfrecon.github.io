@@ -1,0 +1,18 @@
+.people-page {
+  > h1 { margin-top: 0; }
+  .people-intro { margin: 0 0 1.75rem; color: var(--pub-muted); }
+  .supervision-group,
+  .supervision-interns { margin-top: 1.75rem; }
+  .people-researcher { margin-bottom: 1.2rem; }
+  .people-research-topics { margin: .35rem 0 0; font-size: var(--text-secondary); line-height: var(--leading-body); }
+  .people-profile,
+  .people-next-position,
+  .people-projects { margin: .3rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-body); }
+  .people-projects > span:first-child { margin-right: .25rem; }
+  .people-publications {
+    margin-top: .5rem;
+    > summary { width: fit-content; color: var(--pub-accent); font-size: var(--text-secondary); cursor: pointer; }
+    > .publications-page { margin-top: .6rem; }
+    > summary:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 4px; }
+  }
+}
