@@ -33,13 +33,17 @@
   .activity-context { margin: .2rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-body); overflow-wrap: anywhere; }
   .activity-context:empty { display: none; }
   .activity-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
-  .activities-archive { margin-top: 1rem; }
-  .activities-archive > summary { width: fit-content; color: var(--pub-accent); font-size: var(--text-secondary); cursor: pointer; }
-  .activities-archive[open] > summary { margin-bottom: .75rem; }
   .activities-subheading { margin: 1.25rem 0 .5rem; font-size: var(--text-subheading); }
-  .activity-service-list .activity-row { padding: .3rem 0; }
-  .activities-nav a:focus-visible,
-  .activities-archive > summary:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 3px; }
+  .activity-review-summary {
+    margin: .8rem 0 1.5rem;
+    padding-left: 1.2rem;
+    color: var(--pub-muted);
+    font-size: var(--text-secondary);
+    line-height: var(--leading-body);
+    li { margin: .4rem 0; }
+    strong { color: var(--pub-text); }
+  }
+  .activities-nav a:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 3px; }
 }
 
 @media (max-width: 575px) {

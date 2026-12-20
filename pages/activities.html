@@ -12,8 +12,7 @@ weight: 5.75
   </header>
   <nav class="activities-nav" aria-label="Activities sections">
     <a class="no-underline" href="#talks">Talks &amp; seminars</a>
-    <a class="no-underline" href="#workshops">Workshop contributions</a>
-    <a class="no-underline" href="#resources">Slides &amp; recordings</a>
+    <a class="no-underline" href="#workshops">Workshop talks</a>
     <a class="no-underline" href="#events">Event organization</a>
     <a class="no-underline" href="#service">Academic service</a>
     <a class="no-underline" href="#outreach">Outreach</a>
@@ -35,40 +34,11 @@ weight: 5.75
   </section>
 
   <section class="activities-section" id="workshops" aria-labelledby="activities-workshops-title">
-    <h2 id="activities-workshops-title">Workshop contributions</h2>
-    <p class="activities-section-intro">Workshop talks and contributions co-authored with students and collaborators.</p>
-    <h3 class="activities-subheading">Workshop talks</h3>
+    <h2 id="activities-workshops-title">Workshop talks</h2>
     {% assign workshop_talks = site.data.presentations | sort: 'year' | reverse %}
     <ul class="activity-list">
-      {% for talk in workshop_talks %}{% include activities/entry.html entry=talk %}{% endfor %}
+      {% for talk in workshop_talks %}{% include activities/entry.html entry=talk heading_level=3 %}{% endfor %}
     </ul>
-    <h3 class="activities-subheading">Co-authored workshop papers</h3>
-    {% assign recent_workshops = '' | split: ',' %}
-    {% assign earlier_workshops = '' | split: ',' %}
-    {% assign recent_workshop_start = current_year | minus: 2 %}
-    {% for paper in site.publications %}
-      {% include publications/resolve-venue.html publication=paper %}
-      {% if publication_type == 'workshop' %}
-        {% if paper.year >= recent_workshop_start %}{% assign recent_workshops = recent_workshops | push: paper %}{% else %}{% assign earlier_workshops = earlier_workshops | push: paper %}{% endif %}
-      {% endif %}
-    {% endfor %}
-    {% include publications/list.html publications=recent_workshops id_prefix='activities-workshops' show_media=true %}
-    {% if earlier_workshops.size > 0 %}
-      <details class="activities-archive">
-        <summary>Earlier workshop contributions ({{ earlier_workshops.size }})</summary>
-        {% include publications/list.html publications=earlier_workshops id_prefix='activities-workshops-archive' show_media=true %}
-      </details>
-    {% endif %}
-  </section>
-
-  <section class="activities-section" id="resources" aria-labelledby="activities-resources-title">
-    <h2 id="activities-resources-title">Slides &amp; recordings</h2>
-    <p class="activities-section-intro">Presentation materials and videos accompanying selected publications. Seminar slides are linked with the corresponding talks above.</p>
-    {% assign media_papers = '' | split: ',' %}
-    {% for paper in site.publications %}
-      {% if paper.slides or paper.video %}{% assign media_papers = media_papers | push: paper %}{% endif %}
-    {% endfor %}
-    {% include publications/list.html publications=media_papers id_prefix='activities-media' show_media=true %}
   </section>
 
   <section class="activities-section" id="events" aria-labelledby="activities-events-title">
@@ -90,22 +60,20 @@ weight: 5.75
 
   <section class="activities-section" id="service" aria-labelledby="activities-service-title">
     <h2 id="activities-service-title">Reviewing &amp; academic service</h2>
-    {% assign review_categories = 'Conference,Workshop,Journal,Funding agency' | split: ',' %}
+    {% assign review_categories = 'Conference,Journal,Funding agency' | split: ',' %}
     {% assign reviewing = site.data.reviews | uniq %}
+    <ul class="activity-review-summary">
     {% for category in review_categories %}
       {% assign review_entries = reviewing | where: 'category', category | sort: 'id' %}
+      {% if category == 'Conference' %}
+        {% assign workshop_reviews = reviewing | where: 'category', 'Workshop' %}
+        {% assign review_entries = review_entries | concat: workshop_reviews | sort: 'id' %}
+      {% endif %}
       {% if review_entries.size > 0 %}
-        <h3 class="activities-subheading">{% case category %}{% when 'Conference' %}Conferences{% when 'Workshop' %}Workshops{% when 'Journal' %}Journals{% else %}Funding agencies{% endcase %}</h3>
-        <ul class="activity-list activity-service-list">
-          {% for review in review_entries %}
-            <li class="activity-row" data-review-id="{{ review.id | escape }}">
-              <div class="activity-date">{% include activities/period.html years=review.years %}</div>
-              <div class="activity-body"><h4 class="activity-title">{{ review.id | escape }}</h4><p class="activity-context">{{ review.role | escape }}{% if review.note %} · {{ review.note | escape }}{% endif %}</p></div>
-            </li>
-          {% endfor %}
-        </ul>
+        <li data-review-category="{{ category | escape }}"><strong>{% case category %}{% when 'Conference' %}Conferences{% when 'Journal' %}Journals{% else %}Funding agencies{% endcase %}</strong> ({% include activities/review-summary.html reviews=review_entries %})</li>
       {% endif %}
     {% endfor %}
+    </ul>
     <h3 class="activities-subheading">Responsibilities &amp; committees</h3>
     <ul class="activity-list">
       {% assign responsibilities = site.data.responsibilities | reverse %}

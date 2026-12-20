@@ -1,0 +1,15 @@
+{%- assign review_venues = include.reviews | group_by: 'id' -%}
+{%- assign review_separator = '' -%}
+{%- for review_venue in review_venues -%}
+  {%- assign review_years = '' | split: ',' -%}
+  {%- for review in review_venue.items -%}
+    {%- assign review_years = review_years | concat: review.years -%}
+  {%- endfor -%}
+  {%- assign review_years = review_years | uniq | sort -%}
+  {%- assign review_label = review_venue.items.first.short_name | default: review_venue.name -%}
+  {%- for review_year in review_years -%}
+    {%- assign short_review_year = review_year | append: '' | slice: -2, 2 -%}
+    {{- review_separator -}}<span class="activity-review-entry" data-review-venue="{{ review_venue.name | escape }}" data-review-year="{{ review_year }}" title="{{ review_venue.name | escape }} — {{ review_year }}">{{ review_label | escape }}’{{ short_review_year }}</span>
+    {%- assign review_separator = ', ' -%}
+  {%- endfor -%}
+{%- endfor -%}

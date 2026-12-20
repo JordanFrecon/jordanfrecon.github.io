@@ -34,27 +34,32 @@
   years: [2025]
   
 - id: Journal of Machine Learning Research
+  short_name: JMLR
   category: Journal
   role: Reviewer
   years: [2021, 2022, 2023]
  
 - id: Transactions on Machine Learning Research
+  short_name: TMLR
   category: Journal
   role: Reviewer
   years: [2025]
   count-by-year: 2
   
 - id: Journal of Mathematical Imaging and Vision
+  short_name: JMIV
   category: Journal
   role: Reviewer
   years: [2025]
   
 - id: EURO Journal on Computational Optimization
+  short_name: EURO J. Comput. Optim.
   category: Journal
   role: Reviewer
   years: [2026]
 
 - id: IEEE Transactions on Signal Processing
+  short_name: IEEE TSP
   category: Journal
   role: Reviewer
   years: [2022]
@@ -66,21 +71,25 @@
   note: Applied mathematics and artificial intelligence
  
 - id: Statistics, Optimization & Information Computing
+  short_name: Stat. Optim. Inf. Comput.
   category: Journal
   role: Reviewer
   years: [2020]
   
 - id: IEEE Signal Processing Letters
+  short_name: IEEE SPL
   category: Journal
   role: Reviewer
   years: [2020]
   
 - id: SIAM Journal on Imaging Sciences
+  short_name: SIAM J. Imaging Sci.
   category: Journal
   role: Reviewer
   years: [2021]
   
 - id: IEEE Transactions on Signal Processing
+  short_name: IEEE TSP
   category: Journal
   role: Reviewer
   years: [2022]
