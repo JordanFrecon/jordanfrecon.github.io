@@ -6,7 +6,7 @@ The network is the second section of `/people/`, below Supervision. It uses the 
 
 - `_data/collaborators.yml`: stable researcher IDs, author-name aliases, manually confirmed `active` flags, verified institution IDs, professional webpages, and optional research/grant associations. The initial eight active collaborators were explicitly supplied by Jordan on 20 December 2026: Saverio Salzo, Massimiliano Pontil, Vladimir Kostić, Gilles Gasso, Stéphane Canu, Isao Ishikawa, Stéphane Chrétien and Anis Fradi. Active status is never inferred from publication dates or supervision status.
 - `_data/institutions.yml`: one record per institution, official website, city/country and verified city-centre coordinates. Several collaborators reference the same institution. Coordinates are geographic reference points, not campus addresses.
-- `_data/research_network.yml`: home institution and aliases for Jordan Frécon / Jordan Patracone. Update this list when another spelling occurs in publication authors.
+- `_data/research_network.yml`: home institution, institutions excluded from the displayed network, and aliases for Jordan Frécon / Jordan Patracone. Update the aliases when another spelling occurs in publication authors. LabHC is excluded from all four network views, including collaborator lists and counts; its home marker remains the geographic reference point. All co-author metadata and publication records remain available to the rest of the website.
 - A collaborator with `student_id` reuses their name, author aliases, themes and existing professional-profile URL from `_data/students.yml`. No duplicate student biography is maintained.
 - `_includes/people/network-data.html` serializes the live Jekyll collections. Publication titles, years, URLs, authors, research themes and grants are never copied into another catalogue. Theme names/URLs come from `site.research`; project names/URLs come from `site.grants`.
 - `assets/js/research-network-model.js` resolves aliases into researcher IDs and computes all four views. Unregistered co-authors remain visible under **Affiliation to confirm**, without invented full names or locations. The metadata checker reports their unresolved aliases.
@@ -23,6 +23,8 @@ An optional `affiliation_history` array supports verified former affiliations us
 **Last 5 years** includes the current calendar year and four preceding years; **Last 10 years** includes it and nine preceding years. The browser's current calendar year determines the boundaries, rather than a stored date or build year. Publicly listed forthcoming conference/journal/workshop records are included, even beyond the current year. Drafts, submitted records and `type: unpublished` records are excluded. Explicit `status: accepted` / `forthcoming` is also supported. A future preprint is excluded unless explicitly accepted/forthcoming. Existing preprints remain part of the network.
 
 Counts represent unique entries in the site's publication database. Distinct workshop and conference entries remain separate, consistent with the site's publication counts. Duplicate author aliases or multiple co-authors at one institution cannot duplicate that institution's paper count. A joint paper spanning several institutions counts once in the overall total and once for each relevant institution.
+
+Network totals cover the displayed external collaborations. A paper with both external and LabHC co-authors still counts once; a paper with only excluded LabHC co-authors does not contribute to this network's counts. Supervision and the Publications page retain their complete data.
 
 ## Publication-time affiliations confirmed by Jordan
 
@@ -54,9 +56,13 @@ Live HTTP checks found several stale personal URLs. Salzo now links to his worki
 
 All geographic assets and JavaScript are served locally. No API key, map tiles, tracking service, external runtime requests or new Jekyll plugin is required. D3 Array 3.2.4 (17 KB) and D3 Geo 3.1.1 (36 KB) are the only new libraries; their ISC licenses are included in `assets/vendor/d3/`. The simplified Natural Earth country geometry is 233 KB uncompressed. Asset sources and attribution are in `assets/geo/README.md`.
 
+`assets/**` is explicitly excluded from navigation generation in `_config.yml`, including HTML pages generated from asset README files by GitHub Pages.
+
 Connections use bounded square-root thickness for historical counts. Home is a diamond; institutions are circular markers. Nearby markers are separated in screen space, with dotted leaders to their true city positions. This never changes stored coordinates. There are no arrowheads or animations.
 
 Mouse wheel scrolling and normal touch scrolling are left to the page. Panning is opt-in via **Move map**; buttons and keyboard arrows, +/− and Home/0 provide alternatives. Institution markers are keyboard buttons with labels and tooltips. Selecting one highlights its curve and focuses the corresponding list entry; **Locate on map** works in the other direction. Filters reset the view to the selected network's extent. Tooltips use the current theme variables. No institution labels overlap on mobile.
+
+The visible map-instruction paragraph has been removed. Keyboard instructions remain in the SVG's accessible description.
 
 The collaborator list and filters work independently if the map asset/library fails. Without JavaScript, the active collaborators and their institutions remain listed in a `noscript` fallback.
 

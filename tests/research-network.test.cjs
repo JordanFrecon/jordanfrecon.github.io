@@ -82,3 +82,22 @@ test('ambiguous researcher aliases fail explicitly rather than merging identitie
   data.collaborators.push({id: 'collision', name: 'Someone else', author_names: ['A. Example']});
   assert.throws(() => buildModel(data), /Ambiguous author alias/);
 });
+
+test('excluded institutions disappear from every view while cross-institution papers and source metadata remain', () => {
+  const data = fixture();
+  data.settings.excluded_institutions = ['lab'];
+  const model = buildModel(data);
+  assert(model.people.has('a'));
+  assert(model.publications.find(p => p.id === 'current').authorIds.includes('a'));
+  for (const filter of ['5', '10', 'all']) {
+    const network = selectNetwork(model, filter, 2027);
+    assert(!network.institutions.some(g => g.id === 'lab'));
+    assert.equal(network.peopleCount, 1);
+    assert.equal(network.publicationCount, 1);
+    assert.equal(network.institutions[0].people[0].id, 'unknown');
+  }
+  const active = selectNetwork(model, 'active', 2027);
+  assert.equal(active.peopleCount, 1);
+  assert.equal(active.publicationCount, 0);
+  assert.equal(active.institutions[0].people[0].id, 'unpublished');
+});

@@ -141,7 +141,6 @@
   }).then(world => {
     root.querySelector(".network-map").hidden = false;
     map = new CollaborationMap(root, world, model.institutions.get(model.settings.home_institution), id => selectInstitution(id, true));
-    root.querySelector(".network-map-help").hidden = false;
     message.hidden = true;
     map.update(state);
   }).catch(() => {
@@ -236,7 +235,8 @@
       const entry = nodes.get(id);
       const group = network.institutions.find(g => g.id === id);
       tooltip.replaceChildren(element("strong", "", entry.institution.name), element("span", "", `${entry.institution.city}, ${entry.institution.country}`));
-      tooltip.append(element("span", "", group ? group.people.map(p => p.name).join(", ") : "Home institution"), element("span", "", plural(group?.publications.size || 0, "unique joint publication")));
+      tooltip.append(element("span", "", group ? group.people.map(p => p.name).join(", ") : "Home institution"));
+      if (group) tooltip.append(element("span", "", plural(group.publications.size, "unique joint publication")));
       tooltip.hidden = false;
       entry.marker.setAttribute("aria-describedby", "network-tooltip");
       const bounds = figure.getBoundingClientRect(), markerBounds = entry.marker.getBoundingClientRect();
@@ -261,7 +261,7 @@
           line = svgNode("path", {class: "network-connection", d: `M${homePoint[0]},${homePoint[1]} Q${(homePoint[0] + point[0]) / 2},${(homePoint[1] + point[1]) / 2 - bend} ${point[0]},${point[1]}`, "stroke-width": next.filter === "active" ? 1.6 : Math.min(3.8, 1 + .65 * Math.sqrt(group.publications.size))});
           lines.append(line);
         }
-        const marker = svgNode("g", {class: "network-marker", tabindex: "0", role: "button", "data-map-institution": institution.id, "aria-pressed": "false", "aria-label": `${institution.name}, ${institution.city}, ${institution.country}${institution.id === home.id ? ", home institution" : ""}. ${plural(group?.publications.size || 0, "joint publication")}. Show collaborators.`});
+        const marker = svgNode("g", {class: "network-marker", tabindex: "0", role: "button", "data-map-institution": institution.id, "aria-pressed": "false", "aria-label": `${institution.name}, ${institution.city}, ${institution.country}. ${group ? `${plural(group.publications.size, "joint publication")}. Show collaborators.` : "Home institution reference."}`});
         marker.append(svgNode("circle", {r: 17, class: "network-marker-hit"}), svgNode("circle", {r: 10, class: "network-marker-ring"}));
         if (institution.id === home.id) {
           marker.append(svgNode("path", {d: "M0,-7 L7,0 L0,7 L-7,0Z", class: "network-marker-dot"}));

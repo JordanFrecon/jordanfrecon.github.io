@@ -1,5 +1,13 @@
 .people-page {
   > h1 { margin-top: 0; }
+  .people-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1.15rem;
+    margin: 1.25rem 0 2rem;
+    font-size: var(--text-meta);
+  }
+  .people-supervision, .research-network { scroll-margin-top: 1.5rem; }
   .people-section-title { margin: 1.75rem 0 .45rem; font-size: var(--text-section); }
   .people-intro { margin: 0 0 1.75rem; color: var(--pub-muted); }
   .supervision-group,

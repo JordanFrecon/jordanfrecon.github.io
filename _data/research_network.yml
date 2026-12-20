@@ -1,4 +1,6 @@
 home_institution: labhc
+excluded_institutions:
+- labhc
 self_author_names:
 - J. Frecon
 - J. Frécon

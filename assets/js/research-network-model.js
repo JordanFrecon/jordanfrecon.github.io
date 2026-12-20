@@ -62,6 +62,7 @@
   }
 
   function selectNetwork(model, filter, year = new Date().getFullYear()) {
+    const excludedInstitutions = new Set(array(model.settings.excluded_institutions));
     const windowSize = filter === "5" ? 5 : filter === "10" ? 10 : null;
     const startYear = windowSize ? year - windowSize + 1 : null;
     const eligible = model.publications.filter(p => {
@@ -81,6 +82,7 @@
     const groups = new Map();
     const jointPublications = new Set();
     function addToInstitution(person, papers, institutionId) {
+      if (excludedInstitutions.has(institutionId)) return;
       const institution = model.institutions.get(institutionId);
       const id = institution ? institution.id : "unverified";
       if (!groups.has(id)) groups.set(id, {id, institution, people: [], publications: new Map(), themes: new Set(), grants: new Set()});
@@ -116,7 +118,8 @@
     institutions.forEach(g => g.people.sort((a, b) => a.name.localeCompare(b.name)));
     const mapped = institutions.filter(g => g.institution && Number.isFinite(g.institution.latitude) && Number.isFinite(g.institution.longitude));
     const unlocated = new Set(institutions.filter(g => !mapped.includes(g)).flatMap(g => g.people.map(p => p.id)));
-    return {filter, year, startYear, institutions, mapped, peopleCount: selectedPeople.size, publicationCount: jointPublications.size, unlocatedCount: unlocated.size, forthcomingCount: eligible.filter(p => p.year > year && jointPublications.has(p.id)).length};
+    const visiblePeople = new Set(institutions.flatMap(g => g.people.map(p => p.id)));
+    return {filter, year, startYear, institutions, mapped, peopleCount: visiblePeople.size, publicationCount: jointPublications.size, unlocatedCount: unlocated.size, forthcomingCount: eligible.filter(p => p.year > year && jointPublications.has(p.id)).length};
   }
   return {buildModel, selectNetwork, normalize, splitAuthors};
 });

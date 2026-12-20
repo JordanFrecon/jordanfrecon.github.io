@@ -47,6 +47,8 @@ def check(year):
     if len(institution_ids) != len(institutions): errors.append('Duplicate institution ID')
     if len({c['id'] for c in collaborators}) != len(collaborators): errors.append('Duplicate collaborator ID')
     if settings['home_institution'] not in institution_ids: errors.append('Unknown home institution')
+    excluded = set(settings.get('excluded_institutions', []))
+    if excluded - institution_ids: errors.append('Unknown excluded institution')
     aliases, people = {}, {}
     for c in collaborators:
         student = students.get(c.get('student_id'), {})
@@ -105,24 +107,27 @@ process.stdout.write(JSON.stringify(result));
     print(f'Publication database: {len(papers)} records; calendar year: {year}')
     for period in ['active', '5', '10', 'all']:
         start = year - int(period) + 1 if period in ['5', '10'] else 0
-        expected_people = set(active) if period == 'active' else set()
+        expected_people = set()
         groups, selected_papers = {}, set()
         if period == 'active':
             for person_id in active:
                 institution = people[person_id].get('institution', 'unverified')
+                if institution in excluded: continue
+                expected_people.add(person_id)
                 groups.setdefault(institution, {'papers': set(), 'people': set()})['people'].add(person_id)
         for paper, authors in reference_papers:
             if paper['year'] < start: continue
             authors = authors & active if period == 'active' else authors
             if not authors: continue
-            expected_people.update(authors)
-            selected_papers.add(paper['id'])
             for person_id in authors:
                 person = people[person_id]
                 institution = person.get('institution', 'unverified')
                 if period != 'active':
                     history = [h for h in person.get('affiliation_history', []) if h['from'] <= paper['year'] <= h['to']]
                     if history: institution = max(history, key=lambda h: h['from'])['institution']
+                if institution in excluded: continue
+                expected_people.add(person_id)
+                selected_papers.add(paper['id'])
                 group = groups.setdefault(institution, {'papers': set(), 'people': set()})
                 group['papers'].add(paper['id']); group['people'].add(person_id)
         reference = {'people': len(expected_people), 'papers': len(selected_papers), 'institutions': {k: {field: sorted(values) for field, values in g.items()} for k, g in groups.items()}}

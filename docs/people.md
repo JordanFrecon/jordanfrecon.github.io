@@ -2,6 +2,8 @@
 
 `pages/people.html` is the People page at `/people/`, with separate `Supervision` and `Research Network` sections. Teaching links to it instead of repeating the supervision lists. The network's data, map, filters and missing affiliations are documented in [research-network.md](research-network.md).
 
+Two shortcuts immediately below the People heading link to `#supervision` and `#research-network`, using the same spacing and typography as the Activities shortcuts.
+
 People are maintained in `_data/students.yml`. Researchers use `status: current` or `status: past`; research internships remain a separate collapsible list. Keep the existing student IDs, since publications use them in `supervised_authors`.
 
 Optional metadata:
