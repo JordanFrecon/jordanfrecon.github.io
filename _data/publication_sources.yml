@@ -1,0 +1,39 @@
+# Verified official record locations and title variants; publication front matter is untouched.
+2017_Frecon_J_j-tsp_bsl2pmrp:
+  doi: 10.1109/TSP.2017.2715000
+2017_Frecon_J_p-icassp_bvsasrpl1m:
+  doi: 10.1109/ICASSP.2017.7952875
+  title_aliases:
+  - Bayesian-driven criterion to automatically select the regularization parameter in the ℓ1-Potts model
+2020_Frecon_J_p-icpr_ugrtmtl:
+  doi: 10.1109/ICPR48806.2021.9413274
+2022_Frecon_J_p-icml_bnn:
+  official_url: https://proceedings.mlr.press/v162/frecon22a.html
+2024_Girault_B_p-ecml_pinn:
+  doi: 10.1007/978-3-031-70359-1_16
+2024_Patracone_J_p-ecml_limans:
+  doi: 10.1007/978-3-031-70359-1_18
+2024_Patracone_J_p-ecml_suap:
+  doi: 10.1007/978-3-031-70359-1_17
+2025_Chretien_S_p-gsi_ks:
+  doi: 10.1007/978-3-032-03924-8_9
+2025_Gao_B_p-neurips_coloke:
+  official_url: https://proceedings.neurips.cc/paper_files/paper/2025/hash/784fd5a46dfe303e5b51c8621b84cf3f-Abstract-Conference.html
+  bibtex_url: https://proceedings.neurips.cc/paper_files/paper/2025/file/784fd5a46dfe303e5b51c8621b84cf3f-Bibtex-Conference.bib
+  doi: 10.52202/085713-2799
+  verified_pages: 83470--83495
+  record_note: NeurIPS official BibTeX lists pages 83470--83495; Crossref lists 93066–93091. Publisher
+    export takes priority.
+2025_Mezidi_AR_p-icml_bno:
+  official_url: https://proceedings.mlr.press/v267/mezidi25a.html
+2025_Mezidi_AR_w-diffsys_drhybrid:
+  official_url: https://openreview.net/forum?id=98TUbfhYqy
+  openreview_id: 98TUbfhYqy
+2025_Venturini_S_j-tmlr_mib:
+  official_url: https://openreview.net/forum?id=A1R1cQ93Cb
+  openreview_id: A1R1cQ93Cb
+2026_Mezidi_AR_p-icml_hybridprox:
+  official_url: https://proceedings.mlr.press/v306/mezidi26a.html
+2026_Pinto_D_w-axiom_gibbs:
+  official_url: https://openreview.net/forum?id=la30jCCN1h
+  openreview_id: la30jCCN1h

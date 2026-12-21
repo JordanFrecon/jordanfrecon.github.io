@@ -19,6 +19,8 @@ layout: default
   <h2 id="abstract">Abstract</h2>
   {{ content }}
   {% if publication_type != 'unpublished' %}
+   {% include publications/resolve-bibtex.html publication=page %}
+   <div class="publication-downloads publications-page" data-publication-list>
    <h2 id="downloads">Downloads</h2>
    <p>
      {% capture article_url %}{% include publications/article-url.html publication=page %}{% endcapture %}
@@ -34,8 +36,8 @@ layout: default
      {% if page.poster %}
      <a href="/download/{{ page.slug }}_poster.pdf"><i class="far fa-file-pdf"></i> Poster</a>&nbsp;&nbsp;
      {% endif %}
-     {% if page.nobib == False %}
-     <a href="#" onClick="ShowAndHide('{{ page.slug }}');event.preventDefault()"><i class="fas fa-quote-left"></i> BibTeX</a>&nbsp;&nbsp;
+     {% if publication_bib_file %}
+     <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ page.slug }}-bib">BibTeX</button>&nbsp;&nbsp;
      {% endif %}
      {% if page.doi %}
      <a href="http://dx.doi.org/{{ page.doi }}"><i class="fas fa-external-link-alt"></i> DOI</a>&nbsp;&nbsp;
@@ -43,8 +45,16 @@ layout: default
      {% if page.toolbox %}
      <a href="{{ page.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>&nbsp;&nbsp;
      {% endif %}
+     {% include publications/citations.html publication=page %}
    </p>
-   <div class="answer" id="{{ page.slug }}"><p><iframe src="/download/{{ page.slug}}.txt" scrolling='yes' width="100%" frameborder='0'></iframe></p></div>
+   {% if publication_bib_file %}
+   <div class="publication-panel" id="{{ page.slug }}-bib" data-citation-url="{{ publication_bib_path | relative_url }}" hidden>
+     <pre tabindex="0"><code>Loading citation…</code></pre>
+     <a class="publication-citation-download no-underline" href="{{ publication_bib_path | relative_url }}" download>Download BibTeX</a>
+   </div>
+   {% endif %}
+   </div>
+   <script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>
   {% endif %}
 
 <p class="text-center">

@@ -10,3 +10,7 @@ Gemfile.lock
 
 # Log Files
 *.log
+
+# Local HTTP cache for publication metadata refreshes
+.cache/publication-enrichment/
+__pycache__/

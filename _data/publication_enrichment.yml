@@ -1,0 +1,1776 @@
+2014_Frecon_J_p-eusipco_hbvshpstvsd:
+  publication_fingerprint: 8239b61787a0ea73ba7d717c177999868d44eb87f73c0a2b8d8e2371a1fbeea3
+  bibtex:
+    status: preserved
+    path: /download/2014_Frecon_J_p-eusipco_hbvshpstvsd.txt
+    sha256: fdacf45daa42e1637e1584d1439c484e44b9e955e69a795f432e4fc4de413282
+    verified_against: null
+    verification: existing_metadata
+  openalex:
+    status: matched
+    openalex_id: W2295558268
+    citation_count: 2
+    openalex_url: https://openalex.org/W2295558268
+    citing_url: https://openalex.org/works?filter=cites:W2295558268
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Hybrid Bayesian Variational Scheme to Handle Parameter Selection in Total Variation
+      Signal Denoising
+    matched_year: 2014
+    matched_doi: null
+    published_version: false
+    match_note: Only an exact-title, same-author, same-year repository record was found in OpenAlex; no
+      published-version counts were added.
+2015_Frecon_J_p-gretsi_vtmdcsm:
+  publication_fingerprint: 306a168aee715e5c0e9d72f8a29026caaf4a5a4b368a9ba5e0f74280d950ec19
+  bibtex:
+    status: preserved
+    path: /download/2015_Frecon_J_p-gretsi_vtmdcsm.txt
+    sha256: c51d2e172fe7d30f473dc8f687744181817061b265c844abcb58bb28016c9e97
+    verified_against: null
+    verification: existing_metadata
+  openalex:
+    status: matched
+    openalex_id: W2609882145
+    citation_count: 0
+    openalex_url: https://openalex.org/W2609882145
+    citing_url: https://openalex.org/works?filter=cites:W2609882145
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Variation totale multivariée pour la détection de changement du spectre multifractal
+    matched_year: 2015
+    matched_doi: null
+    published_version: false
+    match_note: Only an exact-title, same-author, same-year repository record was found in OpenAlex; no
+      published-version counts were added.
+2015_Frecon_J_p-icip_momts:
+  publication_fingerprint: 55ffbe778a684e938c6c165b6eb286fd4ed3572ef8b81da258ddb2e8a1673bdd
+  bibtex:
+    status: preserved
+    path: /download/2015_Frecon_J_p-icip_momts.txt
+    sha256: 22a5da99059d573d743ffdee7bcf4ad99929d38124d6999e13851cca31454ccb
+    verified_against: https://doi.org/10.1109/icip.2015.7351750
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2294844755
+    citation_count: 4
+    openalex_url: https://openalex.org/W2294844755
+    citing_url: https://openalex.org/works?filter=cites:W2294844755
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Multivariate optimization for multifractal-based texture segmentation
+    matched_year: 2015
+    matched_doi: https://doi.org/10.1109/icip.2015.7351750
+    published_version: true
+  official_record:
+    DOI: 10.1109/icip.2015.7351750
+    URL: https://doi.org/10.1109/icip.2015.7351750
+    title:
+    - Multivariate optimization for multifractal-based texture segmentation
+    author:
+    - given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Herwig
+      family: Wendt
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - 2015 IEEE International Conference on Image Processing (ICIP)
+    page: 4957-4961
+    published:
+      date-parts:
+      - - 2015
+        - 9
+    published-print:
+      date-parts:
+      - - 2015
+        - 9
+2015_Leonarduzzi_R_p-embc_plmassvmifad:
+  publication_fingerprint: 8901d12ac1dec0381816d435b1709c7014d4ffa47d5b1478967f447e4a745ec2
+  bibtex:
+    status: preserved
+    path: /download/2015_Leonarduzzi_R_p-embc_plmassvmifad.txt
+    sha256: 81c293188c7a9e56408e2529c77fb310602cfacfb4ed16e188cac92ecfdd861a
+    verified_against: https://doi.org/10.1109/embc.2015.7318771
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2293109804
+    citation_count: 9
+    openalex_url: https://openalex.org/W2293109804
+    citing_url: https://openalex.org/works?filter=cites:W2293109804
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: P-leader multifractal analysis and sparse SVM for intrapartum fetal acidosis detection
+    matched_year: 2015
+    matched_doi: https://doi.org/10.1109/embc.2015.7318771
+    published_version: true
+  official_record:
+    DOI: 10.1109/embc.2015.7318771
+    URL: https://doi.org/10.1109/embc.2015.7318771
+    title:
+    - P-leader multifractal analysis and sparse SVM for intrapartum fetal acidosis detection
+    author:
+    - given: R.
+      family: Leonarduzzi
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: J.
+      family: Spilka
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: J.
+      family: Frecon
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: H.
+      family: Wendt
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: N.
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: S.
+      family: Jaffard
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: P.
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: M.
+      family: Doret
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - 2015 37th Annual International Conference of the IEEE Engineering in Medicine and Biology Society
+      (EMBC)
+    page: 1971-1974
+    published:
+      date-parts:
+      - - 2015
+        - 8
+    published-print:
+      date-parts:
+      - - 2015
+        - 8
+2015_Spilka_J_p-embc_ifhrctssvmfs:
+  publication_fingerprint: 671f222f7553a6b17e23fa4703bd5daa526545079d858bfb935f3f1cf22a0cc4
+  bibtex:
+    status: retrieved
+    path: /download/2015_Spilka_J_p-embc_ifhrctssvmfs.bib
+    source: https://api.crossref.org/works/10.1109/embc.2015.7318861
+    retrieved_at: '2026-12-21'
+    sha256: e7d4489776b5e6799fd9372b7be1b5c16163d3fb2c6e19824461300fc51b37f2
+    verified_fields:
+      title: Intrapartum fetal heart rate classification from trajectory in Sparse SVM feature space
+      author: Spilka, J. and Frecon, J. and Leonarduzzi, R. and Pustelnik, N. and Abry, P. and Doret,
+        M.
+      year: '2015'
+      booktitle: 2015 37th Annual International Conference of the IEEE Engineering in Medicine and Biology
+        Society (EMBC)
+      doi: 10.1109/embc.2015.7318861
+      pages: 2335–2338
+    existing_issues:
+    - path: /download/2015_Spilka_J_p-embc_ifhrctssvmfs.txt
+      issues:
+      - missing venue
+  openalex:
+    status: matched
+    openalex_id: W2294751584
+    citation_count: 14
+    openalex_url: https://openalex.org/W2294751584
+    citing_url: https://openalex.org/works?filter=cites:W2294751584
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Intrapartum fetal heart rate classification from trajectory in Sparse SVM feature space
+    matched_year: 2015
+    matched_doi: https://doi.org/10.1109/embc.2015.7318861
+    published_version: true
+  official_record:
+    DOI: 10.1109/embc.2015.7318861
+    URL: https://doi.org/10.1109/embc.2015.7318861
+    title:
+    - Intrapartum fetal heart rate classification from trajectory in Sparse SVM feature space
+    author:
+    - given: J.
+      family: Spilka
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: J.
+      family: Frecon
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: R.
+      family: Leonarduzzi
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: N.
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: P.
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: M.
+      family: Doret
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - 2015 37th Annual International Conference of the IEEE Engineering in Medicine and Biology Society
+      (EMBC)
+    page: 2335-2338
+    published:
+      date-parts:
+      - - 2015
+        - 8
+    published-print:
+      date-parts:
+      - - 2015
+        - 8
+2016_Frecon_J_j-tsp_nlwrbbofibofbm:
+  publication_fingerprint: f4ceac93e59a64f8f11692e65d5feb309b961e93c0b2c49e99d9e86752d64a2d
+  bibtex:
+    status: preserved
+    path: /download/2016_Frecon_J_j-tsp_nlwrbbofibofbm.txt
+    sha256: 357cc2df887bcfa60e748dd35b868a53abab0ff4b8b4fded5ef790a63b74d00b
+    verified_against: https://doi.org/10.1109/tsp.2016.2551695
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2323979694
+    citation_count: 12
+    openalex_url: https://openalex.org/W2323979694
+    citing_url: https://openalex.org/works?filter=cites:W2323979694
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Non-Linear Wavelet Regression and Branch & Bound Optimization for the Full Identification
+      of Bivariate Operator Fractional Brownian Motion
+    matched_year: 2016
+    matched_doi: https://doi.org/10.1109/tsp.2016.2551695
+    published_version: true
+  official_record:
+    DOI: 10.1109/tsp.2016.2551695
+    URL: https://doi.org/10.1109/tsp.2016.2551695
+    title:
+    - Non-Linear Wavelet Regression and Branch &amp; Bound Optimization for the Full Identification of
+      Bivariate Operator Fractional Brownian Motion
+    author:
+    - ORCID: https://orcid.org/0000-0001-6594-1782
+      authenticated-orcid: false
+      given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Gustavo
+      family: Didier
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - IEEE Transactions on Signal Processing
+    page: 4040-4049
+    published:
+      date-parts:
+      - - 2016
+        - 8
+        - 1
+    published-print:
+      date-parts:
+      - - 2016
+        - 8
+        - 1
+2016_Frecon_J_j-tsp_otfamtvm:
+  publication_fingerprint: acf8323a08abc022a1c418f6eb07ece12fadf005a2d0b7a8f27a10aa2b06a9d8
+  bibtex:
+    status: preserved
+    path: /download/2016_Frecon_J_j-tsp_otfamtvm.txt
+    sha256: a07e1c694eb9b88d4efa1323d44ada810f1b43efade02dbc5b772b379961328f
+    verified_against: https://doi.org/10.1109/tsp.2016.2516962
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2235986192
+    citation_count: 14
+    openalex_url: https://openalex.org/W2235986192
+    citing_url: https://openalex.org/works?filter=cites:W2235986192
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: On-The-Fly Approximation of Multivariate Total Variation Minimization
+    matched_year: 2016
+    matched_doi: https://doi.org/10.1109/tsp.2016.2516962
+    published_version: true
+  official_record:
+    DOI: 10.1109/tsp.2016.2516962
+    URL: https://doi.org/10.1109/tsp.2016.2516962
+    title:
+    - On-The-Fly Approximation of Multivariate Total Variation Minimization
+    author:
+    - given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Laurent
+      family: Condat
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - IEEE Transactions on Signal Processing
+    page: 2355-2364
+    published:
+      date-parts:
+      - - 2016
+        - 5
+    published-print:
+      date-parts:
+      - - 2016
+        - 5
+2016_Frecon_J_p-IVMSP_mtsuvp:
+  publication_fingerprint: 6a5907264bc8c68e46291af2e20e691ff6ac088e8fb91e4227a12011ea846b77
+  bibtex:
+    status: preserved
+    path: /download/2016_Frecon_J_p-IVMSP_mtsuvp.bib
+    sha256: 9a9c79829b71892e75a0675ecc81398923a1bdaa1283d8aae3f29b1178ef17f7
+    verified_against: https://doi.org/10.1109/ivmspw.2016.7528187
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2498385754
+    citation_count: 5
+    openalex_url: https://openalex.org/W2498385754
+    citing_url: https://openalex.org/works?filter=cites:W2498385754
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Multifractal-based texture segmentation using variational procedure
+    matched_year: 2016
+    matched_doi: https://doi.org/10.1109/ivmspw.2016.7528187
+    published_version: true
+  official_record:
+    DOI: 10.1109/ivmspw.2016.7528187
+    URL: https://doi.org/10.1109/ivmspw.2016.7528187
+    title:
+    - Multifractal-based texture segmentation using variational procedure
+    author:
+    - given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Herwig
+      family: Wendt
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Laurent
+      family: Condat
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - 2016 IEEE 12th Image, Video, and Multidimensional Signal Processing Workshop (IVMSP)
+    page: 1-5
+    published:
+      date-parts:
+      - - 2016
+        - 7
+    published-print:
+      date-parts:
+      - - 2016
+        - 7
+2016_Frecon_J_p-icassp_nlrbssi:
+  publication_fingerprint: 3aeee7416115cac033624b9301872f51b3c21785da679ffcf71f0a9d0f904121
+  bibtex:
+    status: preserved
+    path: /download/2016_Frecon_J_p-icassp_nlrbssi.txt
+    sha256: fdeb30fcf4af0e5570d9d856e2a62e52b53b2a850780bbd3ff0387d56fef605e
+    verified_against: https://doi.org/10.1109/icassp.2016.7472465
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2402399645
+    citation_count: 7
+    openalex_url: https://openalex.org/W2402399645
+    citing_url: https://openalex.org/works?filter=cites:W2402399645
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Non-linear regression for bivariate self-similarity identification — application to
+      anomaly detection in Internet traffic based on a joint scaling analysis of packet and byte counts
+    matched_year: 2016
+    matched_doi: https://doi.org/10.1109/icassp.2016.7472465
+    published_version: true
+  official_record:
+    DOI: 10.1109/icassp.2016.7472465
+    URL: https://doi.org/10.1109/icassp.2016.7472465
+    title:
+    - Non-linear regression for bivariate self-similarity identification — application to anomaly detection
+      in Internet traffic based on a joint scaling analysis of packet and byte counts
+    author:
+    - given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Romain
+      family: Fontugne
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Gustavo
+      family: Didier
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Kensuke
+      family: Fukuda
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - 2016 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+    page: 4184-4188
+    published:
+      date-parts:
+      - - 2016
+        - 3
+    published-print:
+      date-parts:
+      - - 2016
+        - 3
+2016_Frecon_J_thesis_omasip:
+  publication_fingerprint: 45ad804fe7b96f17cfeff11a47157bd1313ff3d09defa8a6f7f9480f54cb9235
+  bibtex:
+    status: preserved
+    path: /download/2016_Frecon_J_thesis_omasip.txt
+    sha256: a4eef79611361146a9379b988f9e011bb8695ad06abcb9e816725ed1a91a2cee
+    verified_against: null
+    verification: existing_metadata
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2017_Frecon_J_j-tsp_bsl2pmrp:
+  publication_fingerprint: a1c03cfcd8c5dfc52decc5fa371241f9331675ef33de2f4001877eadaa70e780
+  bibtex:
+    status: preserved
+    path: /download/2017_Frecon_J_j-tsp_bsl2pmrp.txt
+    sha256: 85a4230ecfeef3d7a7e1176769c9a3e4ad633514ebddaa68cd8bd53c722ae043
+    verified_against: https://doi.org/10.1109/tsp.2017.2715000
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2592593555
+    citation_count: 20
+    openalex_url: https://openalex.org/W2592593555
+    citing_url: https://openalex.org/works?filter=cites:W2592593555
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: 'Bayesian Selection for the $\ell _2$ -Potts Model Regularization Parameter: 1-D Piecewise
+      Constant Signal Denoising'
+    matched_year: 2017
+    matched_doi: https://doi.org/10.1109/tsp.2017.2715000
+    published_version: true
+  official_record:
+    DOI: 10.1109/tsp.2017.2715000
+    URL: https://doi.org/10.1109/tsp.2017.2715000
+    title:
+    - 'Bayesian Selection for the $\ell _2$ -Potts Model Regularization Parameter: 1-D Piecewise Constant
+      Signal Denoising'
+    author:
+    - given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nicolas
+      family: Dobigeon
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Herwig
+      family: Wendt
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - IEEE Transactions on Signal Processing
+    page: 5215-5224
+    published:
+      date-parts:
+      - - 2017
+        - 10
+        - 1
+    published-print:
+      date-parts:
+      - - 2017
+        - 10
+        - 1
+2017_Frecon_J_p-gretsi_sprp:
+  publication_fingerprint: d328dca93c13135ca7179b1743f234102ee308197593fcd90c78334e5c3d916a
+  bibtex:
+    status: preserved
+    path: /download/2017_Frecon_J_p-gretsi_sprp.txt
+    sha256: 1016576a20c46f151eba2052717d0783b07a9131d4722f88f952a697a19f9db0
+    verified_against: null
+    verification: existing_metadata
+  openalex:
+    status: matched
+    openalex_id: W2896955158
+    citation_count: 1
+    openalex_url: https://openalex.org/W2896955158
+    citing_url: https://openalex.org/works?filter=cites:W2896955158
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Sélection du paramètre de régularisation dans le problème l2-Potts
+    matched_year: 2017
+    matched_doi: null
+    published_version: false
+    match_note: Only an exact-title, same-author, same-year repository record was found in OpenAlex; no
+      published-version counts were added.
+2017_Frecon_J_p-icassp_bvsasrpl1m:
+  publication_fingerprint: 1bbc077ca7ed0ee9c135b7a1b7be08d5c7c71fc3a6fa4fc24261696483751a26
+  bibtex:
+    status: preserved
+    path: /download/2017_Frecon_J_p-icassp_bvsasrpl1m.txt
+    sha256: cb3f555e6786c35719825f4efb4ccd9c91c30a8dd894b63b1afeab6e91d8ec24
+    verified_against: https://doi.org/10.1109/icassp.2017.7952875
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2646252693
+    citation_count: 7
+    openalex_url: https://openalex.org/W2646252693
+    citing_url: https://openalex.org/works?filter=cites:W2646252693
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Bayesian-driven criterion to automatically select the regularization parameter in the
+      ℓ1-Potts model
+    matched_year: 2017
+    matched_doi: https://doi.org/10.1109/icassp.2017.7952875
+    published_version: true
+  official_record:
+    DOI: 10.1109/icassp.2017.7952875
+    URL: https://doi.org/10.1109/icassp.2017.7952875
+    title:
+    - Bayesian-driven criterion to automatically select the regularization parameter in the ℓ&lt;inf&gt;1&lt;/inf&gt;-Potts
+      model
+    author:
+    - given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nicolas
+      family: Dobigeon
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Herwig
+      family: Wendt
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - 2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+    page: 3839-3843
+    published:
+      date-parts:
+      - - 2017
+        - 3
+    published-print:
+      date-parts:
+      - - 2017
+        - 3
+2017_Spilka_J_j-bhi_svmifhrc:
+  publication_fingerprint: f52e08802174dbe2872e660271a9bc581642a576c93f906d3f2eb332f8fb384d
+  bibtex:
+    status: preserved
+    path: /download/2017_Spilka_J_j-bhi_svmifhrc.txt
+    sha256: 659d954ce38bffa24f4d156b0ee0c444c8aa48ae2714f2d570a982cc0accb783
+    verified_against: https://doi.org/10.1109/jbhi.2016.2546312
+    verification: official_record
+  openalex:
+    status: matched
+    openalex_id: W2324940279
+    citation_count: 116
+    openalex_url: https://openalex.org/W2324940279
+    citing_url: https://openalex.org/works?filter=cites:W2324940279
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Sparse Support Vector Machine for Intrapartum Fetal Heart Rate Classification
+    matched_year: 2016
+    matched_doi: https://doi.org/10.1109/jbhi.2016.2546312
+    published_version: true
+  official_record:
+    DOI: 10.1109/jbhi.2016.2546312
+    URL: https://doi.org/10.1109/jbhi.2016.2546312
+    title:
+    - Sparse Support Vector Machine for Intrapartum Fetal Heart Rate Classification
+    author:
+    - ORCID: https://orcid.org/0000-0002-4136-0083
+      authenticated-orcid: false
+      given: Jiri
+      family: Spilka
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Jordan
+      family: Frecon
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Roberto
+      family: Leonarduzzi
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Nelly
+      family: Pustelnik
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Patrice
+      family: Abry
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Muriel
+      family: Doret
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - IEEE Journal of Biomedical and Health Informatics
+    page: 664-671
+    published:
+      date-parts:
+      - - 2017
+        - 5
+    published-print:
+      date-parts:
+      - - 2017
+        - 5
+2018_Frecon_J_p-icml_iglsbo:
+  publication_fingerprint: cb8a3768480ff25b8690b8c032a378ea33c5ea00436db3db1b5a9e70eec6312f
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2018_Frecon_J_p-nips_blgls:
+  publication_fingerprint: 941af3d4dd46414013ccc4f988eaf073d033e817d12bc5a742006b831e2382ab
+  bibtex:
+    status: preserved
+    path: /download/2018_Frecon_J_p-nips_blgls.txt
+    sha256: e178c0f3e7c6df34c602fc244a2ec2c256e269afa45fb92012a9b554ec9f0fe2
+    verified_against: null
+    verification: existing_metadata
+  openalex:
+    status: matched
+    openalex_id: W2891595829
+    citation_count: 13
+    openalex_url: https://openalex.org/W2891595829
+    citing_url: https://openalex.org/works?filter=cites:W2891595829
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Bilevel Learning of the Group Lasso Structure
+    matched_year: 2018
+    matched_doi: null
+    published_version: true
+2020_Frecon_J_p-icpr_ugrtmtl:
+  publication_fingerprint: 693c4653c6c5c7ed595062d5b05a98f3f35f7cd9634410016e4c198f710b5304
+  bibtex:
+    status: retrieved
+    path: /download/2020_Frecon_J_p-icpr_ugrtmtl.bib
+    source: https://api.crossref.org/works/10.1109/icpr48806.2021.9413274
+    retrieved_at: '2026-12-21'
+    sha256: 3902444e1fb901db993a24ceb5a389ee1a04f03b5f15733a9cc105d50d0d5f35
+    verified_fields:
+      title: Unveiling Groups of Related Tasks in Multi - Task Learning
+      author: Frecon, Jordan and Salzo, Saverio and Pontil, Massimiliano
+      year: '2021'
+      booktitle: 2020 25th International Conference on Pattern Recognition (ICPR)
+      doi: 10.1109/icpr48806.2021.9413274
+      pages: 7134–7141
+    existing_issues:
+    - path: /download/2020_Frecon_J_p-icpr_ugrtmtl.txt
+      issues:
+      - missing year
+  openalex:
+    status: matched
+    openalex_id: W3158005262
+    citation_count: 0
+    openalex_url: https://openalex.org/W3158005262
+    citing_url: https://openalex.org/works?filter=cites:W3158005262
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Unveiling Groups of Related Tasks in Multi - Task Learning
+    matched_year: 2021
+    matched_doi: https://doi.org/10.1109/icpr48806.2021.9413274
+    published_version: true
+  official_record:
+    DOI: 10.1109/icpr48806.2021.9413274
+    URL: https://doi.org/10.1109/icpr48806.2021.9413274
+    title:
+    - Unveiling Groups of Related Tasks in Multi - Task Learning
+    author:
+    - given: Jordan
+      family: Frecon
+      sequence: first
+      affiliation: []
+      role:
+      - role: author
+        vocabulary: crossref
+    - given: Saverio
+      family: Salzo
+      sequence: additional
+      affiliation: []
+      role:
+      - role: author
+        vocabulary: crossref
+    - given: Massimiliano
+      family: Pontil
+      sequence: additional
+      affiliation: []
+      role:
+      - role: author
+        vocabulary: crossref
+    container-title:
+    - 2020 25th International Conference on Pattern Recognition (ICPR)
+    page: 7134-7141
+    published:
+      date-parts:
+      - - 2021
+        - 1
+        - 10
+    published-print:
+      date-parts:
+      - - 2021
+        - 1
+        - 10
+2021_Frecon_J_p-CAp_adl:
+  publication_fingerprint: b37ce6ddc150026140c9fe9653941a66cc29d3172d06d210ee351ce5d2d26d7b
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues:
+    - path: /download/2021_Frecon_J_p-CAp_adl.txt
+      issues:
+      - invalid BibTeX
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates:
+    - id: https://openalex.org/W4297060523
+      title: Adversarial Dictionary Learning
+      year: 2022
+      doi: null
+      published_version: false
+    - id: https://openalex.org/W3182091932
+      title: Adversarial Dictionary Learning for Anomaly Detection
+      year: 2020
+      doi: null
+      published_version: false
+    - id: https://openalex.org/W3095136073
+      title: Adversarial Dictionary Learning for Monaural Speech Enhancement
+      year: 2020
+      doi: https://doi.org/10.21437/interspeech.2020-2500
+      published_version: true
+2021_Frecon_J_p-CAp_soowb:
+  publication_fingerprint: 3de09654bda9fd8cd1f89444714f94cf5afc963566884ef9ba03eb126bac9c0c
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues:
+    - path: /download/2021_Frecon_J_p-CAp_soowb.txt
+      issues:
+      - invalid BibTeX
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2022_Frecon_J_p-icml_bnn:
+  publication_fingerprint: 9d52a0f1badadf4a342e015157596ae15428d2914484ac8bcd32b57f1021fe32
+  bibtex:
+    status: retrieved
+    path: /download/2022_Frecon_J_p-icml_bnn.bib
+    source: https://proceedings.mlr.press/v162/frecon22a.html
+    retrieved_at: '2026-12-21'
+    sha256: 52c6f9922efecfac85e6360e2fae699f1af87a340c25e87308d1e8e8b310117e
+    verified_fields:
+      title: '{B}regman Neural Networks'
+      author: Frecon, Jordan and Gasso, Gilles and Pontil, Massimiliano and Salzo, Saverio
+      year: '2022'
+      booktitle: Proceedings of the 39th International Conference on Machine Learning
+      pages: 6779--6792
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W4293089619
+    citation_count: 10
+    openalex_url: https://openalex.org/W4293089619
+    citing_url: https://openalex.org/works?filter=cites:W4293089619
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Bregman Neural Networks
+    matched_year: 2022
+    matched_doi: null
+    published_version: true
+2024_Girault_B_p-CAp_pinn:
+  publication_fingerprint: 4031af6c0356cf683ca333f7af344ba7cba8bd21578c37392cb56f73ba78bf1e
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2024_Girault_B_p-ecml_pinn:
+  publication_fingerprint: 7f9eabe9be1f8405b633a0f5983a8028dd50ef746a8f91c70136fab23905eeaf
+  bibtex:
+    status: retrieved
+    path: /download/2024_Girault_B_p-ecml_pinn.bib
+    source: https://link.springer.com/chapter/10.1007/978-3-031-70359-1_16
+    retrieved_at: '2026-12-21'
+    sha256: a0472679708ebc47325cc30dbe167cdd8b6295c43d42138dc3aaa2fcca5fa5a9
+    verified_fields:
+      title: 'Approximation Error of Sobolev Regular Functions with Tanh Neural Networks: Theoretical
+        Impact on PINNs'
+      author: 'Girault, Benjamin
+
+        and Emonet, R{\''e}mi
+
+        and Habrard, Amaury
+
+        and Patracone, Jordan
+
+        and Sebban, Marc'
+      year: '2024'
+      booktitle: Machine Learning and Knowledge Discovery in Databases. Research Track
+      pages: 266--282
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W4393137727
+    citation_count: 7
+    openalex_url: https://openalex.org/W4393137727
+    citing_url: https://openalex.org/works?filter=cites:W4393137727
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: 'Approximation Error of Sobolev Regular Functions with Tanh Neural Networks: Theoretical
+      Impact on PINNs'
+    matched_year: 2024
+    matched_doi: https://doi.org/10.1007/978-3-031-70359-1_16
+    published_version: true
+  official_record:
+    DOI: 10.1007/978-3-031-70359-1_16
+    URL: https://doi.org/10.1007/978-3-031-70359-1_16
+    title:
+    - 'Approximation Error of Sobolev Regular Functions with Tanh Neural Networks: Theoretical Impact
+      on PINNs'
+    author:
+    - given: Benjamin
+      family: Girault
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Rémi
+      family: Emonet
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Amaury
+      family: Habrard
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Jordan
+      family: Patracone
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Marc
+      family: Sebban
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - Lecture Notes in Computer Science
+    - Machine Learning and Knowledge Discovery in Databases. Research Track
+    page: 266-282
+    published:
+      date-parts:
+      - - 2024
+    published-print:
+      date-parts:
+      - - 2024
+    published-online:
+      date-parts:
+      - - 2024
+        - 8
+        - 22
+2024_Mezidi_AR_p-CAp_bfno:
+  publication_fingerprint: 6c42a77fdd319a06f85d853a979ca0387dc824f23b0af33b2b96e9a05a71ec73
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates:
+    - id: https://openalex.org/W4398229971
+      title: A Bregman Proximal Viewpoint on Neural Operators
+      year: 2025
+      doi: https://doi.org/10.48550/arxiv.2610.20120
+      published_version: true
+2024_Mezidi_AR_w-ercoftac_bno:
+  publication_fingerprint: d77cc35ba012b14a080f94057501680a2fb07e7fad74a07c5ec6c3f80a57e802
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2024_Mezidi_AR_w-fmia_bno:
+  publication_fingerprint: 4a3996c567b60da30b039f54d495b63b42b7fa799a44a6753c64cff532257f90
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2024_Patracone_J_p-ecml_limans:
+  publication_fingerprint: a3b36d79f9d6d8733c0dbbf1fe59261fe8f18e8b6630dcd893b470627775b287
+  bibtex:
+    status: retrieved
+    path: /download/2024_Patracone_J_p-ecml_limans.bib
+    source: https://link.springer.com/chapter/10.1007/978-3-031-70359-1_18
+    retrieved_at: '2026-12-21'
+    sha256: e5e7ba43ac1f1182d26e4b03550d643b6632153a9548b93a300b56d604632257
+    verified_fields:
+      title: Linear Modeling of the Adversarial Noise Space
+      author: 'Patracone, Jordan
+
+        and Anquetil, Lucas
+
+        and Liu, Yuan
+
+        and Gasso, Gilles
+
+        and Canu, St{\''e}phane'
+      year: '2024'
+      booktitle: Machine Learning and Knowledge Discovery in Databases. Research Track
+      pages: 301--317
+    existing_issues:
+    - path: /download/2024_Patracone_J_p-ecml_limans.txt
+      issues:
+      - whole-proceedings entry for an individual paper
+  openalex:
+    status: matched
+    openalex_id: W4399061280
+    citation_count: 1
+    openalex_url: https://openalex.org/W4399061280
+    citing_url: https://openalex.org/works?filter=cites:W4399061280
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Linear Modeling of the Adversarial Noise Space
+    matched_year: 2024
+    matched_doi: https://doi.org/10.1007/978-3-031-70359-1_18
+    published_version: true
+  official_record:
+    DOI: 10.1007/978-3-031-70359-1_18
+    URL: https://doi.org/10.1007/978-3-031-70359-1_18
+    title:
+    - Linear Modeling of the Adversarial Noise Space
+    author:
+    - given: Jordan
+      family: Patracone
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Lucas
+      family: Anquetil
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Yuan
+      family: Liu
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Gilles
+      family: Gasso
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Stéphane
+      family: Canu
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - Lecture Notes in Computer Science
+    - Machine Learning and Knowledge Discovery in Databases. Research Track
+    page: 301-317
+    published:
+      date-parts:
+      - - 2024
+    published-print:
+      date-parts:
+      - - 2024
+    published-online:
+      date-parts:
+      - - 2024
+        - 8
+        - 22
+2024_Patracone_J_p-ecml_suap:
+  publication_fingerprint: dd8264441ad0e10d14cd7f2c6bc0bd3b8d84e799707d493ee5aaf986b1816a1b
+  bibtex:
+    status: retrieved
+    path: /download/2024_Patracone_J_p-ecml_suap.bib
+    source: https://link.springer.com/chapter/10.1007/978-3-031-70359-1_17
+    retrieved_at: '2026-12-21'
+    sha256: 0c0b50b7524236f613be3363a47ea960c74bafa94f859bb475935b438a8c1cf6
+    verified_fields:
+      title: A Theoretically Grounded Extension of Universal Attacks from the Attacker's Viewpoint
+      author: 'Patracone, Jordan
+
+        and Viallard, Paul
+
+        and Morvant, Emilie
+
+        and Gasso, Gilles
+
+        and Habrard, Amaury
+
+        and Canu, St{\''e}phane'
+      year: '2024'
+      booktitle: Machine Learning and Knowledge Discovery in Databases. Research Track
+      pages: 283--300
+    existing_issues:
+    - path: /download/2024_Patracone_J_p-ecml_suap.txt
+      issues:
+      - title differs
+      - preprint entry for a published record
+      - missing venue
+  openalex:
+    status: matched
+    openalex_id: W4399448838
+    citation_count: 0
+    openalex_url: https://openalex.org/W4399448838
+    citing_url: https://openalex.org/works?filter=cites:W4399448838
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: A Theoretically Grounded Extension of Universal Attacks from the Attacker’s Viewpoint
+    matched_year: 2024
+    matched_doi: https://doi.org/10.1007/978-3-031-70359-1_17
+    published_version: true
+  official_record:
+    DOI: 10.1007/978-3-031-70359-1_17
+    URL: https://doi.org/10.1007/978-3-031-70359-1_17
+    title:
+    - A Theoretically Grounded Extension of Universal Attacks from the Attacker’s Viewpoint
+    author:
+    - given: Jordan
+      family: Patracone
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Paul
+      family: Viallard
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Emilie
+      family: Morvant
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Gilles
+      family: Gasso
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Amaury
+      family: Habrard
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Stéphane
+      family: Canu
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - Lecture Notes in Computer Science
+    - Machine Learning and Knowledge Discovery in Databases. Research Track
+    page: 283-300
+    published:
+      date-parts:
+      - - 2024
+    published-print:
+      date-parts:
+      - - 2024
+    published-online:
+      date-parts:
+      - - 2024
+        - 8
+        - 22
+2025_Chretien_S_p-gsi_ks:
+  publication_fingerprint: ec7647eccd569563507bd2b176576354273895af791b19f814974b3c8df631e6
+  bibtex:
+    status: retrieved
+    path: /download/2025_Chretien_S_p-gsi_ks.bib
+    source: https://link.springer.com/chapter/10.1007/978-3-032-03924-8_9
+    retrieved_at: '2026-12-21'
+    sha256: e4c13dad0ba655ed0a6a580d161701ba1857a8547592a51f28ed303ac7586a5b
+    verified_fields:
+      title: Using Signatures and Koopman Operator to Learn Non-linear Dynamics
+      author: 'Chr{\''e}tien, St{\''e}phane
+
+        and Gao, Ben
+
+        and Patracone, Jordan
+
+        and Alata, Olivier'
+      year: '2026'
+      booktitle: Geometric Science of Information
+      pages: 83--92
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W4415339611
+    citation_count: 3
+    openalex_url: https://openalex.org/W4415339611
+    citing_url: https://openalex.org/works?filter=cites:W4415339611
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Using Signatures and Koopman Operator to Learn Non-linear Dynamics
+    matched_year: 2025
+    matched_doi: https://doi.org/10.1007/978-3-032-03924-8_9
+    published_version: true
+  official_record:
+    DOI: 10.1007/978-3-032-03924-8_9
+    URL: https://doi.org/10.1007/978-3-032-03924-8_9
+    title:
+    - Using Signatures and Koopman Operator to Learn Non-linear Dynamics
+    author:
+    - given: Stéphane
+      family: Chrétien
+      sequence: first
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Ben
+      family: Gao
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Jordan
+      family: Patracone
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Olivier
+      family: Alata
+      sequence: additional
+      affiliation: []
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - Lecture Notes in Computer Science
+    - Geometric Science of Information
+    page: 83-92
+    published:
+      date-parts:
+      - - 2025
+        - 10
+        - 20
+    published-print:
+      date-parts:
+      - - 2026
+    published-online:
+      date-parts:
+      - - 2025
+        - 10
+        - 20
+2025_Gao_B_p-gretsi_koopman:
+  publication_fingerprint: 56013414c9b75cc90ebfee9977074585f536254cb6a9e0f91b857e604a7aca31
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: matched
+    openalex_id: W4415024586
+    citation_count: 1
+    openalex_url: https://openalex.org/W4415024586
+    citing_url: https://openalex.org/works?filter=cites:W4415024586
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Apprentissage incrémental de l'opérateur de Koopman pour systèmes non-autonomes via
+      prédiction conforme
+    matched_year: 2025
+    matched_doi: null
+    published_version: false
+    match_note: Only an exact-title, same-author, same-year repository record was found in OpenAlex; no
+      published-version counts were added.
+2025_Gao_B_p-neurips_coloke:
+  publication_fingerprint: 0aa8239956e676b63a4dd6303bb532e636104450f92ae0075a1a95553742d155
+  bibtex:
+    status: retrieved
+    path: /download/2025_Gao_B_p-neurips_coloke.bib
+    source: https://proceedings.neurips.cc/paper_files/paper/2025/file/784fd5a46dfe303e5b51c8621b84cf3f-Bibtex-Conference.bib
+    retrieved_at: '2026-12-21'
+    sha256: 20b4b778489df269d4e4d9d82c9157fe0dba785e7aa03bec7de9bb1e4f291b63
+    verified_fields:
+      title: Conformal Online Learning of Deep Koopman Linear Embeddings
+      author: Gao, Ben and Patracone, Jordan and Chretien, Stephane and Alata, Olivier
+      year: '2025'
+      booktitle: Advances in Neural Information Processing Systems
+      doi: 10.52202/085713-2799
+      pages: 83470--83495
+    existing_issues: []
+    metadata_note: The official author order differs from curated page metadata; the official order is
+      preserved in BibTeX.
+    record_note: NeurIPS official BibTeX lists pages 83470--83495; Crossref lists 93066–93091. Publisher
+      export takes priority.
+  openalex:
+    status: matched
+    openalex_id: W4414558663
+    citation_count: 4
+    openalex_url: https://openalex.org/W4414558663
+    citing_url: https://openalex.org/works?filter=cites:W4414558663
+    retrieved_at: '2026-12-21'
+    match_method: doi
+    matched_title: Conformal Online Learning of Deep Koopman Linear Embeddings
+    matched_year: 2025
+    matched_doi: https://doi.org/10.52202/085713-2799
+    published_version: true
+  official_record:
+    DOI: 10.52202/085713-2799
+    URL: https://doi.org/10.52202/085713-2799
+    title:
+    - Conformal Online Learning of Deep Koopman Linear Embeddings
+    author:
+    - given: Ben
+      family: Gao
+      sequence: first
+      affiliation:
+      - name: Inria / LabHC
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Jordan
+      family: Patracone
+      sequence: additional
+      affiliation:
+      - name: Université Jean Monnet, Inria
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Stephane
+      family: Chretien
+      sequence: additional
+      affiliation:
+      - name: University of Lyon 2
+      role:
+      - vocabulary: crossref
+        role: author
+    - given: Olivier
+      family: Alata
+      sequence: additional
+      affiliation:
+      - name: Univ. Jean Monnet, St-Étienne, France  Lab. Hubert Curien UMR CNRS 5516
+      role:
+      - vocabulary: crossref
+        role: author
+    container-title:
+    - Advances in Neural Information Processing Systems 38
+    page: 93066-93091
+    published:
+      date-parts:
+      - - 2025
+    published-print:
+      date-parts:
+      - - 2025
+2025_Gao_B_w-colt_csouc:
+  publication_fingerprint: 38af5bf2b3ed0a3f439a80084712c0a7e77cf94f5665a619e2250a084bd818b4
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2025_Mezidi_AR_p-icml_bno:
+  publication_fingerprint: 5d6a58bb7140622b81bd90598098bbe1a0e2515ed5b0e40a2ebb99e0af53c307
+  bibtex:
+    status: retrieved
+    path: /download/2025_Mezidi_AR_p-icml_bno.bib
+    source: https://proceedings.mlr.press/v267/mezidi25a.html
+    retrieved_at: '2026-12-21'
+    sha256: 3b7646e76d0eea9c9bcb2c23cfa9aba86c0cf15d2b06fb5c124736f8a901c29a
+    verified_fields:
+      title: A {B}regman Proximal Viewpoint on Neural Operators
+      author: Mezidi, Abdel-Rahim and Patracone, Jordan and Salzo, Saverio and Habrard, Amaury and Pontil,
+        Massimiliano and Emonet, R\'{e}mi and Sebban, Marc
+      year: '2025'
+      booktitle: Proceedings of the 42nd International Conference on Machine Learning
+      pages: 43965--43989
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W4398229971
+    citation_count: 2
+    openalex_url: https://openalex.org/W4398229971
+    citing_url: https://openalex.org/works?filter=cites:W4398229971
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: A Bregman Proximal Viewpoint on Neural Operators
+    matched_year: 2025
+    matched_doi: https://doi.org/10.48550/arxiv.2610.20120
+    published_version: true
+2025_Mezidi_AR_w-diffsys_drhybrid:
+  publication_fingerprint: 6744bd448956806da93d1577baa5e711e66be62365daf3c809aa6b24fe8d5f43
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details:
+    - 'api2.openreview.net: HTTP 403'
+  openalex:
+    status: matched
+    openalex_id: W7103911203
+    citation_count: 0
+    openalex_url: https://openalex.org/W7103911203
+    citing_url: https://openalex.org/works?filter=cites:W7103911203
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Douglas-Rachford Splitting for Hybrid Differentiable Models
+    matched_year: 2025
+    matched_doi: null
+    published_version: false
+    match_note: Only an exact-title, same-author, same-year repository record was found in OpenAlex; no
+      published-version counts were added.
+2025_Venturini_S_j-tmlr_mib:
+  publication_fingerprint: f8a48b9dd17452bc6c1ffc6c51a66a3ec76003bdd217db30bdc936a6262d04da
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details:
+    - 'api2.openreview.net: HTTP 403'
+  openalex:
+    status: ambiguous
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates:
+    - id: https://openalex.org/W6996153154
+      title: 'Relax and penalize: a new bilevel approach to mixed-binary hyperparameter optimization'
+      year: 2023
+      doi: null
+      published_version: false
+    reason: Title and authors are plausible, but publication year or venue/version needs manual verification.
+2026_Chretien_S_preprint_tukeymom:
+  publication_fingerprint: cfed03fe7d638c8ee42b1a716ea1dab8f740c1130339f1b462bd37529a262b12
+  bibtex:
+    status: skipped
+    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W4415285713
+    citation_count: 0
+    openalex_url: https://openalex.org/W4415285713
+    citing_url: https://openalex.org/works?filter=cites:W4415285713
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: 'Tukey-Median of Means-Gradients for Langevin Dynamics: a Robust Approach to Fitting
+      Machine Learning Models'
+    matched_year: 2025
+    matched_doi: null
+    published_version: false
+2026_Gao_B_p-iclr_hedgeDM:
+  publication_fingerprint: 1c7ef5205862ca3164422e34848f9f700e1ff5826a588248bd01a530bbd23943
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2026_Mezidi_AR_p-icml_hybridprox:
+  publication_fingerprint: 623ec5456a66db58db4f5532e31782da186b15e48729e7cf77953d2505216e74
+  bibtex:
+    status: retrieved
+    path: /download/2026_Mezidi_AR_p-icml_hybridprox.bib
+    source: https://proceedings.mlr.press/v306/mezidi26a.html
+    retrieved_at: '2026-12-21'
+    sha256: 7dd649baeca13c9a97d1ca5aca855e4a61d8f4eee6e5c1693ee12577d2d94446
+    verified_fields:
+      title: Proximal Splitting Methods for Hybrid Differentiable Models
+      author: Mezidi, Abdel-Rahim and Patracone, Jordan and Habrard, Amaury
+      year: '2026'
+      booktitle: Proceedings of the 43rd International Conference on Machine Learning
+      pages: 88476--88488
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W7164703842
+    citation_count: 1
+    openalex_url: https://openalex.org/W7164703842
+    citing_url: https://openalex.org/works?filter=cites:W7164703842
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Proximal Splitting Methods for Hybrid Differentiable Models
+    matched_year: 2026
+    matched_doi: null
+    published_version: true
+2026_Mitarchuk_V_preprint_gen:
+  publication_fingerprint: 6cd26d57b9b2a536da23b905c57c2dc26e875c829fd861414af8dea50a864d51
+  bibtex:
+    status: skipped
+    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    existing_issues: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []
+2026_Pinto_D_preprint_gibbs:
+  publication_fingerprint: f89f27e1ff0a9011c57702e61767596ed8c85978cfe24ccf2d9878dbfb667f8a
+  bibtex:
+    status: skipped
+    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W7221492388
+    citation_count: 0
+    openalex_url: https://openalex.org/W7221492388
+    citing_url: https://openalex.org/works?filter=cites:W7221492388
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Activation-Matched Gibbs Initialization for Neural Networks
+    matched_year: 2026
+    matched_doi: null
+    published_version: false
+2026_Pinto_D_preprint_lifty:
+  publication_fingerprint: f3aea74d2caff0dfe78757cd9c4ec824f741d016b1e919edc77e805f068ed5d2
+  bibtex:
+    status: skipped
+    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    existing_issues: []
+  openalex:
+    status: matched
+    openalex_id: W7161929750
+    citation_count: 1
+    openalex_url: https://openalex.org/W7161929750
+    citing_url: https://openalex.org/works?filter=cites:W7161929750
+    retrieved_at: '2026-12-21'
+    match_method: title_authors_year_venue
+    matched_title: Principled Backpropagation-Free Training via Layerwise Fenchel-Young Lifting
+    matched_year: 2026
+    matched_doi: null
+    published_version: false
+2026_Pinto_D_w-axiom_gibbs:
+  publication_fingerprint: df0e30d63eb513cfa2ea9cdb7f67c3beabebd088c16e9df08f3cd2c31120dcbf
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details:
+    - 'api2.openreview.net: HTTP 403'
+  openalex:
+    status: ambiguous
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates:
+    - id: https://openalex.org/W7223080032
+      title: 'Beyond Gaussian Initialization: Activation-Induced Gibbs States for Critical and Width-Efficient
+        Networks'
+      year: null
+      doi: null
+      published_version: false
+    reason: Title and authors are plausible, but publication year or venue/version needs manual verification.
+2026_Zouaoui_Z_w-optique-bfc_scattering:
+  publication_fingerprint: 84183867ffd9784e65d345a0d472bcd669ee0ca63834e0940ea235c1dc7cc976
+  bibtex:
+    status: not_found
+    reason: No validated official BibTeX export found.
+    existing_issues: []
+    details: []
+  openalex:
+    status: unmatched
+    citation_count: null
+    checked_at: '2026-12-21'
+    candidates: []

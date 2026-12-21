@@ -1,0 +1,4 @@
+{%- assign citation_data = site.data.publication_enrichment[include.publication.slug].openalex -%}
+{%- if citation_data.status == 'matched' and citation_data.citation_count > 0 -%}
+  <a class="publication-action publication-citations no-underline" href="{{ citation_data.citing_url | escape }}" title="Citation data from OpenAlex, retrieved {{ citation_data.retrieved_at | escape }}">{{ citation_data.citation_count }} {% if citation_data.citation_count == 1 %}citation{% else %}citations{% endif %} · OpenAlex</a>
+{%- endif -%}

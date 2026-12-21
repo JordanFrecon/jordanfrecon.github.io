@@ -1,0 +1,19 @@
+{%- assign bib_publication = include.publication -%}
+{%- assign bib_metadata = site.data.publication_enrichment[bib_publication.slug].bibtex -%}
+{%- capture official_bib_path -%}/download/{{ bib_publication.slug }}.bib{%- endcapture -%}
+{%- assign official_bib_file = site.static_files | where: 'path', official_bib_path | first -%}
+{%- assign publication_bib_file = nil -%}
+{%- assign publication_bib_path = '' -%}
+{%- if official_bib_file and bib_metadata.status != 'needs_review' -%}
+  {%- assign publication_bib_file = official_bib_file -%}
+  {%- assign publication_bib_path = official_bib_path -%}
+{%- elsif bib_publication.nobib != true -%}
+  {%- capture legacy_bib_path -%}/download/{{ bib_publication.slug }}.txt{%- endcapture -%}
+  {%- assign legacy_bib_file = site.static_files | where: 'path', legacy_bib_path | first -%}
+  {%- if legacy_bib_file -%}
+    {%- unless bib_metadata.existing_issues.size > 0 -%}
+      {%- assign publication_bib_file = legacy_bib_file -%}
+      {%- assign publication_bib_path = legacy_bib_path -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endif -%}
