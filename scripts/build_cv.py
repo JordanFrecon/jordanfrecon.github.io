@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -31,11 +32,66 @@ def detail_text(detail):
     return ', '.join(detail['parts']) if 'parts' in detail else detail.get('value', '')
 
 
+def career_lines(item):
+    details = {d['label']: d for d in item.get('details', [])}
+    primary = next((details[k] for k in ['Teaching institution', 'Institution', 'Laboratory'] if k in details), None)
+    lines = [primary.get('short_name') or detail_text(primary)] if primary else []
+    role = item['title'].split(',')[0]
+    if role == 'Postdoc' and 'Institution' in details and 'Laboratory' in details:
+        laboratory = details['Laboratory']
+        lines[0] = (laboratory.get('short_name') or detail_text(laboratory)) + ' · ' + lines[0]
+    if item.get('position_group'):
+        parts = [details[k].get('short_name') or detail_text(details[k]) for k in ['Laboratory', 'Team'] if k in details]
+        if parts:
+            lines.append(' · '.join(parts) + ' since ' + str(item['from']))
+    elif item.get('degree') and 'Title' in details:
+        lines.append(detail_text(details['Title']))
+    elif role == 'Postdoc':
+        focus = details.get('Keywords') if 'Institution' in details else details.get('Team')
+        if focus:
+            lines.append(detail_text(focus))
+    return list(dict.fromkeys(filter(None, lines)))
+
+
 def website_url(root, config):
     if config.get('url'):
         return config['url'].rstrip('/') + config.get('baseurl', '')
     cname = root / 'CNAME'
     return 'https://' + cname.read_text().strip() if cname.exists() else None
+
+
+def grant_data(root):
+    """Read the same front matter as Jekyll, without importing Markdown bodies."""
+    collection = root / '_grants'
+    if not collection.is_dir():
+        raise ValueError('Shared grants collection is missing: _grants')
+    grants = []
+    roles = {'PI': 0, 'Co-PI': 1, 'Partner': 2}
+    for path in sorted(collection.iterdir()):
+        if path.suffix not in {'.md', '.markdown'}:
+            continue
+        match = re.match(r'\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)', path.read_text(encoding='utf-8'), re.S)
+        if not match:
+            raise ValueError(f'Missing grant front matter: {path.name}')
+        item = yaml.safe_load(match.group(1))
+        if not isinstance(item, dict) or not isinstance(item.get('title'), str) or not item['title'].strip():
+            raise ValueError(f'Missing grant title: {path.name}')
+        if item.get('role') not in roles:
+            raise ValueError(f'Unsupported grant role: {path.name}')
+        start, end = item.get('start'), item.get('end')
+        if not isinstance(start, int) or isinstance(start, bool):
+            raise ValueError(f'Invalid grant starting year: {path.name}')
+        if end in {None, 'Present'}:
+            end = None
+        elif not isinstance(end, int) or isinstance(end, bool) or end < start:
+            raise ValueError(f'Invalid grant ending year: {path.name}')
+        grants.append({
+            'id': path.stem, 'title': item['title'], 'role': item['role'],
+            'from': start, 'to': end,
+            'subtitle': item.get('subtitle') or '', 'funder': item.get('funder') or '',
+            'amount': str(item['amount']) if item.get('amount') is not None else '',
+        })
+    return sorted(grants, key=lambda g: (roles[g['role']], -g['from'], g['title'].casefold(), g['id']))
 
 
 def build_data(root=ROOT):
@@ -52,8 +108,10 @@ def build_data(root=ROOT):
     if not name:
         raise ValueError('The website title must supply the CV name')
     affiliations = []
-    for label in ['Teaching institution', 'Team', 'Laboratory']:
-        affiliations.extend(detail_text(d) for d in current.get('details', []) if d['label'] == label)
+    for label in ['Teaching institution', 'Laboratory', 'Team']:
+        for detail in current.get('details', []):
+            if detail['label'] == label:
+                affiliations.append(detail['parts'][0] if detail.get('parts') else detail.get('short_name') or detail_text(detail))
     title = current['title'].split(',')[0]
     if profile.get('field'):
         title += ' in ' + profile['field']
@@ -77,20 +135,38 @@ def build_data(root=ROOT):
             end = None
         elif not isinstance(end, int) or isinstance(end, bool) or end < start:
             raise ValueError(f"Invalid ending year for {item['id']}")
-        institutions = [detail_text(d) for d in item.get('details', [])
-                        if d['label'] in {'Institution', 'Teaching institution', 'Laboratory'}]
-        studies = [detail_text(d) for d in item.get('details', [])
-                   if d['label'] in {'Program', 'Major', 'Specialty'}]
-        lines = list(dict.fromkeys(filter(None, institutions)))
-        if studies:
-            lines.append(' · '.join(studies))
-        entries.append({'id': item['id'], 'title': item.get('degree') or item['title'], 'from': start, 'to': end, 'lines': lines})
+        role = item.get('degree') or item['title'].split(',')[0]
+        if role == 'Postdoc':
+            role = 'Postdoctoral Researcher'
+        if role == 'B.Sc. & M.Sc.':
+            major = next((d['value'] for d in item.get('details', []) if d['label'] == 'Major'), None)
+            role = 'BSc & MSc' + (' in ' + major if major else '')
+        entries.append({'id': item['id'], 'title': role, 'from': start, 'to': end,
+                        'lines': career_lines(item), 'source_ids': [item['id']],
+                        'position_group': item.get('position_group')})
     entries.sort(key=lambda item: (item['from'], item['to'] or 9999), reverse=True)
+    grouped = []
+    groups = {}
+    for item in entries:
+        group = item.pop('position_group')
+        if group and group in groups:
+            combined = groups[group]
+            combined['from'] = min(combined['from'], item['from'])
+            combined['to'] = None if None in [combined['to'], item['to']] else max(combined['to'], item['to'])
+            combined['source_ids'].extend(item['source_ids'])
+        else:
+            grouped.append(item)
+            if group:
+                groups[group] = item
+    entries = sorted(grouped, key=lambda item: (item['from'], item['to'] or 9999), reverse=True)
+    logos = [{'path': logo['light'], 'alt': logo['alt']} for logo in current.get('logos', [])
+             if (root / logo['light'].lstrip('/')).is_file()][:3]
     output = root / profile['cv_pdf'].lstrip('/')
     if not output.resolve().is_relative_to(root.resolve()) or output.suffix != '.pdf':
         raise ValueError('cv_pdf must be a PDF path within the website')
     return {'name': name, 'professional_title': title, 'affiliations': affiliations,
-            'contacts': contacts, 'entries': entries}, output
+            'contacts': contacts, 'entries': entries, 'logos': logos,
+            'grants': grant_data(root)}, output
 
 
 def write_if_changed(path, data):
@@ -145,6 +221,7 @@ def build(root=ROOT, data_only=False):
     temporary = output.with_suffix('.tmp.pdf')
     try:
         subprocess.run([executable, 'compile', '--root', str(root), '--ignore-system-fonts',
+                        '--font-path', str(root / 'cv/fonts'),
                         '--input', 'data=/' + payload.relative_to(root).as_posix(),
                         str(root / 'cv/cv.typ'), str(temporary)], check=True)
         result = temporary.read_bytes()

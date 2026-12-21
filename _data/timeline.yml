@@ -21,6 +21,7 @@
     - Télécom Saint-Etienne
     - Jean Monnet University
     - Université de Lyon
+  position_group: telecom-associate-professor
 - title: Associate Professor, Data Intelligence, LabHC
   from: 2022
   to: 2023
@@ -39,6 +40,7 @@
     - Télécom Saint-Etienne
     - Jean Monnet University
     - Université de Lyon
+  position_group: telecom-associate-professor
 - id: iit-external-2021
   title: External collaborator, CSML, IIT
   from: 2021
@@ -67,6 +69,7 @@
     value: Apprentissage (App)
   - label: Laboratory
     value: Laboratoire d’informatique, du traitement de l’information et des systèmes (LITIS)
+    short_name: LITIS
   - label: Supervisor
     value: Stéphane Canu
   - label: Title
@@ -104,6 +107,9 @@
     source: https://physique.ens-lyon.fr/sites/default/files/inline-images/Logo_LAB_PHY_COUL_02_TRANS.png
   id: phd-ens-lyon-2013
   details:
+  - label: Institution
+    value: ENS de Lyon
+    show_in_about: false
   - label: Team
     value: Signaux, systèmes et physique (Sisyphe)
   - label: Laboratory
@@ -126,6 +132,9 @@
     source: https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg
   id: bsc-msc-ens-lyon-2010
   details:
+  - label: Institution
+    value: ENS de Lyon
+    show_in_about: false
   - label: Program
     value: Sciences de la matière
   - label: Major

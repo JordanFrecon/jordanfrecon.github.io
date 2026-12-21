@@ -1,6 +1,6 @@
 # Automatic CV
 
-The first version contains only the header and **Education and professional experience**. Typst generates an English A4 PDF, including the 2021 IIT external-collaborator appointment documented in the About biography. The six visible timeline entries keep their existing content and logos.
+The CV contains the header, **Academic appointments & education**, and **Research funding and leadership**. Typst generates an English A4 PDF, including the 2021 IIT external-collaborator appointment documented in the About biography. The six visible website timeline entries keep their existing content and logos.
 
 ## Shared sources
 
@@ -11,12 +11,33 @@ The first version contains only the header and **Education and professional expe
 | Website URL | `_config.yml`: `url` if set; otherwise `CNAME` |
 | Current appointment, research field and PDF path | `_data/profile.yml` |
 | Dates, positions, degrees and affiliations | `_data/timeline.yml` |
+| Research funding, roles, periods and project titles | `_grants/*.md` front matter |
 | PDF layout | `cv/cv.typ` |
 | Compiler version and official release checksum | `cv/toolchain.json` |
 
-Timeline descriptions are structured `details` rather than embedded HTML. Each detail has a `label` and either a `value` or a list of institution `parts`. About renders these details, while the CV selects concise institutional/program information and omits supervisors, thesis titles and research keywords. `show_in_about: false` keeps supplementary documented facts out of the visible timeline; they remain available to the CV. An optional `degree` field supplies the precise degree wording to the CV and biography without changing the visible timeline’s short title. Each entry has a stable, unique `id`; `profile.current_appointment` selects the ongoing role and affiliations used by both About and the CV header.
+Timeline descriptions are structured `details` rather than embedded HTML. Each detail has a `label` and either a `value` or a list of institution `parts`. About renders these details, while the CV selects concise institutions and short research summaries from the same data. Supervisors and lengthy project descriptions are omitted; the short PhD title is retained. `show_in_about: false` keeps supplementary documented facts out of the visible timeline; they remain available to the CV. An optional `degree` field supplies the precise degree wording to the CV and biography without changing the visible timeline’s short title. Each entry has a stable, unique `id`; `profile.current_appointment` selects the ongoing role and affiliations used by both About and the CV header.
+
+Records sharing a `position_group` are combined only in the CV. The two associate-professor records become one 2022–Present appointment, using the latest affiliations with “since 2023.” Their website entries stay separate. All seven source records are represented by six CV rows; the generated `source_ids` retain the correspondence. A detail’s optional `short_name` supplies a compact institutional name without altering the website text.
 
 Edit these shared sources, not a second CV database. The About introduction derives its current role and affiliations from the same appointment as the CV. The older `timeline (copie).yml` backup is not used.
+
+## Research funding and leadership
+
+The generator reads all grant records directly from the website’s `_grants` collection,
+including completed awards. It groups them by PI, Co-PI and Partner, sorting each group
+by starting year, newest first (then title and identifier for stable ties). The two
+UNIKPiML awards remain separate because they have different funders and funding.
+
+Each compact entry contains its title, dates, optional project subtitle, funder and
+recorded funding. Missing amounts are omitted; annual amounts such as `€8k/year` and
+non-monetary support such as `1 PhD` are retained verbatim. No funding totals or
+assumptions about personal versus consortium shares are added. Grant Markdown bodies,
+logos and publication lists are not imported. The section begins on a new page,
+with individual entries kept together and role headings attached to their first entry.
+
+Edit the existing grant front matter to update the CV automatically through the same
+GitHub Actions build. A malformed record, unsupported role or invalid year fails the
+build rather than silently dropping an award.
 
 ## Build locally
 
@@ -34,7 +55,9 @@ python3 scripts/build_cv.py
 
 On Linux x86-64, this downloads the pinned Typst compiler from its official GitHub release if needed and verifies its SHA-256 checksum. On other platforms, install the exact version in `cv/toolchain.json` and put it on `PATH`, or set `TYPST_BIN` to that executable. An explicitly supplied compiler with the wrong version fails clearly.
 
-The template uses Typst’s embedded Libertinus Serif font with system fonts disabled. No remote fonts, Typst packages, creation timestamps or manually maintained CV content are required. Generated input and the compiler are cached under `.cache/cv/`. The PDF is written atomically to:
+The template uses the website’s Poppins typeface, bundled under `cv/fonts/` with its SIL Open Font License and provenance. System fonts are disabled. The palette uses dark green `#315E51`, main text `#202523`, secondary text `#717B76` and separators `#E3EBE6` on white. A compact text timeline has right-aligned dates; the current appointment’s light-background logos appear only in the header, preserving their aspect ratios. The footer contains the name and page number.
+
+No remote fonts, Typst packages, creation timestamps or manually maintained CV content are required. Generated input and the compiler are cached under `.cache/cv/`. The PDF is written atomically to:
 
 ```text
 assets/cv/Jordan_Patracone_CV.pdf
@@ -51,7 +74,7 @@ python3 -m unittest discover -s tests -p test_cv.py -v
 python3 scripts/check_cv.py
 ```
 
-The checker verifies selectable text, dates, source ordering, A4 size and clickable contacts. After a normal Jekyll build:
+The checker verifies selectable text, career and grant dates, source ordering, funding details, A4 size and clickable contacts. After a normal Jekyll build:
 
 ```sh
 python3 scripts/check_cv.py --site-dir _site
@@ -74,8 +97,8 @@ GitHub repository **Settings → Pages → Source** must use **GitHub Actions** 
 
 ## Validation status
 
-The one-page PDF was compiled and visually inspected. All four shared-data tests pass, and the complete production Jekyll build passes with Bundler’s CI `vendor/bundle` layout and with a non-empty project base URL. The PDF/content/link checks confirm that the published artifact contains the current PDF, omits build dependencies, and preserves the six visible About timeline entries.
+The two-page PDF was compiled and visually inspected. All six shared-data tests pass, covering the career timeline and 13 grants, automatic propagation of edits, omitted unknown amounts and malformed input. The complete production Jekyll build passes with Bundler’s CI `vendor/bundle` layout. The PDF/content/link checks confirm that the published artifact contains the current PDF, omits build dependencies, and preserves the six visible About timeline entries. The download link was also checked with a non-empty project base URL during the initial implementation.
 
-The first GitHub run passed CV generation and verification but failed during website building. A local reproduction with the CI dependency layout found Jekyll reading a gem’s example post as content; excluding `vendor` fixes that failure. This follow-up fix has not been pushed or run on GitHub yet. A separate managed branch-publishing workflow also ran, so the repository’s Pages source must be GitHub Actions to avoid competing publication paths.
+The first GitHub run passed CV generation and verification but failed during website building. A local reproduction with the CI dependency layout found Jekyll reading a gem’s example post as content; excluding `vendor` fixes that failure. The revised CV design has been verified locally; no remote workflow run or deployment was triggered as part of this design change. A separate managed branch-publishing workflow also ran during the initial implementation, so the repository’s Pages source must be GitHub Actions to avoid competing publication paths.
 
 Reference: [Typst CLI](https://github.com/typst/typst), [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

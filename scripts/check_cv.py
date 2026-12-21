@@ -32,7 +32,7 @@ def check(site_dir=None, baseurl=''):
     text = normalized(subprocess.check_output(['pdftotext', '-layout', str(pdf), '-'], text=True))
     assert normalized(data['name']) in text, 'Name missing from PDF'
     assert normalized(data['professional_title']) in text, 'Professional title missing from PDF'
-    assert 'Education and professional experience' in text, 'CV section missing'
+    assert 'Academic appointments & education' in text, 'CV section missing'
     cursor = 0
     for item in data['entries']:
         cursor = text.find(normalized(item['title']), cursor)
@@ -46,6 +46,29 @@ def check(site_dir=None, baseurl=''):
         elif item['to'] != item['from']:
             dates += ' - ' + str(item['to'])
         assert dates in text, f"Date range missing: {item['id']}"
+    if data['grants']:
+        heading = 'Research funding and leadership'
+        cursor = text.find(heading)
+        assert cursor >= 0, 'Research funding section missing'
+        for index, grant in enumerate(data['grants']):
+            cursor = text.find(normalized(grant['title']), cursor)
+            assert cursor >= 0, f"Missing or incorrectly ordered grant: {grant['id']}"
+            next_entry = cursor + len(normalized(grant['title']))
+            # Bound each check to this grant, so repeated titles cannot hide omissions.
+            following = data['grants'][index + 1:index + 2]
+            stop = text.find(normalized(following[0]['title']), next_entry) if following else len(text)
+            assert stop >= 0, 'Following grant is missing'
+            record = text[cursor:stop]
+            for key in ['subtitle', 'funder', 'amount']:
+                if grant[key]:
+                    assert normalized(grant[key]) in record, f"Missing grant {key}: {grant['id']}"
+            dates = str(grant['from'])
+            if grant['to'] is None:
+                dates += ' - Present'
+            elif grant['to'] != grant['from']:
+                dates += ' - ' + str(grant['to'])
+            assert dates in record, f"Missing grant dates: {grant['id']}"
+            cursor = next_entry
     urls = subprocess.check_output(['pdfinfo', '-url', str(pdf)], text=True)
     for contact in data['contacts']:
         assert contact['url'] in urls, f"Contact link missing: {contact['label']}"
@@ -63,7 +86,7 @@ def check(site_dir=None, baseurl=''):
         assert not (site_dir / 'cv/cv.typ').exists(), 'Typst sources should not be published'
         for dependency in ['vendor', 'Gemfile', 'Gemfile.lock']:
             assert not (site_dir / dependency).exists(), f'Build dependencies were published: {dependency}'
-    print(f"CV verified: {len(data['entries'])} entries, A4, selectable text and working contact links" + ('; deployed PDF and About link match' if site_dir else ''))
+    print(f"CV verified: {len(data['entries'])} career entries, {len(data['grants'])} grants, A4, selectable text and working contact links" + ('; deployed PDF and About link match' if site_dir else ''))
 
 
 if __name__ == '__main__':
