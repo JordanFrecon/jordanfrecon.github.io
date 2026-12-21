@@ -61,6 +61,8 @@ def check(site_dir=None, baseurl=''):
         expected = baseurl.rstrip('/') + relative
         assert any(a.get('href') == expected and 'download' in a for a in links.anchors), 'About download link is missing or has the wrong base URL'
         assert not (site_dir / 'cv/cv.typ').exists(), 'Typst sources should not be published'
+        for dependency in ['vendor', 'Gemfile', 'Gemfile.lock']:
+            assert not (site_dir / dependency).exists(), f'Build dependencies were published: {dependency}'
     print(f"CV verified: {len(data['entries'])} entries, A4, selectable text and working contact links" + ('; deployed PDF and About link match' if site_dir else ''))
 
 

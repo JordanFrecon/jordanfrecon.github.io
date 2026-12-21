@@ -42,6 +42,8 @@ assets/cv/Jordan_Patracone_CV.pdf
 
 The PDF and cache are ignored by Git. There are no generated-file commits. Sources and build scripts are excluded from the public website, while `assets/cv/` is included.
 
+`vendor`, `Gemfile` and `Gemfile.lock` are also excluded. The Ruby setup action installs gems under `vendor/bundle`; without this exclusion Jekyll processes the gems' example posts as website content and fails on their template dates. The published-artifact checker rejects these dependency files as a regression check.
+
 Optional checks, using Poppler (`poppler-utils` on Ubuntu):
 
 ```sh
@@ -68,5 +70,12 @@ The order is: shared-data tests → pinned Typst PDF → PDF checks → Jekyll �
 The published URL is `/assets/cv/Jordan_Patracone_CV.pdf`, linked as **Download CV (PDF)** from About. The file is part of the deployed `_site` artifact, not only a temporary Actions download. No navigation item is created.
 
 GitHub repository **Settings → Pages → Source** must use **GitHub Actions** for custom artifact deployment. This change does not modify remote repository settings or push commits. Actual Actions execution, environment approvals and public deployment can only be verified after the changes are pushed and the workflow runs.
+
+
+## Validation status
+
+The one-page PDF was compiled and visually inspected. All four shared-data tests pass, and the complete production Jekyll build passes with Bundler’s CI `vendor/bundle` layout and with a non-empty project base URL. The PDF/content/link checks confirm that the published artifact contains the current PDF, omits build dependencies, and preserves the six visible About timeline entries.
+
+The first GitHub run passed CV generation and verification but failed during website building. A local reproduction with the CI dependency layout found Jekyll reading a gem’s example post as content; excluding `vendor` fixes that failure. This follow-up fix has not been pushed or run on GitHub yet. A separate managed branch-publishing workflow also ran, so the repository’s Pages source must be GitHub Actions to avoid competing publication paths.
 
 Reference: [Typst CLI](https://github.com/typst/typst), [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

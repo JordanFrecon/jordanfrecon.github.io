@@ -133,6 +133,10 @@ defaults:
 
 ### Exclude from processing ###
 exclude:
+  # ruby/setup-ruby installs CI dependencies here; they are not website content.
+  - vendor
+  - Gemfile
+  - Gemfile.lock
   # Unlinked legacy Scholar input; blog references use _data/bibliography.yml.
   # Keep the source, but skip its Ruby-2-only automatic HTML conversion.
   - _bibliography/references.bib
