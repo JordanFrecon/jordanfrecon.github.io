@@ -10,6 +10,7 @@ courses:
     en: Algorithms and Data Structures
     fr: Algorithmique et structures de données
   Stage opérationnel:
+    activity: internship
     en: Professional Internship
     fr: Stage opérationnel
   Python et sciences de données:
@@ -19,12 +20,14 @@ courses:
     source_language: en
     en: Machine Learning
   Stage fin d'études:
+    activity: internship
     en: Final-Year Internship
     fr: Stage de fin d'études
   Deep Learning:
     source_language: en
     en: Deep Learning
   Alternance:
+    activity: work_study
     en: Work-Study Supervision
     fr: Alternance
   Algorithms for data analysis:
@@ -34,6 +37,7 @@ courses:
     en: Statistical Inference
     fr: Statistiques inférentielles
   Big Data project:
+    activity: project
     source_language: en
     en: Big Data Project
   Qualité de fonctionnement:
@@ -43,9 +47,11 @@ courses:
     source_language: en
     en: Advanced Machine Learning
   Projet d'ingénierie:
+    activity: project
     en: Engineering Project
     fr: Projet d'ingénierie
   Projet recherche et innovation:
+    activity: project
     en: Research and Innovation Project
     fr: Projet recherche et innovation
   Innovation en data:
@@ -69,3 +75,16 @@ institutions:
   ENS Lyon: ENS de Lyon
   INSA Rouen: INSA Rouen Normandie
   Univ. Lyon 1: Université Claude Bernard Lyon 1
+# Programme-year equivalences used by the course pages (engineering years 1–3).
+programmes:
+  FISE 1: {level: BSc 3, pathway: Engineering programme}
+  FISE 2: {level: MSc 1, pathway: Engineering programme}
+  FISE 3: {level: MSc 2, pathway: Engineering programme}
+  FISA DE1: {level: BSc 3, pathway: Apprenticeship engineering programme}
+  FISA DE2: {level: MSc 1, pathway: Apprenticeship engineering programme}
+  FISA DE3: {level: MSc 2, pathway: Apprenticeship engineering programme}
+  MLDM M2: {level: MSc 2, pathway: International MSc in Machine Learning and Data Mining}
+# These are label/code changes for the same responsibility, not subject similarities.
+responsibility_aliases:
+  FM37 Alternance FISE 3: Alternance FISE 3
+  Numérique et transmission (1): Numérique et transmission

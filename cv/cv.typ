@@ -56,6 +56,28 @@
   }
   #actions(entry.links)
 ]
+#let teaching-table(group) = {
+  let heading(label) = text(size: 8.5pt, weight: "semibold", fill: muted, label)
+  table(
+    columns: (1fr, 26mm, 38mm), column-gutter: 4mm,
+    stroke: none, inset: (x: 0pt, top: 4pt, bottom: 7pt), align: (left, left, right),
+    table.header(repeat: true,
+      table.cell(colspan: 3)[#text(size: 9pt, weight: "semibold", group.title)],
+      ..if group.note != "" { (table.cell(colspan: 3)[#text(size: 8.5pt, fill: muted, group.note)],) } else { () },
+      heading(if group.part == "Project and internship supervision" { "Activity" } else { "Course" }), heading("Level"), heading("Years"),
+    ),
+    ..group.rows.map(entry => (
+      table.cell(breakable: false)[
+        #metadata("Teaching") <cv-entry>
+        #let name = text(size: 9.25pt, entry.title)
+        #if entry.url != "" { link(entry.url, name) } else { name }
+        #if entry.links.len() > 0 { actions(entry.links) }
+      ],
+      table.cell(breakable: false)[#text(size: 8.75pt, fill: muted, entry.level.replace("BSc ", "BSc\u{a0}").replace("MSc ", "MSc\u{a0}"))],
+      table.cell(breakable: false)[#text(size: 8.75pt, fill: accent, entry.period)],
+    )).flatten(),
+  )
+}
 
 #grid(columns: (1fr, 36mm), column-gutter: 5mm, align: top,
   [
@@ -171,6 +193,31 @@
               ]
             ],
           )
+        ]
+      }
+    }
+  } else if cv-section.kind == "teaching" {
+    for part in cv-section.parts {
+      block(sticky: true, above: 10pt, below: 8pt)[#text(size: 10pt, weight: "semibold", fill: accent, part)]
+      for group in cv-section.groups.filter(group => group.part == part) {
+        if group.format == "table" {
+          teaching-table(group)
+        } else {
+          block(sticky: true, above: 7pt, below: 7pt)[#text(size: 9pt, weight: "semibold", fill: muted, group.title)]
+          for entry in group.rows { row(entry, cv-section.title) }
+        }
+      }
+      if part == "Courses taught" and cv-section.additional_materials.len() > 0 {
+        block(breakable: false, above: 7pt)[
+          #metadata("Teaching") <cv-entry>
+          #text(size: 8.75pt, fill: muted)[
+            Additional authored materials (teaching period not documented):
+            #for (index, material) in cv-section.additional_materials.enumerate() {
+              if index > 0 { [; ] }
+              if material.url != "" { link(material.url, material.title) } else { material.title }
+              if material.level != "" { [ (#material.level)] }
+            }
+          ]
         ]
       }
     }

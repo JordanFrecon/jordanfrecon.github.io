@@ -71,13 +71,24 @@ def check(site_dir=None, baseurl=''):
                     parts = [str(paper['year']), ', '.join(a['name'] for a in paper['authors']), paper['venue'], paper['status_label']]
                     records.append((paper['id'], paper['title'], parts, [{'label': 'Paper', 'url': paper['url']}]))
                     displayed_papers += 1
-        elif section['kind'] == 'rows':
+        elif section['kind'] in {'rows', 'teaching'}:
             for group in section['groups']:
                 if group['rows'] and group['title']:
                     assert normalized(group['title']) in text, f"Subsection missing: {group['title']}"
                 for row in group['rows']:
                     links = row['links'] + ([{'label': 'Entry', 'url': row['url']}] if row['url'] else [])
-                    records.append((row['id'], row['title'], [row['period']] + row['lines'], links))
+                    records.append((row['id'], row['title'], [row['period'], row.get('level', '')] + row['lines'], links))
+            if section['kind'] == 'teaching':
+                for part in section['parts']:
+                    assert normalized(part) in text, f'Teaching part missing: {part}'
+                for material in section['additional_materials']:
+                    assert normalized(material['title']) in text, 'Authored materials missing'
+                    if material['url']:
+                        assert material['url'] in urls, 'Authored materials link missing'
+                        link_targets.append((material['id'], material['url']))
+                teaching_text = text[text.find('Teaching responsibilities'):]
+                assert 'FM37' not in teaching_text and '(1)' not in teaching_text, 'Internal responsibility codes were printed'
+                assert 'Course materials (' not in teaching_text, 'Redundant material action rows were printed'
         for id, title, parts, links in records:
             position = text.find(normalized(title), cursor)
             assert position >= 0, f'Missing or incorrectly ordered entry: {id}'
@@ -96,6 +107,7 @@ def check(site_dir=None, baseurl=''):
     headings = {normalized(s['title']) for s in data['document']}
     headings.update(normalized(g['title']) for s in data['sections'] for g in s['groups'] if g['title'])
     headings.update(normalized(g['title']) for g in data['publication_groups'])
+    headings.update(normalized(part) for section in data['document'] if section['kind'] == 'teaching' for part in section['parts'])
     for page in layout_pages:
         lines = [normalized(line) for line in page.splitlines() if line.strip()]
         if lines:

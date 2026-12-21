@@ -107,17 +107,42 @@ links when documented; unavailable/unverified identifiers are omitted.
 
 ## Teaching, talks and service
 
-Course materials are linked within the corresponding teaching entries, without
-a separate materials list. Matching uses the authored course title and optional
-`teaching_titles` aliases referencing original tracker titles; changing an English
-translation does not break those explicit associations. New materials without
-tracker history remain visible under their institution, without invented dates.
-Hidden drafts are omitted. Course levels retain BSc 3 / MSc 1 / MSc 2 wording.
+Teaching has four parts: Teaching responsibilities; Courses taught; Project and
+internship supervision; Earlier teaching experience. Responsibilities are grouped
+by course/block coordination versus programme responsibilities. The role is printed
+once as a subgroup heading. Known label changes are joined through the shared
+`responsibility_aliases` mapping; cleaning a printed label does not merge unrelated
+roles. The original FM37 and numbered tracker labels remain unchanged in source.
 
-The tracker takes precedence for years it covers, with legacy records supplying
-earlier teaching. Consecutive academic years are compressed; gaps stay explicit.
-Responsibility and institution labels use the shared English glossary. Hours,
-load reductions, balances and personal leave details are not part of this overview.
+Course/activity tables have borderless Course (or Activity), Level and Years
+columns. Names are clickable when materials exist, while entries without materials
+remain plain text. There is no separate materials action row. Matching uses the
+authored course title and optional `teaching_titles` aliases referencing original
+tracker titles; changing an English translation does not break these associations.
+Different courses remain separate even when they link to the same materials.
+Hidden drafts are omitted. Unmatched authored materials are explicitly identified
+as materials without documented teaching dates rather than presented as taught
+courses or dropped silently.
+
+Shared `programmes` labels document programme/year equivalences and readable
+pathways. Levels come from explicit record levels, those programme definitions,
+legacy L1–L3/M1–M2 labels, or a matched course at the same institution. Unknown
+levels remain blank; the Physics Agrégation preparation entry currently has no
+documented level. Programme descriptions appear once per institution under Courses
+taught, without repeating FISE/FISA codes in every row.
+
+An optional `activity` field on a tracker record or its existing translation entry
+classifies `course`, `project`, `internship` or `work_study`; untagged tracker courses
+remain courses. Project/internship/work-study activities are distinct from programme
+coordination responsibilities. The tracker takes precedence for academic years it
+covers, with legacy records supplying earlier teaching. Consecutive academic years
+are compressed; gaps stay explicit. Every included course/duty record retains an
+internal source reference so validation can detect omissions or double counting.
+Hours, load reductions, balances and personal leave details are not printed.
+
+Teaching tables use repeatable headers and unbreakable cells, so a table can flow
+across pages without splitting a row. Institution and column headings repeat with
+the table. No forced page breaks or fixed page-count target are introduced.
 
 Invited talks combine the same sources and date-precision rules as Activities.
 Upcoming/future lectures remain excluded (including SampTA). Available slide and
@@ -172,7 +197,11 @@ authors and venues. PDF checks also ensure intact entries, non-orphaned headings
 continuation headings, A4 pages and name/page footers. Use Poppler’s `pdftoppm` to
 render and visually inspect every page after layout changes.
 
-The refined eight-page PDF passes all thirteen data tests and PDF checks. A local
+The refined eight-page PDF passes all fifteen data tests and PDF checks. Teaching
+tests cover complete source coverage, known aliases, distinct subjects sharing
+materials, missing levels, future additions, academic-year gaps and unmatched
+authored materials. A multi-page table stress check verifies repeated headers and
+intact rows. All non-Teaching generated data remains unchanged. A local
 production build checks delivery through About. Remote workflow execution and
 public deployment are not triggered by these local edits. External rechecking was
 limited by DNS/access failures; six records retain existing local PDF/website

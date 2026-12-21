@@ -365,84 +365,137 @@ def activity_sections(root, base, as_of=None):
     return lectures, organization, service, {'title': 'Scientific outreach', 'groups': [{'title': '', 'rows': outreach_rows}]}
 
 
+def teaching_level(value):
+    value = str(value or '').strip().replace('Msc', 'MSc')
+    value = {'1st year': 'BSc 3', '2nd year': 'MSc 1'}.get(value, value)
+    match = re.fullmatch(r'(BSc|MSc)\s*([123])', value)
+    if match and (match[1] == 'BSc' or match[2] in {'1', '2'}):
+        return match[1] + ' ' + match[2]
+    match = re.fullmatch(r'([LM])([123])', value)
+    if match and (match[1] == 'L' or match[2] in {'1', '2'}):
+        return ('BSc ' if match[1] == 'L' else 'MSc ') + match[2]
+    return ''
+
+
 def teaching_data(root, base, institution, university=''):
     tracker = load_yaml(root / '_data/teaching_load.yml')
     translations = load_yaml(root / '_data/teaching_load_translations.yml')
-    experience = {}
-    duties = {}
-    covered = set()
+    programmes = translations.get('programmes', {})
+    experience, duties, covered = {}, {}, set()
+    level_order = {'BSc 1': 0, 'BSc 2': 1, 'BSc 3': 2, 'MSc 1': 3, 'MSc 2': 4}
+    def add_course(host, name, source_title, year, program, activity, source_id, origin, level=''):
+        if activity not in {'course', 'project', 'internship', 'work_study'}:
+            raise ValueError(f'Unsupported teaching activity: {source_title} / {activity}')
+        record = experience.setdefault((host, name, activity, origin), {
+            'years': set(), 'programs': set(), 'source_titles': set(), 'levels': set(), 'sources': []})
+        record['years'].add(year)
+        record['source_titles'].add(source_title)
+        record['sources'].append(source_id)
+        if program:
+            record['programs'].add(program)
+        known_level = teaching_level(level) or teaching_level(programmes.get(program, {}).get('level'))
+        if known_level:
+            record['levels'].add(known_level)
     for year in tracker['years']:
         academic_year = year['year']
         covered.add(academic_year)
-        for course in year['courses']:
-            name = translations.get('courses', {}).get(course['title'], {}).get('en', course['title'])
+        for index, course in enumerate(year['courses']):
+            labels = translations.get('courses', {}).get(course['title'], {})
+            name = labels.get('en', course['title'])
             component = course.get('component', '')
             host = institution if component == 'Télécom' else translations.get('components', {}).get(component, component)
             if component == 'UFR des Sciences' and university:
                 host = university + ' · ' + host
-            record = experience.setdefault((host, name), {'years': set(), 'programs': set(), 'source_titles': set()})
-            record['years'].add(academic_year)
-            record['source_titles'].add(course['title'])
-            if course.get('program'):
-                record['programs'].add(course['program'])
-        for duty in year.get('institutional_duties', []):
-            function = translations.get('functions', {}).get(duty['function'], duty['function'])
-            context = translations.get('responsibilities', {}).get(duty.get('comments'), duty.get('comments', ''))
+            activity = course.get('activity') or labels.get('activity') or 'course'
+            add_course(host, name, course['title'], academic_year, course.get('program', ''), activity,
+                       f'tracker:{academic_year}:{index}', 'tracker', course.get('level'))
+        for index, duty in enumerate(year.get('institutional_duties', [])):
+            raw_context = duty.get('comments', '')
+            canonical = translations.get('responsibility_aliases', {}).get(raw_context, raw_context)
+            context = translations.get('responsibilities', {}).get(canonical, canonical)
+            # Clean only the printed label; distinct identities are not merged by this operation.
+            context = re.sub(r'\s+\(\d+\)$', '', context)
+            for program, labels in programmes.items():
+                if program in context and labels.get('level'):
+                    context = context.replace(program, labels['level'])
             host = institution if duty.get('structure') == 'Télécom' else duty.get('structure', '')
-            duties.setdefault((function, context, host), set()).add(academic_year)
+            key = (host, duty['function'], canonical)
+            record = duties.setdefault(key, {'years': set(), 'label': context, 'sources': []})
+            record['years'].add(academic_year)
+            record['sources'].append(f'duty:{academic_year}:{index}')
     # The tracker is authoritative for covered years; retain earlier documented teaching.
-    for course in load_yaml(root / '_data/teaching.yml'):
+    for index, course in enumerate(load_yaml(root / '_data/teaching.yml')):
         if course['year'] in covered:
             continue
-        name = translations.get('courses', {}).get(course['title'], {}).get('en', course['title'])
+        labels = translations.get('courses', {}).get(course['title'], {})
+        name = labels.get('en', course['title'])
+        match = re.search(r'\((L[123]|M[12])\)$', name)
+        level = course.get('level') or (match[1] if match else '')
+        if match:
+            name = name[:match.start()].strip()
         host = translations.get('institutions', {}).get(course['institution'], course['institution'])
-        record = experience.setdefault((host, name), {'years': set(), 'programs': set(), 'source_titles': set()})
-        record['years'].add(course['year'])
-        record['source_titles'].add(course['title'])
+        add_course(host, name, course['title'], course['year'], course.get('program', ''),
+                   course.get('activity') or labels.get('activity') or 'course',
+                   f'legacy:{course.get("id", index)}', 'legacy', level)
     def normalized_title(value):
         return re.sub(r'[^\w]', '', value.casefold())
     materials = []
     for path, course in collection_records(root, 'courses'):
-        if course.get('hidden'):
-            continue
-        materials.append({'id': path.stem, 'title': course['title'],
-                          'keys': {normalized_title(t) for t in [course['title']] + course.get('teaching_titles', [])},
-                          'level': str(course.get('year') or '').replace('2nd year', 'MSc 1').replace('1st year', 'BSc 3').replace('Msc', 'MSc'),
-                          'institution': course.get('institution', ''), 'program': course.get('program', ''),
-                          'url': absolute_url('/courses/' + path.stem, base)})
-    linked_materials = set()
-    groups = []
-    for host in sorted({key[0] for key in experience}, key=lambda host: (-max(int(y[:4]) for key, value in experience.items() if key[0] == host for y in value['years']), host)):
-        rows = []
-        for (institution_name, name), record in sorted(experience.items()):
-            if institution_name != host:
-                continue
-            name = re.sub(r'\bL([123])\b', r'BSc \1', name)
-            name = re.sub(r'\bM([12])\b', r'MSc \1', name)
-            links = []
-            keys = {normalized_title(t) for t in record['source_titles'] | {name}}
-            for material in materials:
-                if keys & material['keys']:
-                    linked_materials.add(material['id'])
-                    if material['url']:
-                        links.append({'label': 'Course materials' + (' (' + material['level'] + ')' if material['level'] else ''), 'url': material['url']})
-            rows.append(cv_row(host + ':' + name, name, academic_period(record['years']), [', '.join(sorted(record['programs']))], links=links))
-        groups.append({'title': host, 'rows': rows})
-    # A new authored course without tracker history remains visible, without inventing dates.
-    for material in materials:
-        if material['id'] not in linked_materials:
-            group = next((g for g in groups if g['title'] == material['institution']), None)
-            if group is None:
-                group = {'title': material['institution'], 'rows': []}
-                groups.append(group)
-            group['rows'].append(cv_row(material['id'], material['title'], material['level'],
-                                       [' · '.join(filter(None, ['Course materials', material['program']]))], material['url']))
-    duty_hosts = {host for function, context, host in duties}
-    duty_rows = [cv_row(function + ':' + context, function + (': ' + context if context else ''), academic_period(years),
-                        [] if len(duty_hosts) == 1 else [host])
-                 for (function, context, host), years in sorted(duties.items(), key=lambda pair: (-int(max(pair[1])[:4]), pair[0]))]
-    duty_heading = 'Teaching coordination' + (' · ' + next(iter(duty_hosts)) if len(duty_hosts) == 1 else '')
-    return {'title': 'Teaching', 'groups': groups}, {'title': duty_heading, 'rows': duty_rows}
+        if not course.get('hidden'):
+            materials.append({'id': path.stem, 'title': course['title'],
+                'keys': {normalized_title(t) for t in [course['title']] + course.get('teaching_titles', [])},
+                'level': teaching_level(course.get('year')), 'institution': course.get('institution', ''),
+                'url': absolute_url('/courses/' + path.stem, base)})
+    linked_materials, groups = set(), []
+    for function in sorted({key[1] for key in duties}, key=lambda f: (f != 'Responsable de bloc', f)):
+        for host in sorted({key[0] for key in duties if key[1] == function}):
+            role = {'Responsable de bloc': 'Course and block coordination',
+                    'Responsable pédagogique': 'Programme responsibilities'}.get(
+                        function, translations.get('functions', {}).get(function, function))
+            rows = []
+            for (duty_host, duty_function, identity), record in sorted(duties.items(), key=lambda pair: (-int(max(pair[1]['years'])[:4]), pair[1]['label'])):
+                if duty_host == host and duty_function == function:
+                    row = cv_row(host + ':' + function + ':' + identity, record['label'] or role, academic_period(record['years']))
+                    row['sources'] = record['sources']
+                    rows.append(row)
+            groups.append({'part': 'Teaching responsibilities', 'title': role + (' · ' + host if host else ''),
+                           'format': 'responsibilities', 'rows': rows, 'note': ''})
+    for part in ['Courses taught', 'Project and internship supervision', 'Earlier teaching experience']:
+        selected = {key: record for key, record in experience.items()
+                    if (part == 'Earlier teaching experience' and key[3] == 'legacy')
+                    or (key[3] == 'tracker' and ((part == 'Courses taught' and key[2] == 'course')
+                        or (part == 'Project and internship supervision' and key[2] != 'course')))}
+        hosts = sorted({key[0] for key in selected}, key=lambda host: (-max(int(y[:4]) for key, record in selected.items() if key[0] == host for y in record['years']), host))
+        for host in hosts:
+            rows, pathways = [], set()
+            for (entry_host, name, activity, origin), record in sorted(selected.items(), key=lambda pair: pair[0][1].casefold()):
+                if entry_host != host:
+                    continue
+                keys = {normalized_title(t) for t in record['source_titles'] | {name}}
+                links = []
+                levels = set(record['levels'])
+                for material in materials:
+                    if activity == 'course' and keys & material['keys']:
+                        linked_materials.add(material['id'])
+                        if material['url']:
+                            links.append({'label': material['title'], 'url': material['url']})
+                        if not levels and material['level'] and host.startswith(material['institution']):
+                            levels.add(material['level'])
+                for program in record['programs']:
+                    if pathway := programmes.get(program, {}).get('pathway'):
+                        pathways.add(pathway)
+                row = cv_row(host + ':' + name + ':' + origin, name, academic_period(record['years']),
+                             url=links[0]['url'] if links else '', links=links[1:])
+                row.update(level=', '.join(sorted(levels, key=level_order.get)), sources=record['sources'],
+                           activity=activity, programs=sorted(record['programs']), material_urls=[link['url'] for link in links])
+                rows.append(row)
+            note = '; '.join(sorted(pathways)) + '.' if pathways and part == 'Courses taught' else ''
+            groups.append({'part': part, 'title': host, 'format': 'table', 'rows': rows, 'note': note})
+    additional = [{key: value for key, value in m.items() if key != 'keys'} for m in materials if m['id'] not in linked_materials]
+    parts = ['Teaching responsibilities', 'Courses taught', 'Project and internship supervision', 'Earlier teaching experience']
+    return {'title': 'Teaching', 'kind': 'teaching', 'groups': groups,
+            'parts': [part for part in parts if any(g['part'] == part for g in groups) or (part == 'Courses taught' and additional)],
+            'additional_materials': additional}
 
 
 def publication_groups(papers):
@@ -543,10 +596,8 @@ def build_data(root=ROOT):
     research = [item for path, item in collection_records(root, 'research', title_key='name') if item.get('status') == 'present']
     lectures, events, service, outreach = activity_sections(root, website_url(root, config))
     teaching_institutions = next((d.get('parts', []) for d in current.get('details', []) if d['label'] == 'Teaching institution'), [])
-    teaching, teaching_duties = teaching_data(root, website_url(root, config), affiliations[0] if affiliations else '',
+    teaching = teaching_data(root, website_url(root, config), affiliations[0] if affiliations else '',
                                              teaching_institutions[1] if len(teaching_institutions) > 1 else '')
-    if teaching_duties['rows']:
-        teaching['groups'].insert(0, teaching_duties)
     service['title'] = 'Academic service'
     funding_roles = {grant['responsibility_id'] for grant in grants if grant['responsibility_id']}
     for group in service['groups']:
@@ -561,7 +612,7 @@ def build_data(root=ROOT):
         {'title': 'Research interests', 'kind': 'text', 'text': profile.get('research_statement', '')},
         {'title': 'Research funding and projects', 'kind': 'grants'},
         dict(supervision, kind='rows'), {'title': 'Publications', 'kind': 'publications'},
-        dict(lectures, kind='rows'), dict(service, kind='rows'), dict(teaching, kind='rows')]
+        dict(lectures, kind='rows'), dict(service, kind='rows'), teaching]
     return {'name': name, 'professional_title': title, 'affiliations': affiliations,
             'contacts': contacts, 'entries': entries, 'logos': logos,
             'grants': grants, 'publications': papers,

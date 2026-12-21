@@ -188,19 +188,69 @@ class CVDataTest(unittest.TestCase):
         self.assertEqual(journal['lines'][0].count('IEEE TSP ('), 1)
 
     def test_teaching_uses_tracker_translations_and_earlier_records_without_private_totals(self):
-        teaching, duties = cv.teaching_data(cv.ROOT, 'https://example.test/cv', 'Télécom Saint-Etienne')
+        teaching = cv.teaching_data(cv.ROOT, 'https://example.test/cv', 'Télécom Saint-Etienne')
         rows = [r for g in teaching['groups'] for r in g['rows']]
         self.assertTrue(any(r['title'] == 'C Programming, Algorithms and Data Structures' for r in rows))
-        self.assertTrue(any(r['title'] == 'Electromagnetism (BSc 1)' for r in rows))
+        self.assertTrue(any(r['title'] == 'Electromagnetism' and r['level'] == 'BSc 1' for r in rows))
+        self.assertEqual(teaching['parts'], ['Teaching responsibilities', 'Courses taught', 'Project and internship supervision', 'Earlier teaching experience'])
         self.assertFalse(any(g['title'] == 'Course materials' for g in teaching['groups']))
         materials = {link['url'] for row in rows for link in row['links']}
         materials.update(row['url'] for row in rows if row['url'].startswith('https://example.test/cv/courses/'))
         expected = {'https://example.test/cv/courses/' + p.stem for p, c in cv.collection_records(cv.ROOT, 'courses') if not c.get('hidden')}
         self.assertEqual(materials, expected)
         self.assertTrue(all(url.startswith('https://example.test/cv/courses/') for url in materials))
-        self.assertTrue(any(r['title'].startswith('Teaching Block Coordinator') for r in duties['rows']))
-        self.assertNotIn('load_reductions', str(teaching) + str(duties))
-        self.assertNotIn('eqTD', str(teaching) + str(duties))
+        self.assertTrue(any(g['title'].startswith('Course and block coordination') for g in teaching['groups']))
+        self.assertNotIn('load_reductions', str(teaching))
+        self.assertNotIn('eqTD', str(teaching))
+        first = next(r for r in rows if r['title'] == 'Algorithms and Data Structures')
+        second = next(r for r in rows if r['title'] == 'C Programming, Algorithms and Data Structures')
+        self.assertEqual(first['url'], second['url'])
+        self.assertNotEqual(first['sources'], second['sources'])
+        self.assertEqual(first['level'], 'BSc 3')
+        self.assertEqual(next(r for r in rows if 'Physics Agrégation' in r['title'])['level'], '')
+
+    def test_teaching_preserves_every_source_record_once_and_merges_only_known_aliases(self):
+        teaching = cv.teaching_data(cv.ROOT, None, 'Télécom Saint-Etienne')
+        tracker = cv.load_yaml(cv.ROOT / '_data/teaching_load.yml')
+        covered = {year['year'] for year in tracker['years']}
+        expected = set()
+        for year in tracker['years']:
+            expected.update(f'tracker:{year["year"]}:{index}' for index, row in enumerate(year['courses']))
+            expected.update(f'duty:{year["year"]}:{index}' for index, row in enumerate(year.get('institutional_duties', [])))
+        expected.update('legacy:' + str(row.get('id', index)) for index, row in enumerate(cv.load_yaml(cv.ROOT / '_data/teaching.yml')) if row['year'] not in covered)
+        rows = [r for g in teaching['groups'] for r in g['rows']]
+        actual = [source for row in rows for source in row['sources']]
+        self.assertEqual(set(actual), expected)
+        self.assertEqual(len(actual), len(set(actual)))
+        duty_rows = [r for g in teaching['groups'] if g['format'] == 'responsibilities' for r in g['rows']]
+        self.assertEqual(len([r for r in duty_rows if r['title'] == 'Digital Technologies and Communications']), 1)
+        self.assertEqual(next(r for r in duty_rows if r['title'] == 'Digital Technologies and Communications')['period'], '2024 - 2027')
+        self.assertEqual(next(r for r in duty_rows if r['title'] == 'Work-Study Programme, MSc 2')['period'], '2022 - 2026')
+        self.assertTrue(any(r['title'] == 'Data Science' for r in duty_rows))
+        self.assertTrue(any(r['title'] == 'Data Science and Engineering' for r in duty_rows))
+        activities = next(g for g in teaching['groups'] if g['part'] == 'Project and internship supervision')['rows']
+        self.assertTrue(any(r['title'] == 'Big Data Project' for r in activities))
+        self.assertTrue(any(r['title'] == 'Work-Study Supervision' for r in activities))
+
+    def test_teaching_additions_keep_gaps_unknown_levels_and_unmatched_authorship(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            tracker = cv.load_yaml(root / '_data/teaching_load.yml')
+            tracker['years'].append({'year': '2028-2029', 'courses': [
+                {'title': 'Algorithmique et structures de données', 'component': 'Télécom', 'program': 'FISE 1'},
+                {'title': 'New subject', 'component': 'Télécom', 'program': 'Undocumented programme'},
+                {'title': 'New research activity', 'component': 'Télécom', 'program': 'FISE 3', 'activity': 'project'}], 'institutional_duties': []})
+            (root / '_data/teaching_load.yml').write_text(yaml.safe_dump(tracker))
+            (root / '_courses/new-materials.md').write_text('---\ntitle: New authored materials\nyear: MSc 2\n---\n')
+            teaching = cv.teaching_data(root, 'https://example.test', 'Télécom Saint-Etienne')
+            rows = [r for g in teaching['groups'] for r in g['rows']]
+            algorithms = next(r for r in rows if r['title'] == 'Algorithms and Data Structures')
+            self.assertEqual(algorithms['period'], '2022 - 2027, 2028 - 2029')
+            self.assertEqual(next(r for r in rows if r['title'] == 'New subject')['level'], '')
+            self.assertTrue(any(r['title'] == 'New research activity' for g in teaching['groups'] if g['part'] == 'Project and internship supervision' for r in g['rows']))
+            self.assertFalse(any(r['title'] == 'New authored materials' for r in rows))
+            self.assertTrue(any(m['title'] == 'New authored materials' for m in teaching['additional_materials']))
+            __import__('json').dumps(teaching)
 
     def test_shared_full_cv_sources_update_without_duplicate_content(self):
         with tempfile.TemporaryDirectory() as temp:
