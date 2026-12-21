@@ -190,9 +190,10 @@ class CVDataTest(unittest.TestCase):
     def test_teaching_uses_tracker_translations_and_earlier_records_without_private_totals(self):
         teaching = cv.teaching_data(cv.ROOT, 'https://example.test/cv', 'Télécom Saint-Etienne')
         rows = [r for g in teaching['groups'] for r in g['rows']]
+        earlier = [detail for g in teaching['groups'] if g['format'] == 'earlier' for summary in g['rows'] for detail in summary['course_details']]
         self.assertTrue(any(r['title'] == 'C Programming, Algorithms and Data Structures' for r in rows))
-        self.assertTrue(any(r['title'] == 'Electromagnetism' and r['level'] == 'BSc 1' for r in rows))
-        self.assertEqual(teaching['parts'], ['Teaching responsibilities', 'Courses taught', 'Project and internship supervision', 'Earlier teaching experience'])
+        self.assertTrue(any(r['title'] == 'Electromagnetism' and r['level'] == 'BSc 1' for r in earlier))
+        self.assertEqual(teaching['parts'], ['Teaching coordination', 'Courses taught', 'Project and internship supervision', 'Earlier teaching experience'])
         self.assertFalse(any(g['title'] == 'Course materials' for g in teaching['groups']))
         materials = {link['url'] for row in rows for link in row['links']}
         materials.update(row['url'] for row in rows if row['url'].startswith('https://example.test/cv/courses/'))
@@ -207,7 +208,8 @@ class CVDataTest(unittest.TestCase):
         self.assertEqual(first['url'], second['url'])
         self.assertNotEqual(first['sources'], second['sources'])
         self.assertEqual(first['level'], 'BSc 3')
-        self.assertEqual(next(r for r in rows if 'Physics Agrégation' in r['title'])['level'], '')
+        self.assertEqual(next(r for r in earlier if 'Physics Agrégation' in r['title'])['level'], '')
+        self.assertTrue(any('Electromagnetism (BSc 1)' in ' '.join(r['lines']) for g in teaching['groups'] if g['format'] == 'earlier' for r in g['rows']))
 
     def test_teaching_preserves_every_source_record_once_and_merges_only_known_aliases(self):
         teaching = cv.teaching_data(cv.ROOT, None, 'Télécom Saint-Etienne')
@@ -251,6 +253,21 @@ class CVDataTest(unittest.TestCase):
             self.assertFalse(any(r['title'] == 'New authored materials' for r in rows))
             self.assertTrue(any(m['title'] == 'New authored materials' for m in teaching['additional_materials']))
             __import__('json').dumps(teaching)
+
+    def test_teaching_hours_distinguish_contact_time_credit_and_missing_values(self):
+        self.assertEqual(cv.teaching_hours({'hours': {'CM': 10, 'TD': 5, 'TP': 2}}, 1.5), (17, 22))
+        self.assertEqual(cv.teaching_hours({'hours': {'CM': 10, 'TD': 5}}, 1.5), (None, None))
+        self.assertEqual(cv.teaching_hours({'hours': 20}), (None, None))
+        self.assertEqual(cv.teaching_hours({'hours': 20, 'hours_unit': 'contact'}), (20, None))
+        self.assertEqual(cv.teaching_hours({'eqTD': 20}), (None, 20))
+        annual, label = cv.annual_teaching_hours({'2022-2023': {'contact': [10, 5], 'eqtd': [15, 5]}, '2023-2024': {'contact': [25], 'eqtd': [30]}})
+        self.assertEqual(label, '15-25')
+        self.assertEqual(annual[0]['contact'], 15)
+        self.assertEqual(annual[0]['eqtd'], 20)
+        self.assertEqual(cv.annual_teaching_hours({'2022-2023': {'contact': [None], 'eqtd': [20]}})[1], '20 EqTD')
+        self.assertEqual(cv.annual_teaching_hours({'2022-2023': {'contact': [10], 'eqtd': [15]}, '2023-2024': {'contact': [None], 'eqtd': [None]}})[1], '10*')
+        with self.assertRaisesRegex(ValueError, 'Teaching hours'):
+            cv.teaching_hours({'hours': {'CM': -1, 'TD': 0, 'TP': 0}}, 1.5)
 
     def test_shared_full_cv_sources_update_without_duplicate_content(self):
         with tempfile.TemporaryDirectory() as temp:

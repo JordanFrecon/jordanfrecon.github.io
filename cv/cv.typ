@@ -56,28 +56,55 @@
   }
   #actions(entry.links)
 ]
-#let teaching-table(group) = {
+#let material-icon = image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M9 2h5v5M14 2 7 9M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3' fill='none' stroke='#315E51' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>"), width: 2.2mm, height: 2.2mm, alt: "Course materials")
+#let material-links(urls) = {
+  for url in urls { h(2pt); link(url, box(baseline: 15%, material-icon)) }
+}
+#let teaching-table(groups) = {
   let heading(label) = text(size: 8.5pt, weight: "semibold", fill: muted, label)
-  table(
-    columns: (1fr, 26mm, 38mm), column-gutter: 4mm,
-    stroke: none, inset: (x: 0pt, top: 4pt, bottom: 7pt), align: (left, left, right),
-    table.header(repeat: true,
-      table.cell(colspan: 3)[#text(size: 9pt, weight: "semibold", group.title)],
-      ..if group.note != "" { (table.cell(colspan: 3)[#text(size: 8.5pt, fill: muted, group.note)],) } else { () },
-      heading(if group.part == "Project and internship supervision" { "Activity" } else { "Course" }), heading("Level"), heading("Years"),
-    ),
-    ..group.rows.map(entry => (
-      table.cell(breakable: false)[
-        #metadata("Teaching") <cv-entry>
-        #let name = text(size: 9.25pt, entry.title)
-        #if entry.url != "" { link(entry.url, name) } else { name }
-        #if entry.links.len() > 0 { actions(entry.links) }
+  let cells = ()
+  for group in groups {
+    cells.push(table.header(level: 2, repeat: true,
+      table.cell(colspan: 4, inset: (top: 5pt, bottom: 3pt, x: 0pt))[
+        #text(size: 9pt, weight: "semibold", group.title)
       ],
-      table.cell(breakable: false)[#text(size: 8.75pt, fill: muted, entry.level.replace("BSc ", "BSc\u{a0}").replace("MSc ", "MSc\u{a0}"))],
-      table.cell(breakable: false)[#text(size: 8.75pt, fill: accent, entry.period)],
-    )).flatten(),
+    ))
+    for entry in group.rows {
+      cells += (
+        table.cell(breakable: false)[
+          #metadata("Teaching") <cv-entry>
+          #text(size: 9.25pt)[#entry.title#material-links(entry.material_urls)]
+        ],
+        table.cell(breakable: false)[#text(size: 8.5pt, fill: muted, entry.level.replace("BSc ", "BSc\u{a0}").replace("MSc ", "MSc\u{a0}"))],
+        table.cell(breakable: false)[#text(size: 8.5pt, fill: muted, entry.hours)],
+        table.cell(breakable: false)[#text(size: 8.5pt, fill: accent, entry.period)],
+      )
+    }
+  }
+  table(
+    columns: (1fr, 21mm, 18mm, 34mm), column-gutter: 3mm,
+    stroke: none, inset: (x: 0pt, top: 2.5pt, bottom: 4pt), align: (left, left, right, right),
+    table.header(level: 1, repeat: true, heading("Course"), heading("Level"), heading("h/year"), heading("Period")),
+    ..cells,
   )
 }
+#let teaching-line(entry, emphasize: false) = block(breakable: false, above: 0pt, below: 6pt)[
+  #metadata("Teaching") <cv-entry>
+  #grid(columns: (1fr, 34mm), column-gutter: 3mm,
+    text(size: 9pt, weight: if emphasize { "semibold" } else { "regular" })[#entry.title#if entry.at("level", default: "") != "" { [ #text(size: 8.5pt, fill: muted, "(" + entry.level + ")")] }],
+    align(right, text(size: 8.5pt, fill: accent, entry.period)),
+  )
+]
+#let earlier-teaching(entry) = block(breakable: false, above: 0pt, below: 7pt)[
+  #metadata("Teaching") <cv-entry>
+  #grid(columns: (1fr, auto), column-gutter: 4mm,
+    text(size: 9.25pt, weight: "semibold", entry.title),
+    text(size: 8.5pt, fill: accent, entry.period),
+  )
+  #block(above: 3pt, below: 0pt)[
+    #text(size: 8.75pt, fill: muted, entry.lines.join(" ").replace("BSc ", "BSc\u{a0}").replace("MSc ", "MSc\u{a0}"))
+  ]
+]
 
 #grid(columns: (1fr, 36mm), column-gutter: 5mm, align: top,
   [
@@ -199,12 +226,32 @@
   } else if cv-section.kind == "teaching" {
     for part in cv-section.parts {
       block(sticky: true, above: 10pt, below: 8pt)[#text(size: 10pt, weight: "semibold", fill: accent, part)]
-      for group in cv-section.groups.filter(group => group.part == part) {
-        if group.format == "table" {
-          teaching-table(group)
-        } else {
-          block(sticky: true, above: 7pt, below: 7pt)[#text(size: 9pt, weight: "semibold", fill: muted, group.title)]
-          for entry in group.rows { row(entry, cv-section.title) }
+      let groups = cv-section.groups.filter(group => group.part == part)
+      if part == "Courses taught" {
+        block(sticky: true, above: 0pt, below: 5pt)[
+          #text(size: 8pt, fill: muted)[
+            Contact h/year; EqTD labelled separately. Ranges include provisional years.
+            #if groups.any(group => group.rows.any(entry => entry.hours.contains("*"))) { [ \* Incomplete records.] }
+            #box(baseline: 15%, material-icon) Course materials.
+          ]
+        ]
+        if groups.len() > 0 { teaching-table(groups) }
+      } else {
+        let institution = none
+        for group in groups {
+          if group.format == "responsibilities" {
+            if institution != group.institution {
+              institution = group.institution
+              block(sticky: true, above: 5pt, below: 5pt)[#text(size: 9pt, weight: "semibold", institution)]
+            }
+            block(sticky: true, above: 5pt, below: 5pt)[#text(size: 8.75pt, fill: muted, group.title)]
+            for entry in group.rows { teaching-line(entry, emphasize: true) }
+          } else if group.format == "supervision" {
+            if group.title != "" { block(sticky: true, above: 5pt, below: 6pt)[#text(size: 9pt, weight: "semibold", group.title)] }
+            for entry in group.rows { teaching-line(entry) }
+          } else {
+            for entry in group.rows { earlier-teaching(entry) }
+          }
         }
       }
       if part == "Courses taught" and cv-section.additional_materials.len() > 0 {
@@ -214,7 +261,8 @@
             Additional authored materials (teaching period not documented):
             #for (index, material) in cv-section.additional_materials.enumerate() {
               if index > 0 { [; ] }
-              if material.url != "" { link(material.url, material.title) } else { material.title }
+              material.title
+              if material.url != "" { material-links((material.url,)) }
               if material.level != "" { [ (#material.level)] }
             }
           ]

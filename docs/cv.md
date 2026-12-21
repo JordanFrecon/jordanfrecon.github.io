@@ -107,16 +107,18 @@ links when documented; unavailable/unverified identifiers are omitted.
 
 ## Teaching, talks and service
 
-Teaching has four parts: Teaching responsibilities; Courses taught; Project and
+Teaching has four parts: Teaching coordination; Courses taught; Project and
 internship supervision; Earlier teaching experience. Responsibilities are grouped
 by course/block coordination versus programme responsibilities. The role is printed
 once as a subgroup heading. Known label changes are joined through the shared
 `responsibility_aliases` mapping; cleaning a printed label does not merge unrelated
 roles. The original FM37 and numbered tracker labels remain unchanged in source.
 
-Course/activity tables have borderless Course (or Activity), Level and Years
-columns. Names are clickable when materials exist, while entries without materials
-remain plain text. There is no separate materials action row. Matching uses the
+Courses use one borderless table with Course, Level, h/year and Period columns.
+Institution bands are part of that table; the column headings appear once and
+repeat only on continuation pages. Small clickable external-link icons follow
+course titles when materials exist; a single legend explains them. Names remain
+plain text and there is no separate materials action row. Matching uses the
 authored course title and optional `teaching_titles` aliases referencing original
 tracker titles; changing an English translation does not break these associations.
 Different courses remain separate even when they link to the same materials.
@@ -128,8 +130,8 @@ Shared `programmes` labels document programme/year equivalences and readable
 pathways. Levels come from explicit record levels, those programme definitions,
 legacy L1–L3/M1–M2 labels, or a matched course at the same institution. Unknown
 levels remain blank; the Physics Agrégation preparation entry currently has no
-documented level. Programme descriptions appear once per institution under Courses
-taught, without repeating FISE/FISA codes in every row.
+documented level. Programme codes remain in the source metadata; their descriptions
+and institutional names are not repeated for each course in the CV.
 
 An optional `activity` field on a tracker record or its existing translation entry
 classifies `course`, `project`, `internship` or `work_study`; untagged tracker courses
@@ -138,11 +140,23 @@ coordination responsibilities. The tracker takes precedence for academic years i
 covers, with legacy records supplying earlier teaching. Consecutive academic years
 are compressed; gaps stay explicit. Every included course/duty record retains an
 internal source reference so validation can detect omissions or double counting.
-Hours, load reductions, balances and personal leave details are not printed.
+Contact h/year is calculated from recorded CM + TD + TP, independently of EqTD
+credits (the tracker declares the CM conversion coefficient). The range of observed
+annual contact totals is shown when they vary; current/future academic years are
+provisional. EqTD-only observations are explicitly labelled rather than substituted
+for contact hours. Missing values are omitted; an asterisk marks incomplete annual
+coverage. Unqualified legacy hours and nominal course-material durations are not
+treated as annual contact hours. Load reductions, balances and leave are not printed.
 
-Teaching tables use repeatable headers and unbreakable cells, so a table can flow
-across pages without splitting a row. Institution and column headings repeat with
-the table. No forced page breaks or fixed page-count target are introduced.
+The algorithms and C/programming records coexist in different semesters from
+2024–2025 onward, so they remain distinct courses despite sharing materials.
+Project/internship supervision uses shorter single-line entries; its administrative
+credits are not presented as contact teaching time. Earlier teaching is summarized
+by institution with a compact course/level list and the documented overall period.
+
+Teaching tables use repeatable headers at column and institution levels and
+unbreakable cells, keeping institution headings with their first row and preserving
+intact rows across pages. No forced page breaks or page-count target are introduced.
 
 Invited talks combine the same sources and date-precision rules as Activities.
 Upcoming/future lectures remain excluded (including SampTA). Available slide and
@@ -173,7 +187,9 @@ The existing `.github/workflows/jekyll.yml` builds the PDF before Jekyll on push
 to master/main, pull requests and `workflow_dispatch`. Only a successful production
 build on the default branch deploys. The PDF and website use the same revision and
 Pages artifact. There are no generated-file commits or second deployment workflow.
-About links to `/assets/cv/Jordan_Patracone_CV.pdf` through `relative_url`.
+About links to `/assets/cv/Jordan_Patracone_CV.pdf` through `relative_url`, using an
+outlined download button with an inline document/download icon. Its colours follow
+both site palettes and light/dark modes; the original download filename is retained.
 GitHub Pages must use **GitHub Actions** as its source.
 
 The CV sources, scripts, fonts and dependencies are excluded from public output.
@@ -197,7 +213,7 @@ authors and venues. PDF checks also ensure intact entries, non-orphaned headings
 continuation headings, A4 pages and name/page footers. Use Poppler’s `pdftoppm` to
 render and visually inspect every page after layout changes.
 
-The refined eight-page PDF passes all fifteen data tests and PDF checks. Teaching
+The refined seven-page PDF passes all sixteen data tests and PDF checks. Teaching
 tests cover complete source coverage, known aliases, distinct subjects sharing
 materials, missing levels, future additions, academic-year gaps and unmatched
 authored materials. A multi-page table stress check verifies repeated headers and

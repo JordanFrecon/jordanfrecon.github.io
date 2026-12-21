@@ -170,3 +170,30 @@
     .timeline-logo { flex: 0 1 7.5rem; }
   }
 }
+.about-cv-download { margin: 1.25rem 0 1.75rem; }
+.about-cv-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  max-width: 100%;
+  padding: .65rem 1rem;
+  border: 1px solid var(--site-accent);
+  border-radius: .4rem;
+  color: var(--site-accent);
+  background: transparent;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none !important;
+  transition: background-color .15s ease, color .15s ease;
+  &:hover {
+    background: var(--site-accent-fill);
+    border-color: var(--site-accent-fill);
+    color: var(--site-on-accent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+  .about-cv-format { font-weight: 400; }
+  .about-cv-icon { width: 1.15em; height: 1.15em; flex-shrink: 0; }
+}

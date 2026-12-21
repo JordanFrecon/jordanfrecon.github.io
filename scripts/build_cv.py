@@ -8,6 +8,7 @@ from datetime import date
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -377,20 +378,65 @@ def teaching_level(value):
     return ''
 
 
+def teaching_hours(course, cm_coefficient=None):
+    """Keep contact hours and EqTD credit separate; missing components are unknown."""
+    def number(value):
+        if value is None:
+            return None
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+            raise ValueError('Teaching hours must be finite non-negative numbers')
+        return float(value)
+    raw = course.get('hours')
+    contact, eqtd = None, number(course.get('eqTD'))
+    if isinstance(raw, dict):
+        values = [number(raw.get(kind)) for kind in ['CM', 'TD', 'TP']]
+        if all(value is not None for value in values):
+            contact = sum(values)
+            if cm_coefficient is not None and eqtd is None:
+                eqtd = number(cm_coefficient) * values[0] + values[1] + values[2]
+    elif course.get('hours_unit') == 'contact':
+        contact = number(raw)
+    elif course.get('hours_unit') == 'eqtd':
+        eqtd = number(raw)
+    return contact, eqtd
+
+
+def annual_teaching_hours(years):
+    annual = []
+    for year, values in sorted(years.items()):
+        totals = {'year': year}
+        for kind in ['contact', 'eqtd']:
+            totals[kind] = sum(values[kind]) if all(value is not None for value in values[kind]) else None
+        annual.append(totals)
+    for kind in ['contact', 'eqtd']:
+        known = [row[kind] for row in annual if row[kind] is not None]
+        if known:
+            low, high = min(known), max(known)
+            label = f'{low:g}' if low == high else f'{low:g}-{high:g}'
+            if kind == 'eqtd':
+                label += ' EqTD'
+            if len(known) < len(annual):
+                label += '*'
+            return annual, label
+    return annual, ''
+
+
 def teaching_data(root, base, institution, university=''):
     tracker = load_yaml(root / '_data/teaching_load.yml')
     translations = load_yaml(root / '_data/teaching_load_translations.yml')
     programmes = translations.get('programmes', {})
     experience, duties, covered = {}, {}, set()
     level_order = {'BSc 1': 0, 'BSc 2': 1, 'BSc 3': 2, 'MSc 1': 3, 'MSc 2': 4}
-    def add_course(host, name, source_title, year, program, activity, source_id, origin, level=''):
+    def add_course(host, name, source_title, year, program, activity, source_id, origin, level='', hours=(None, None)):
         if activity not in {'course', 'project', 'internship', 'work_study'}:
             raise ValueError(f'Unsupported teaching activity: {source_title} / {activity}')
         record = experience.setdefault((host, name, activity, origin), {
-            'years': set(), 'programs': set(), 'source_titles': set(), 'levels': set(), 'sources': []})
+            'years': set(), 'programs': set(), 'source_titles': set(), 'levels': set(), 'sources': [], 'hours': {}})
         record['years'].add(year)
         record['source_titles'].add(source_title)
         record['sources'].append(source_id)
+        annual = record['hours'].setdefault(year, {'contact': [], 'eqtd': []})
+        annual['contact'].append(hours[0]); annual['eqtd'].append(hours[1])
         if program:
             record['programs'].add(program)
         known_level = teaching_level(level) or teaching_level(programmes.get(program, {}).get('level'))
@@ -408,7 +454,7 @@ def teaching_data(root, base, institution, university=''):
                 host = university + ' · ' + host
             activity = course.get('activity') or labels.get('activity') or 'course'
             add_course(host, name, course['title'], academic_year, course.get('program', ''), activity,
-                       f'tracker:{academic_year}:{index}', 'tracker', course.get('level'))
+                       f'tracker:{academic_year}:{index}', 'tracker', course.get('level'), teaching_hours(course, tracker.get('cm_coefficient')))
         for index, duty in enumerate(year.get('institutional_duties', [])):
             raw_context = duty.get('comments', '')
             canonical = translations.get('responsibility_aliases', {}).get(raw_context, raw_context)
@@ -436,7 +482,7 @@ def teaching_data(root, base, institution, university=''):
         host = translations.get('institutions', {}).get(course['institution'], course['institution'])
         add_course(host, name, course['title'], course['year'], course.get('program', ''),
                    course.get('activity') or labels.get('activity') or 'course',
-                   f'legacy:{course.get("id", index)}', 'legacy', level)
+                   f'legacy:{course.get("id", index)}', 'legacy', level, teaching_hours(course))
     def normalized_title(value):
         return re.sub(r'[^\w]', '', value.casefold())
     materials = []
@@ -458,7 +504,7 @@ def teaching_data(root, base, institution, university=''):
                     row = cv_row(host + ':' + function + ':' + identity, record['label'] or role, academic_period(record['years']))
                     row['sources'] = record['sources']
                     rows.append(row)
-            groups.append({'part': 'Teaching responsibilities', 'title': role + (' · ' + host if host else ''),
+            groups.append({'part': 'Teaching coordination', 'title': role, 'institution': host,
                            'format': 'responsibilities', 'rows': rows, 'note': ''})
     for part in ['Courses taught', 'Project and internship supervision', 'Earlier teaching experience']:
         selected = {key: record for key, record in experience.items()
@@ -486,13 +532,21 @@ def teaching_data(root, base, institution, university=''):
                         pathways.add(pathway)
                 row = cv_row(host + ':' + name + ':' + origin, name, academic_period(record['years']),
                              url=links[0]['url'] if links else '', links=links[1:])
+                annual_hours, hours_label = annual_teaching_hours(record['hours'])
                 row.update(level=', '.join(sorted(levels, key=level_order.get)), sources=record['sources'],
-                           activity=activity, programs=sorted(record['programs']), material_urls=[link['url'] for link in links])
+                           activity=activity, programs=sorted(record['programs']), material_urls=[link['url'] for link in links],
+                           annual_hours=annual_hours, hours=hours_label, academic_years=sorted(record['years']))
                 rows.append(row)
-            note = '; '.join(sorted(pathways)) + '.' if pathways and part == 'Courses taught' else ''
-            groups.append({'part': part, 'title': host, 'format': 'table', 'rows': rows, 'note': note})
+            if part == 'Earlier teaching experience':
+                subjects = [row['title'] + (' (' + row['level'] + ')' if row['level'] else '') for row in rows]
+                summary = cv_row('earlier:' + host, host, academic_period([year for row in rows for year in row['academic_years']]), ['; '.join(subjects)])
+                summary['sources'] = [source for row in rows for source in row['sources']]
+                summary['course_details'] = rows
+                groups.append({'part': part, 'title': '', 'format': 'earlier', 'rows': [summary], 'note': ''})
+            else:
+                groups.append({'part': part, 'title': host, 'format': 'table' if part == 'Courses taught' else 'supervision', 'rows': rows, 'note': ''})
     additional = [{key: value for key, value in m.items() if key != 'keys'} for m in materials if m['id'] not in linked_materials]
-    parts = ['Teaching responsibilities', 'Courses taught', 'Project and internship supervision', 'Earlier teaching experience']
+    parts = ['Teaching coordination', 'Courses taught', 'Project and internship supervision', 'Earlier teaching experience']
     return {'title': 'Teaching', 'kind': 'teaching', 'groups': groups,
             'parts': [part for part in parts if any(g['part'] == part for g in groups) or (part == 'Courses taught' and additional)],
             'additional_materials': additional}

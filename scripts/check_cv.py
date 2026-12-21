@@ -77,7 +77,10 @@ def check(site_dir=None, baseurl=''):
                     assert normalized(group['title']) in text, f"Subsection missing: {group['title']}"
                 for row in group['rows']:
                     links = row['links'] + ([{'label': 'Entry', 'url': row['url']}] if row['url'] else [])
-                    records.append((row['id'], row['title'], [row['period'], row.get('level', '')] + row['lines'], links))
+                    parts = [row['period'], row.get('level', '')] + row['lines']
+                    if section['kind'] == 'teaching' and group['part'] == 'Courses taught':
+                        parts.append(row['hours'])
+                    records.append((row['id'], row['title'], parts, links))
             if section['kind'] == 'teaching':
                 for part in section['parts']:
                     assert normalized(part) in text, f'Teaching part missing: {part}'
@@ -86,7 +89,7 @@ def check(site_dir=None, baseurl=''):
                     if material['url']:
                         assert material['url'] in urls, 'Authored materials link missing'
                         link_targets.append((material['id'], material['url']))
-                teaching_text = text[text.find('Teaching responsibilities'):]
+                teaching_text = text[text.find('Teaching coordination'):]
                 assert 'FM37' not in teaching_text and '(1)' not in teaching_text, 'Internal responsibility codes were printed'
                 assert 'Course materials (' not in teaching_text, 'Redundant material action rows were printed'
         for id, title, parts, links in records:
@@ -127,6 +130,7 @@ def check(site_dir=None, baseurl=''):
         links.feed((site_dir / 'about/index.html').read_text(encoding='utf-8'))
         expected = baseurl.rstrip('/') + relative
         assert any(a.get('href') == expected and 'download' in a for a in links.anchors), 'About download link is missing or has the wrong base URL'
+        assert any(a.get('href') == expected and 'about-cv-button' in a.get('class', '') for a in links.anchors), 'Boxed About CV link missing'
         catalogue = Links()
         catalogue.feed((site_dir / 'publications/index.html').read_text(encoding='utf-8'))
         expected_papers = [baseurl.rstrip('/') + '/publications/' + re.sub(r'[^a-z0-9]+', '-', p['id'].lower()).strip('-') for p in data['publications']]
