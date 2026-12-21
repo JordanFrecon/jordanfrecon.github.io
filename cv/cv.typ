@@ -89,3 +89,48 @@
     }
   }
 }
+
+#if cv.publications.len() > 0 {
+  pagebreak(weak: true)
+  section("Publications")
+  block(sticky: true, above: 0pt, below: 10pt)[
+    #text(size: 8pt, fill: muted)[Underlined names indicate students or postdocs I have supervised or co-supervised.]
+  ]
+  let year = none
+  for (index, paper) in cv.publications.enumerate() {
+    if year != paper.year {
+      year = paper.year
+      block(sticky: true, above: 8pt, below: 7pt)[
+        #text(size: 10pt, weight: "semibold", fill: accent, str(year))
+      ]
+    }
+    block(breakable: false, above: 0pt, below: 11pt)[
+      #grid(columns: (6mm, 1fr), column-gutter: 2mm,
+        text(size: 8pt, fill: muted, "[" + str(index + 1) + "]"),
+        [
+          #let title = text(size: 9pt, weight: "semibold", fill: ink, paper.title)
+          #if paper.url != "" { link(paper.url, title) } else { title }
+          #block(above: 3pt, below: 0pt)[
+            #text(size: 8.5pt)[
+              #for (author_index, author) in paper.authors.enumerate() {
+                if author_index > 0 { [, ] }
+                let name = text(fill: ink, author.name)
+                if author.self { strong(name) } else if author.supervised { underline(name) } else { name }
+              }
+            ]
+          ]
+          #block(above: 3pt, below: 0pt)[
+            #text(size: 8pt, fill: muted)[
+              #paper.venue
+              #if paper.type == "workshop" and not lower(paper.venue).contains("workshop") { [ · Workshop] }
+              #if paper.rank != "" {
+                [ · ]
+                link(paper.rank_url, text(weight: if paper.tier < 2 { "semibold" } else { "regular" }, "Rank " + paper.rank))
+              }
+            ]
+          ]
+        ],
+      )
+    ]
+  }
+}

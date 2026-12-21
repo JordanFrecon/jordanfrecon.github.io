@@ -15,9 +15,10 @@ SPEC.loader.exec_module(cv)
 class CVDataTest(unittest.TestCase):
     def fixture(self, path):
         (path / '_data').mkdir()
-        for name in ['_config.yml', 'CNAME', '_data/profile.yml', '_data/timeline.yml']:
+        for name in ['_config.yml', 'CNAME', '_data/profile.yml', '_data/timeline.yml', '_data/venues.yml', '_data/students.yml', '_data/publication_sources.yml']:
             (path / name).write_bytes((cv.ROOT / name).read_bytes())
         shutil.copytree(cv.ROOT / '_grants', path / '_grants')
+        shutil.copytree(cv.ROOT / '_publications', path / '_publications')
 
     def test_all_documented_appointments_are_in_reverse_order(self):
         data, path = cv.build_data()
@@ -106,7 +107,48 @@ class CVDataTest(unittest.TestCase):
             path.write_text('---\ntitle: New award\nrole: PI\nstart: 2030\nend: 2020\n---\n')
             with self.assertRaisesRegex(ValueError, 'grant ending year'): cv.build_data(root)
             path.write_text('No front matter')
-            with self.assertRaisesRegex(ValueError, 'grant front matter'): cv.build_data(root)
+            with self.assertRaisesRegex(ValueError, 'grants front matter'): cv.build_data(root)
+
+    def test_publications_use_website_order_and_author_metadata(self):
+        data, _ = cv.build_data()
+        papers = data['publications']
+        self.assertEqual({p['id'] for p in papers}, {p.stem for p in (cv.ROOT / '_publications').glob('*.md')})
+        self.assertEqual([(-p['year'], p['tier']) for p in papers], sorted((-p['year'], p['tier']) for p in papers))
+        hybrid = next(p for p in papers if p['id'] == '2026_Mezidi_AR_p-icml_hybridprox')
+        self.assertEqual(hybrid['rank'], 'A*')
+        self.assertEqual([a['name'] for a in hybrid['authors']], ['A.-R. Mezidi', 'J. Patracone', 'A. Habrard'])
+        self.assertTrue(hybrid['authors'][0]['supervised'])
+        self.assertTrue(hybrid['authors'][1]['self'])
+        self.assertFalse(hybrid['authors'][2]['supervised'])
+        self.assertEqual(hybrid['url'], 'https://hal.science/hal-05647774')
+        old = next(p for p in papers if p['id'] == '2022_Frecon_J_p-icml_bnn')
+        self.assertEqual(old['authors'][0]['name'], 'J. Frecon')
+        self.assertTrue(old['authors'][0]['self'])
+        self.assertTrue(old['url'].endswith('/download/2022_Frecon_J_p-icml_bnn.pdf'))
+        self.assertNotIn('grants', hybrid)
+
+    def test_publication_edits_types_and_unknown_supervision_are_respected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            path = root / '_publications/2030_example.md'
+            item = {'title': 'New paper', 'authors': 'B. Gao and J. Frécon', 'supervised_authors': ['ben-gao'],
+                    'publication': 'icml', 'type': 'workshop', 'year': 2030, 'arxiv': 'https://arxiv.org/abs/example'}
+            def save(): path.write_text('---\n' + yaml.safe_dump(item, allow_unicode=True) + '---\nExcluded abstract')
+            save()
+            data, _ = cv.build_data(root)
+            paper = data['publications'][0]
+            self.assertEqual(paper['title'], 'New paper')
+            self.assertEqual(paper['rank'], '')
+            self.assertEqual(paper['tier'], 3)
+            self.assertTrue(paper['authors'][1]['self'])
+            self.assertEqual(paper['url'], item['arxiv'])
+            self.assertNotIn('Excluded abstract', str(paper))
+            config = cv.load_yaml(root / '_config.yml')
+            config['baseurl'] = '/academic'
+            (root / '_config.yml').write_text(yaml.safe_dump(config))
+            self.assertTrue(cv.website_url(root, config).endswith('/academic'))
+            item['supervised_authors'] = ['unknown-student']; save()
+            with self.assertRaisesRegex(ValueError, 'Unknown supervised author'): cv.build_data(root)
 
 
 if __name__ == '__main__':

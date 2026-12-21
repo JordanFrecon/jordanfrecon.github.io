@@ -7,8 +7,9 @@ from pathlib import Path
 import re
 import subprocess
 import unicodedata
+from urllib.parse import unquote
 
-from build_cv import ROOT, build_data, load_yaml
+from build_cv import ROOT, build_data, load_yaml, website_url
 
 
 def normalized(text):
@@ -69,9 +70,33 @@ def check(site_dir=None, baseurl=''):
                 dates += ' - ' + str(grant['to'])
             assert dates in record, f"Missing grant dates: {grant['id']}"
             cursor = next_entry
+    if data['publications']:
+        cursor = text.find('Publications')
+        assert cursor >= 0, 'Publications section missing'
+        for index, paper in enumerate(data['publications']):
+            cursor = text.find(normalized(paper['title']), cursor)
+            assert cursor >= 0, f"Missing or incorrectly ordered publication: {paper['id']}"
+            next_entry = cursor + len(normalized(paper['title']))
+            following = data['publications'][index + 1:index + 2]
+            stop = text.find(normalized(following[0]['title']), next_entry) if following else len(text)
+            assert stop >= 0, 'Following publication is missing'
+            record = text[cursor:stop]
+            authors = ', '.join(a['name'] for a in paper['authors'])
+            assert normalized(authors) in record, f"Missing or reordered authors: {paper['id']}"
+            assert normalized(paper['venue']) in record, f"Missing publication venue: {paper['id']}"
+            if paper['rank']:
+                assert 'Rank ' + paper['rank'] in record, f"Missing publication rank: {paper['id']}"
+            # The year heading precedes the title and is shared by the year's entries.
+            assert str(paper['year']) in text[:cursor], f"Missing publication year: {paper['id']}"
+            cursor = next_entry
     urls = subprocess.check_output(['pdfinfo', '-url', str(pdf)], text=True)
     for contact in data['contacts']:
         assert contact['url'] in urls, f"Contact link missing: {contact['label']}"
+    for paper in data['publications']:
+        if paper['url']:
+            assert paper['url'] in urls, f"Publication link missing: {paper['id']}"
+        if paper['rank_url']:
+            assert paper['rank_url'] in urls, f"Publication ranking link missing: {paper['id']}"
     info = subprocess.check_output(['pdfinfo', str(pdf)], text=True)
     assert 'A4' in info, 'CV must use A4 pages'
     if site_dir:
@@ -83,10 +108,21 @@ def check(site_dir=None, baseurl=''):
         links.feed((site_dir / 'about/index.html').read_text(encoding='utf-8'))
         expected = baseurl.rstrip('/') + relative
         assert any(a.get('href') == expected and 'download' in a for a in links.anchors), 'About download link is missing or has the wrong base URL'
+        catalogue = Links()
+        catalogue.feed((site_dir / 'publications/index.html').read_text(encoding='utf-8'))
+        expected_papers = [baseurl.rstrip('/') + '/publications/' + re.sub(r'[^a-z0-9]+', '-', p['id'].lower()).strip('-') for p in data['publications']]
+        expected_set = set(expected_papers)
+        actual_papers = [a.get('href') for a in catalogue.anchors if a.get('href') in expected_set]
+        assert actual_papers == expected_papers, 'CV publication order differs from website catalogue'
+        base = website_url(ROOT, load_yaml(ROOT / '_config.yml'))
+        for paper in data['publications']:
+            if base and paper['url'].startswith(base.rstrip('/') + '/'):
+                path = site_dir / unquote(paper['url'][len(base.rstrip('/')):].lstrip('/'))
+                assert path.is_file() or path.with_suffix('.html').is_file() or (path / 'index.html').is_file(), f"Publication link target not published: {paper['id']}"
         assert not (site_dir / 'cv/cv.typ').exists(), 'Typst sources should not be published'
         for dependency in ['vendor', 'Gemfile', 'Gemfile.lock']:
             assert not (site_dir / dependency).exists(), f'Build dependencies were published: {dependency}'
-    print(f"CV verified: {len(data['entries'])} career entries, {len(data['grants'])} grants, A4, selectable text and working contact links" + ('; deployed PDF and About link match' if site_dir else ''))
+    print(f"CV verified: {len(data['entries'])} career entries, {len(data['grants'])} grants, {len(data['publications'])} publications, A4, selectable text and clickable links" + ('; deployed PDF and About link match' if site_dir else ''))
 
 
 if __name__ == '__main__':

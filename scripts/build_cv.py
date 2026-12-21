@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tarfile
 import urllib.request
+from urllib.parse import quote
 
 try:
     import yaml
@@ -57,25 +58,30 @@ def website_url(root, config):
     if config.get('url'):
         return config['url'].rstrip('/') + config.get('baseurl', '')
     cname = root / 'CNAME'
-    return 'https://' + cname.read_text().strip() if cname.exists() else None
+    return 'https://' + cname.read_text().strip() + config.get('baseurl', '') if cname.exists() else None
 
 
-def grant_data(root):
-    """Read the same front matter as Jekyll, without importing Markdown bodies."""
-    collection = root / '_grants'
+def collection_records(root, name):
+    """Read Jekyll front matter without importing Markdown bodies."""
+    collection = root / ('_' + name)
     if not collection.is_dir():
-        raise ValueError('Shared grants collection is missing: _grants')
-    grants = []
-    roles = {'PI': 0, 'Co-PI': 1, 'Partner': 2}
+        raise ValueError(f'Shared {name} collection is missing: _{name}')
     for path in sorted(collection.iterdir()):
         if path.suffix not in {'.md', '.markdown'}:
             continue
         match = re.match(r'\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|$)', path.read_text(encoding='utf-8'), re.S)
         if not match:
-            raise ValueError(f'Missing grant front matter: {path.name}')
+            raise ValueError(f'Missing {name} front matter: {path.name}')
         item = yaml.safe_load(match.group(1))
         if not isinstance(item, dict) or not isinstance(item.get('title'), str) or not item['title'].strip():
-            raise ValueError(f'Missing grant title: {path.name}')
+            raise ValueError(f'Missing {name} title: {path.name}')
+        yield path, item
+
+
+def grant_data(root):
+    grants = []
+    roles = {'PI': 0, 'Co-PI': 1, 'Partner': 2}
+    for path, item in collection_records(root, 'grants'):
         if item.get('role') not in roles:
             raise ValueError(f'Unsupported grant role: {path.name}')
         start, end = item.get('start'), item.get('end')
@@ -92,6 +98,71 @@ def grant_data(root):
             'amount': str(item['amount']) if item.get('amount') is not None else '',
         })
     return sorted(grants, key=lambda g: (roles[g['role']], -g['from'], g['title'].casefold(), g['id']))
+
+
+def publication_data(root, config):
+    venues = load_yaml(root / '_data/venues.yml')
+    students = load_yaml(root / '_data/students.yml')
+    source_path = root / '_data/publication_sources.yml'
+    sources = (load_yaml(source_path) or {}) if source_path.exists() else {}
+    aliases = {}
+    for student in students:
+        aliases.setdefault(student['id'], set()).update([student['name']] + student.get('author_names', []))
+    base = website_url(root, config)
+    papers = []
+    for path, item in collection_records(root, 'publications'):
+        year = item.get('year')
+        if not isinstance(year, int) or isinstance(year, bool):
+            raise ValueError(f'Invalid publication year: {path.name}')
+        if not isinstance(item.get('authors'), str) or not item['authors'].strip():
+            raise ValueError(f'Missing publication authors: {path.name}')
+        venue_key = str(item.get('publication') or '').strip().lower()
+        venue = venues.get(venue_key, {})
+        kind = item.get('type') or venue.get('type') or 'unpublished'
+        venue_name = venue.get('name') or item.get('publication') or 'Forthcoming'
+        if venue.get('acronym'):
+            venue_name += ' (' + venue['acronym'] + ')'
+        ranking = venue.get('ranking') or {}
+        valid_rank = bool(ranking.get('rank') and ranking.get('url') and kind == venue.get('type'))
+        rank = ranking['rank'] if valid_rank else ''
+        # Match the website's year/ranking order; workshop overrides cannot inherit a parent rank.
+        tier = 3
+        if kind == 'preprint':
+            tier = 2
+        elif valid_rank:
+            if kind == 'conference' and ranking.get('system') in {'CORE', 'ICORE'}:
+                tier = {'A*': 0, 'A': 1}.get(rank, 3)
+            elif kind == 'journal':
+                tier = {'Q1': 0, 'Q2': 1}.get(rank, 3)
+        supervised = item.get('supervised_authors') or []
+        if not isinstance(supervised, list) or any(id not in aliases for id in supervised):
+            raise ValueError(f'Unknown supervised author in {path.name}')
+        author_names = [name.strip() for name in re.split(r',\s*(?:and\s+)?|\s+and\s+', item['authors']) if name.strip()]
+        authors = [{'name': name,
+                    'self': name in {'J. Patracone', 'J. Frecon', 'J. Frécon', 'Jordan Patracone', 'Jordan Frecon', 'Jordan Frécon'},
+                    'supervised': any(name in aliases[id] for id in supervised)} for name in author_names]
+        for id in supervised:
+            if not any(name in aliases[id] for name in author_names):
+                raise ValueError(f'Supervised author {id} does not match the author list: {path.name}')
+        source = sources.get(path.stem, {})
+        doi = item.get('doi') or source.get('doi')
+        url = ''
+        if (root / 'download' / (path.stem + '.pdf')).is_file() and item.get('nopdf') is not True and base:
+            url = base.rstrip('/') + '/download/' + quote(path.stem) + '.pdf'
+        url = url or item.get('pdf_url') or item.get('hal') or item.get('arxiv') or source.get('hal')
+        url = url or ('https://doi.org/' + re.sub(r'^https?://(?:dx\.)?doi.org/', '', doi) if doi else '')
+        url = url or source.get('official_url') or ''
+        if not url and base:
+            slug = re.sub(r'[^a-z0-9]+', '-', path.stem.lower()).strip('-')
+            route = item.get('permalink') or config['collections']['publications']['permalink']
+            route = route.replace(':collection', 'publications').replace(':name', slug)
+            url = base.rstrip('/') + '/' + route.lstrip('/')
+        papers.append({'id': path.stem, 'title': item['title'], 'year': year, 'type': kind,
+                       'venue': venue_name, 'rank': rank, 'rank_url': ranking.get('url', '') if valid_rank else '',
+                       'tier': tier, 'authors': authors, 'url': url})
+    # Liquid's year sort followed by reverse also reverses filename ties.
+    papers.sort(key=lambda paper: paper['id'], reverse=True)
+    return sorted(papers, key=lambda paper: (-paper['year'], paper['tier']))
 
 
 def build_data(root=ROOT):
@@ -166,7 +237,7 @@ def build_data(root=ROOT):
         raise ValueError('cv_pdf must be a PDF path within the website')
     return {'name': name, 'professional_title': title, 'affiliations': affiliations,
             'contacts': contacts, 'entries': entries, 'logos': logos,
-            'grants': grant_data(root)}, output
+            'grants': grant_data(root), 'publications': publication_data(root, config)}, output
 
 
 def write_if_changed(path, data):

@@ -1,6 +1,6 @@
 # Automatic CV
 
-The CV contains the header, **Academic appointments & education**, and **Research funding and leadership**. Typst generates an English A4 PDF, including the 2021 IIT external-collaborator appointment documented in the About biography. The six visible website timeline entries keep their existing content and logos.
+The CV contains the header, **Academic appointments & education**, **Research funding and leadership**, and **Publications**. Typst generates an English A4 PDF, including the 2021 IIT external-collaborator appointment documented in the About biography. The six visible website timeline entries keep their existing content and logos.
 
 ## Shared sources
 
@@ -12,6 +12,10 @@ The CV contains the header, **Academic appointments & education**, and **Researc
 | Current appointment, research field and PDF path | `_data/profile.yml` |
 | Dates, positions, degrees and affiliations | `_data/timeline.yml` |
 | Research funding, roles, periods and project titles | `_grants/*.md` front matter |
+| Publications, authors, years and supervised author IDs | `_publications/*.md` front matter |
+| Venue names, types and verified rankings | `_data/venues.yml` |
+| Supervised author names and aliases | `_data/students.yml` |
+| Additional verified publication links | `_data/publication_sources.yml` |
 | PDF layout | `cv/cv.typ` |
 | Compiler version and official release checksum | `cv/toolchain.json` |
 
@@ -38,6 +42,33 @@ with individual entries kept together and role headings attached to their first 
 Edit the existing grant front matter to update the CV automatically through the same
 GitHub Actions build. A malformed record, unsupported role or invalid year fails the
 build rather than silently dropping an award.
+
+## Publications
+
+All records in `_publications` are included, including preprints, workshops and the
+thesis. The section begins on a new page and uses compact numbered entries with year
+headings. Titles, author order and spelling, and publication years are taken verbatim
+from front matter, including the former surname Frécon/Frecon. The year field governs
+ordering even when it differs from the filename prefix.
+
+The ordering matches the website: newest years first, then A*/Q1, A/Q2, preprints,
+and all remaining entries within each year. Filename ties follow the website’s
+reverse order. Venue names, acronyms, types and verified ranks come from the shared
+venue catalogue. An explicit type override cannot inherit a different venue type’s
+ranking. Ranking labels link to their documented source.
+
+The CV author’s name is bold; names matched through each publication’s
+`supervised_authors` IDs and the shared student aliases are underlined. Duplicate
+student records for successive supervision periods share their aliases. Unknown or
+unmatched supervised-author references fail clearly rather than underline the wrong
+person. A short note explains the underlining once, at the beginning of the section.
+
+Paper titles are clickable. Link precedence is: available local PDF unless `nopdf`
+is true; explicit PDF URL; HAL/arXiv record; documented supplementary HAL record;
+DOI; official publication record; existing website publication page. The local PDF
+and website links respect the configured website/base URL. No external API requests
+are needed to generate the publication section. Abstracts, grant associations,
+thumbnails, citation counts and BibTeX contents are not printed.
 
 ## Build locally
 
@@ -74,7 +105,7 @@ python3 -m unittest discover -s tests -p test_cv.py -v
 python3 scripts/check_cv.py
 ```
 
-The checker verifies selectable text, career and grant dates, source ordering, funding details, A4 size and clickable contacts. After a normal Jekyll build:
+The checker verifies selectable text, career/grant dates, publication years, author order, venues and ranks, source ordering, funding details, A4 size and clickable links. After a normal Jekyll build:
 
 ```sh
 python3 scripts/check_cv.py --site-dir _site
@@ -97,7 +128,7 @@ GitHub repository **Settings → Pages → Source** must use **GitHub Actions** 
 
 ## Validation status
 
-The two-page PDF was compiled and visually inspected. All six shared-data tests pass, covering the career timeline and 13 grants, automatic propagation of edits, omitted unknown amounts and malformed input. The complete production Jekyll build passes with Bundler’s CI `vendor/bundle` layout. The PDF/content/link checks confirm that the published artifact contains the current PDF, omits build dependencies, and preserves the six visible About timeline entries. The download link was also checked with a non-empty project base URL during the initial implementation.
+The five-page PDF was compiled and visually inspected. All eight shared-data tests pass, covering the career timeline, 13 grants and 42 publications, automatic propagation of edits, author formatting metadata, ranking/type overrides, omitted unknown amounts and malformed input. The complete production Jekyll build passes with Bundler’s CI `vendor/bundle` layout. The PDF/content/link checks confirm that the published artifact contains the current PDF, omits build dependencies, and preserves the six visible About timeline entries. Publication order is compared against the rendered website catalogue, and local publication link targets must exist in the published output. The download link was also checked with a non-empty project base URL during the initial implementation.
 
 The first GitHub run passed CV generation and verification but failed during website building. A local reproduction with the CI dependency layout found Jekyll reading a gem’s example post as content; excluding `vendor` fixes that failure. The revised CV design has been verified locally; no remote workflow run or deployment was triggered as part of this design change. A separate managed branch-publishing workflow also ran during the initial implementation, so the repository’s Pages source must be GitHub Actions to avoid competing publication paths.
 
