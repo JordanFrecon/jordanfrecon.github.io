@@ -53,10 +53,40 @@ class PublicationsTest(unittest.TestCase):
             self.assertIsNone(text)
             self.assertEqual(path.read_text(), BIB)
 
-    def test_preprint_only_never_requests_new_bibtex(self):
+    def test_preprint_without_hal_match_does_not_fall_back_to_arxiv(self):
+        client = SimpleNamespace(json=lambda *args, **kwargs: {'response': {'docs': []}})
         with tempfile.TemporaryDirectory() as temp, patch.object(enrich, 'ROOT', Path(temp)):
-            result, text = enrich.get_bibtex(None, {**PAPER, 'type': 'preprint'}, {'official_url': 'https://arxiv.org/abs/example'}, None, {})
-            self.assertEqual(result['status'], 'skipped'); self.assertIsNone(text)
+            result, text = enrich.get_bibtex(client, {**PAPER, 'type': 'preprint'}, {'official_url': 'https://arxiv.org/abs/example'}, None, {})
+            self.assertEqual(result['status'], 'not_found'); self.assertIsNone(text)
+            self.assertIn('No unique HAL preprint', result['details'][0])
+
+    def test_hal_preprint_export_preserves_original_fields_and_provenance(self):
+        doc = {'title_s': ['A Verified Example'], 'authFullName_s': ['Jordan Frécon', 'Saverio Salzo'], 'producedDateY_i': 2025, 'halId_s': 'hal-12345678'}
+        text = BIB.replace('@inproceedings', '@unpublished')
+        client = SimpleNamespace(json=lambda *args, **kwargs: {'response': {'docs': [doc]}}, get=lambda *args, **kwargs: text)
+        with tempfile.TemporaryDirectory() as temp, patch.object(enrich, 'ROOT', Path(temp)):
+            result, exported = enrich.get_bibtex(client, {**PAPER, 'type': 'preprint', 'year': 2026}, {}, None, {})
+            self.assertEqual(result['status'], 'retrieved')
+            self.assertEqual(result['source_kind'], 'hal_preprint')
+            self.assertEqual(exported, text)
+            self.assertEqual(result['verified_fields']['year'], '2025')
+            self.assertIn('curated page year 2026', result['record_note'])
+            # A different author order in an export must not be trusted.
+            doc['authFullName_s'].reverse()
+            with self.assertRaisesRegex(enrich.FetchError, 'author order'):
+                enrich.hal_preprint_bib(client, {**PAPER, 'type': 'preprint'}, {})
+
+    def test_hal_export_scope_excludes_published_papers_and_arbitrary_urls(self):
+        with self.assertRaisesRegex(enrich.FetchError, 'only enabled for preprints'):
+            enrich.hal_preprint_bib(None, PAPER, {})
+        with self.assertRaisesRegex(enrich.FetchError, 'invalid HAL record URL'):
+            enrich.hal_preprint_bib(None, {**PAPER, 'type': 'preprint', 'hal': 'https://example.com/hal-12345678'}, {})
+        with tempfile.TemporaryDirectory() as temp:
+            client = enrich.Client(Path(temp))
+            client.session.get = lambda *args, **kwargs: SimpleNamespace(status_code=200, headers={'Content-Type': 'text/plain; charset=utf-8'}, content=BIB.encode(), text=BIB)
+            self.assertEqual(client.get('https://api.hal.science/search/', bib=True, allow_hal=True), BIB)
+            for url in ['https://arxiv.org/example', 'https://hal.science/hal-12345678/bibtex']:
+                with self.assertRaises(enrich.FetchError): client.get(url, bib=True, allow_hal=True)
 
     def test_html_export_is_extracted_and_official_author_order_preserved(self):
         client = SimpleNamespace(get=lambda *args, **kwargs: '<html><pre>' + BIB + '</pre></html>')

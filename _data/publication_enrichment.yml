@@ -1640,9 +1640,20 @@
 2026_Chretien_S_preprint_tukeymom:
   publication_fingerprint: cfed03fe7d638c8ee42b1a716ea1dab8f740c1130339f1b462bd37529a262b12
   bibtex:
-    status: skipped
-    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    status: retrieved
+    path: /download/2026_Chretien_S_preprint_tukeymom.bib
+    source: https://api.hal.science/search/?q=halId_s%3Ahal-05319256&wt=bibtex&rows=1
+    retrieved_at: '2026-12-21'
+    sha256: 5cb19a370b3c11561aa611e940a3f0a01f5d64f06d4100942800862f61891ba4
+    verified_fields:
+      title: '{Tukey-Median of Means-Gradients for Langevin Dynamics: a Robust Approach to Fitting Machine
+        Learning Models}'
+      author: Chr{\'e}tien, St{\'e}phane and Gao, Ben and Patracone, Jordan and Mezidi, Abdel-Rahim and
+        Alata, Olivier
+      year: '2025'
     existing_issues: []
+    source_kind: hal_preprint
+    record_note: HAL export year 2025 is preserved; curated page year 2026 is unchanged.
   openalex:
     status: matched
     openalex_id: W4415285713
@@ -1698,9 +1709,11 @@
 2026_Mitarchuk_V_preprint_gen:
   publication_fingerprint: 6cd26d57b9b2a536da23b905c57c2dc26e875c829fd861414af8dea50a864d51
   bibtex:
-    status: skipped
-    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    status: not_found
+    reason: No validated HAL preprint BibTeX export found.
     existing_issues: []
+    details:
+    - No unique HAL preprint matched the title, authors and year
   openalex:
     status: unmatched
     citation_count: null
@@ -1709,9 +1722,17 @@
 2026_Pinto_D_preprint_gibbs:
   publication_fingerprint: f89f27e1ff0a9011c57702e61767596ed8c85978cfe24ccf2d9878dbfb667f8a
   bibtex:
-    status: skipped
-    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    status: retrieved
+    path: /download/2026_Pinto_D_preprint_gibbs.bib
+    source: https://api.hal.science/search/?q=halId_s%3Ahal-05789261&wt=bibtex&rows=1
+    retrieved_at: '2026-12-21'
+    sha256: a938c3c04bb0b30d2e2594aab84175f4995ed040e8f1a894f0588cefb505895c
+    verified_fields:
+      title: '{Activation-Matched Gibbs Initialization for Neural Networks}'
+      author: Pinto-Su{\'a}rez, Diego and Patracone, Jordan and Sebban, Marc
+      year: '2026'
     existing_issues: []
+    source_kind: hal_preprint
   openalex:
     status: matched
     openalex_id: W7221492388
@@ -1727,9 +1748,17 @@
 2026_Pinto_D_preprint_lifty:
   publication_fingerprint: f3aea74d2caff0dfe78757cd9c4ec824f741d016b1e919edc77e805f068ed5d2
   bibtex:
-    status: skipped
-    reason: No new BibTeX is retrieved for preprint-only, unpublished or thesis records.
+    status: retrieved
+    path: /download/2026_Pinto_D_preprint_lifty.bib
+    source: https://api.hal.science/search/?q=halId_s%3Ahal-05624884&wt=bibtex&rows=1
+    retrieved_at: '2026-12-21'
+    sha256: 5eb104661bfcb0c9794009356930c7ec08c5ca3e2938241f2863d08442a11d21
+    verified_fields:
+      title: '{Principled Backpropagation-Free Training via Layerwise Fenchel-Young Lifting}'
+      author: Pinto-Su{\'a}rez, Diego and Patracone, Jordan and Sebban, Marc
+      year: '2026'
     existing_issues: []
+    source_kind: hal_preprint
   openalex:
     status: matched
     openalex_id: W7161929750

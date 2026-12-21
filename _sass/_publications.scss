@@ -301,9 +301,12 @@
   .publication-citation-download { color: var(--pub-accent); }
   .publication-citations {
     gap: .35rem;
+    border: 0;
+    background: transparent;
     color: var(--pub-muted);
     white-space: nowrap;
 
+    &:hover { background: transparent; }
     svg { flex-shrink: 0; }
   }
 

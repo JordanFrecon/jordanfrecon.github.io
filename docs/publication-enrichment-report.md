@@ -2,7 +2,21 @@
 
 Retrieval: 21 December 2026. Scope: all 42 publication records. Publication front matter was not modified.
 
-## Results
+## HAL preprint update
+
+Following the revised request, HAL BibTeX is now allowed for preprints. Three entries were retrieved and validated against HAL metadata:
+
+| Publication ID | HAL record | Export year |
+| --- | --- | ---: |
+| `2026_Chretien_S_preprint_tukeymom` | [Tukey-Median of Means-Gradients](https://hal.science/hal-05319256) | 2025 |
+| `2026_Pinto_D_preprint_gibbs` | [Activation-Matched Gibbs Initialization](https://hal.science/hal-05789261) | 2026 |
+| `2026_Pinto_D_preprint_lifty` | [Principled Backpropagation-Free Training](https://hal.science/hal-05624884) | 2026 |
+
+The Tukey-Median citation retains HAL’s 2025 year; the page’s 2026 year is unchanged. No matching HAL record was found for `2026_Mitarchuk_V_preprint_gen` (The Metric Matters); no citation was invented. The [HAL API](https://api.hal.science/docs/search) supplies the original exports, including names and author order.
+
+There are now **27 available BibTeX controls**: the original 24 plus these three HAL preprints. Published-paper source rules and OpenAlex matching are unchanged. The script supports the HAL exception on future runs; all 15 unit tests pass.
+
+## Initial results, before the HAL exception
 
 | Result | Count |
 | --- | ---: |

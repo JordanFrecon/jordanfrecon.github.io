@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Retrieve official BibTeX and individual-work OpenAlex citation counts.
+"""Retrieve publisher BibTeX, HAL preprint BibTeX and OpenAlex citation counts.
 
 Install scripts/requirements/publication-enrichment.txt. No Jekyll plugin or
 visitor-side API is used. See docs/publication-enrichment.md for maintenance.
@@ -38,6 +38,7 @@ OFFICIAL_HOSTS = {
     'data.crosscite.org', 'doi.org', 'www.gretsi.fr', 'gretsi.fr',
 }
 BLOCKED_BIB_HOSTS = ('hal.science', 'archives-ouvertes.fr', 'arxiv.org')
+HAL_API_HOSTS = {'api.hal.science', 'api.archives-ouvertes.fr'}
 VENUE_ALIASES = {
     'icml': ['international conference on machine learning', 'machine learning research', 'proceedings.mlr.press'],
     'neurips': ['neural information processing', 'neurips', 'nips.cc'],
@@ -172,13 +173,13 @@ class Client:
         self.last_request = {}
         self.fetched_at = None
 
-    def get(self, url, *, params=None, accept=None, bib=False, redirects=0):
+    def get(self, url, *, params=None, accept=None, bib=False, allow_hal=False, redirects=0):
         if redirects > 5:
             raise FetchError('too many metadata redirects')
         params = dict(params or {})
         complete = url + ('?' + urlencode(params) if params else '')
         host = urlsplit(url).hostname or ''
-        if bib:
+        if bib and not (allow_hal and host in HAL_API_HOSTS):
             if any(host == h or host.endswith('.' + h) for h in BLOCKED_BIB_HOSTS) or host not in OFFICIAL_HOSTS:
                 raise FetchError('BibTeX source is not an allowed official publisher/DOI service')
         key = hashlib.sha256((complete + '\n' + str(accept)).encode()).hexdigest()
@@ -205,7 +206,7 @@ class Client:
                 if response.status_code in {301, 302, 303, 307, 308}:
                     redirected = urljoin(response.url, response.headers['Location'])
                     # Re-check every BibTeX redirect; never leak API authorization to another origin.
-                    return self.get(redirected, accept=accept, bib=bib, redirects=redirects + 1)
+                    return self.get(redirected, accept=accept, bib=bib, allow_hal=allow_hal, redirects=redirects + 1)
                 if response.status_code != 429 or attempt == 2:
                     break
                 retry_after = response.headers.get('Retry-After', '5')
@@ -325,6 +326,50 @@ def verify_bib_record(paper, entry, record, rules):
     return issues
 
 
+def hal_preprint_bib(client, paper, rules):
+    """Export HAL BibTeX only for locally designated preprints, never published papers."""
+    if paper['type'] != 'preprint':
+        raise FetchError('HAL BibTeX is only enabled for preprints')
+    endpoint = 'https://api.hal.science/search/'
+    hal_url = rules.get('hal') or paper.get('hal')
+    if hal_url:
+        parsed = urlsplit(hal_url)
+        if not (parsed.hostname == 'hal.science' or (parsed.hostname or '').endswith('.hal.science')):
+            raise FetchError('invalid HAL record URL')
+        match = re.fullmatch(r'/(hal-\d+)(?:v\d+)?/?', parsed.path)
+        if not match:
+            raise FetchError('invalid HAL record identifier')
+        query = 'halId_s:' + match[1]
+    else:
+        query = 'title_t:' + json.dumps(paper['title'], ensure_ascii=False)
+    data = client.json(endpoint, params={'q': query, 'wt': 'json', 'rows': 5,
+        'fl': 'halId_s,title_s,authFullName_s,producedDateY_i,uri_s,doiId_s'}, bib=True, allow_hal=True)
+    matches = [doc for doc in data.get('response', {}).get('docs', [])
+        if max(similarity(title, paper['title']) for title in doc.get('title_s', [''])) >= .95
+        and author_check(split_authors(paper['authors']), doc.get('authFullName_s', []))[0]
+        and abs(int(doc.get('producedDateY_i') or 0) - int(paper['year'])) <= 1]
+    if len(matches) != 1:
+        raise FetchError('No unique HAL preprint matched the title, authors and year')
+    doc = matches[0]
+    if not re.fullmatch(r'hal-\d+', doc.get('halId_s', '')):
+        raise FetchError('invalid HAL identifier in response')
+    text = client.get(endpoint, params={'q': 'halId_s:' + doc['halId_s'], 'wt': 'bibtex', 'rows': 1}, bib=True, allow_hal=True)
+    entry = parse_bib(text)
+    issues = bib_issues(paper, entry, rules)
+    if not issues:
+        if not author_check(re.split(r'\s+and\s+', entry['author']), doc['authFullName_s'])[1]:
+            issues.append('BibTeX author order differs from HAL record')
+        if int(entry['year']) != doc['producedDateY_i']:
+            issues.append('BibTeX year differs from HAL record')
+        if max(similarity(entry['title'], title) for title in doc['title_s']) < .95:
+            issues.append('BibTeX title differs from HAL record')
+        if doi(entry.get('doi')) != doi(doc.get('doiId_s')):
+            issues.append('BibTeX DOI differs from HAL record')
+    if issues:
+        raise FetchError('; '.join(issues))
+    return text, endpoint + '?' + urlencode({'q': 'halId_s:' + doc['halId_s'], 'wt': 'bibtex', 'rows': 1})
+
+
 def get_bibtex(client, paper, rules, record, old):
     previous = []
     for extension in ['.bib', '.txt']:
@@ -340,18 +385,21 @@ def get_bibtex(client, paper, rules, record, old):
                 result = old
             return result, None
         previous.append({'path': '/' + path.relative_to(ROOT).as_posix(), 'issues': issues})
-    if paper['type'] in {'preprint', 'unpublished', 'thesis'}:
-        return {'status': 'skipped', 'reason': 'No new BibTeX is retrieved for preprint-only, unpublished or thesis records.', 'existing_issues': previous}, None
+    if paper['type'] in {'unpublished', 'thesis'}:
+        return {'status': 'skipped', 'reason': 'No new BibTeX is retrieved for unpublished or thesis records.', 'existing_issues': previous}, None
     errors = []
     attempts = []
-    if rules.get('bibtex_url'):
+    is_preprint = paper['type'] == 'preprint'
+    if is_preprint:
+        attempts.append(lambda: hal_preprint_bib(client, paper, rules))
+    if not is_preprint and rules.get('bibtex_url'):
         attempts.append(lambda: publisher_bib(client, rules['bibtex_url']))
-    if rules.get('official_url') and 'openreview.net/' not in rules['official_url']:
+    if not is_preprint and rules.get('official_url') and 'openreview.net/' not in rules['official_url']:
         attempts.append(lambda: publisher_bib(client, rules['official_url']))
-    if rules.get('openreview_id'):
+    if not is_preprint and rules.get('openreview_id'):
         attempts.append(lambda: openreview_bib(client, rules['openreview_id']))
     identifier = doi((record or {}).get('DOI') or rules.get('doi') or paper.get('doi'))
-    if identifier:
+    if identifier and not is_preprint:
         if identifier.startswith('10.1007/'):
             attempts.append(lambda: (client.get('https://citation-needed.springer.com/v2/references/' + quote(identifier, safe='/'), params={'format': 'bibtex', 'flavour': 'citation'}, bib=True), 'https://link.springer.com/' + ('chapter/' if paper['type'] != 'journal' else 'article/') + identifier))
         attempts.append(lambda: (client.get('https://api.crossref.org/works/' + quote(identifier, safe='/') + '/transform/application/x-bibtex', accept='application/x-bibtex', bib=True), 'https://api.crossref.org/works/' + identifier))
@@ -360,7 +408,7 @@ def get_bibtex(client, paper, rules, record, old):
         try:
             text, source = attempt()
             entry = parse_bib(text)
-            issues = verify_bib_record(paper, entry, record, rules)
+            issues = verify_bib_record(paper, entry, None if is_preprint else record, rules)
             if issues:
                 errors.extend(issues)
                 continue
@@ -379,6 +427,10 @@ def get_bibtex(client, paper, rules, record, old):
                 entry = parse_bib(text)
             _, ordered = author_check(split_authors(paper['authors']), re.split(r'\s+and\s+', entry['author']))
             result = {'status': 'retrieved', 'path': '/' + path.relative_to(ROOT).as_posix(), 'source': source, 'retrieved_at': retrieval_date(client), 'sha256': hashlib.sha256(text.encode()).hexdigest(), 'verified_fields': {k: entry[k] for k in ['title', 'author', 'year', 'booktitle', 'journal', 'doi', 'pages'] if entry.get(k)}, 'existing_issues': previous}
+            if is_preprint:
+                result['source_kind'] = 'hal_preprint'
+                if int(entry['year']) != int(paper['year']):
+                    result['record_note'] = f"HAL export year {entry['year']} is preserved; curated page year {paper['year']} is unchanged."
             if not ordered:
                 result['metadata_note'] = 'The official author order differs from curated page metadata; the official order is preserved in BibTeX.'
             if rules.get('record_note'):
@@ -386,7 +438,8 @@ def get_bibtex(client, paper, rules, record, old):
             return result, text
         except FetchError as error:
             errors.append(str(error))
-    return {'status': 'not_found', 'reason': 'No validated official BibTeX export found.', 'existing_issues': previous, 'details': sorted(set(errors))}, None
+    reason = 'No validated HAL preprint BibTeX export found.' if is_preprint else 'No validated official BibTeX export found.'
+    return {'status': 'not_found', 'reason': reason, 'existing_issues': previous, 'details': sorted(set(errors))}, None
 
 
 def work_authors(work):
