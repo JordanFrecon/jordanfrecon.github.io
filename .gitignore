@@ -14,3 +14,7 @@ Gemfile.lock
 # Local HTTP cache for publication metadata refreshes
 .cache/publication-enrichment/
 __pycache__/
+
+# CV: compiler cache, generated data and PDF (built before Jekyll in CI)
+.cache/cv/
+assets/cv/*.pdf

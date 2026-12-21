@@ -2,6 +2,7 @@
   <h2 class="timeline-title" id="career-timeline-title">Experience &amp; Education</h2>
   <ol class="timeline-body publications-page">
     {% for item in site.data.timeline %}
+      {% unless item.show_in_about == false %}
       <li class="timeline-item{% if item.to == 'Present' %} timeline-item--current{% endif %}">
         <div class="timeline-sidebar">
           <div class="timeline-date">
@@ -20,9 +21,10 @@
         </div>
         <div class="timeline-content">
           <h3 class="timeline-role">{{ item.title | escape }}</h3>
-          <p class="timeline-description">{{ item.description }}</p>
+          <p class="timeline-description">{% for detail in item.details %}{% unless detail.show_in_about == false %}<b>{{ detail.label | escape }}:</b> {% if detail.parts %}{{ detail.parts | join: ', ' | escape }}{% else %}{{ detail.value | escape }}{% endif %}{% unless forloop.last %}<br>{% endunless %}{% endunless %}{% endfor %}</p>
         </div>
       </li>
+      {% endunless %}
     {% endfor %}
   </ol>
 </section>

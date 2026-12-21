@@ -2,82 +2,133 @@
   from: 2023
   to: Present
   logos:
-    - light: /images/logos/inria.png
-      dark: /images/logos/inria-white.png
-      alt: Inria
-    - light: /images/logos/labhc.png
-      dark: /images/logos/labhc-white.png
-      alt: Laboratoire Hubert Curien
-  description: <b>Team:</b> MALICE Inria<br>
-               <b>Laboratory:</b> Laboratoire Hubert Curien (LabHC)<br>
-               <b>Teaching institution:</b> Télécom Saint-Etienne, Jean Monnet University, Université de Lyon<br>
-
+  - light: /images/logos/inria.png
+    dark: /images/logos/inria-white.png
+    alt: Inria
+  - light: /images/logos/labhc.png
+    dark: /images/logos/labhc-white.png
+    alt: Laboratoire Hubert Curien
+  id: malice-2023
+  details:
+  - label: Team
+    value: MALICE Inria
+    url: https://labhc-malice.github.io/
+  - label: Laboratory
+    value: Laboratoire Hubert Curien (LabHC)
+    short_name: Hubert Curien Laboratory
+  - label: Teaching institution
+    parts:
+    - Télécom Saint-Etienne
+    - Jean Monnet University
+    - Université de Lyon
 - title: Associate Professor, Data Intelligence, LabHC
   from: 2022
   to: 2023
   logos:
-    - light: /images/logos/labhc.png
-      dark: /images/logos/labhc-white.png
-      alt: Laboratoire Hubert Curien
-  description: <b>Team:</b> Data Intelligence<br>
-               <b>Laboratory:</b> Laboratoire Hubert Curien (LabHC)<br>
-               <b>Teaching institution:</b> Télécom Saint-Etienne, Jean Monnet University, Université de Lyon<br>
-               
-
+  - light: /images/logos/labhc.png
+    dark: /images/logos/labhc-white.png
+    alt: Laboratoire Hubert Curien
+  id: data-intelligence-2022
+  details:
+  - label: Team
+    value: Data Intelligence
+  - label: Laboratory
+    value: Laboratoire Hubert Curien (LabHC)
+  - label: Teaching institution
+    parts:
+    - Télécom Saint-Etienne
+    - Jean Monnet University
+    - Université de Lyon
+- id: iit-external-2021
+  title: External collaborator, CSML, IIT
+  from: 2021
+  to: 2021
+  show_in_about: false
+  details:
+  - label: Team
+    value: Computational Statistics and Machine Learning (CSML)
+  - label: Laboratory
+    value: Italian Institute of Technology (IIT)
 - title: Postdoc, App, LITIS
   from: 2020
   to: 2022
   logos:
-    - light: /images/logos/litis.png
-      size: compact
-      dark_filter: white
-      alt: LITIS
-      source: https://litislab.fr/img/logo2.png
-  description: <b>Team:</b> Apprentissage (App)<br>
-               <b>Laboratory:</b> Laboratoire d’informatique, du traitement de l’information et des systèmes (LITIS)<br>
-               <b>Supervisor:</b> Stéphane Canu<br>
-               <b>Title:</b> Towards safe artificial intelligence in mobility<br>
-               <b>Keywords:</b> Deep learning, bilevel optimization, adversarial machine learning
-
+  - light: /images/logos/litis.png
+    size: compact
+    dark_filter: white
+    alt: LITIS
+    source: https://litislab.fr/img/logo2.png
+  id: litis-2020
+  details:
+  - label: Institution
+    value: INSA Rouen Normandie
+    show_in_about: false
+  - label: Team
+    value: Apprentissage (App)
+  - label: Laboratory
+    value: Laboratoire d’informatique, du traitement de l’information et des systèmes (LITIS)
+  - label: Supervisor
+    value: Stéphane Canu
+  - label: Title
+    value: Towards safe artificial intelligence in mobility
+  - label: Keywords
+    value: Deep learning, bilevel optimization, adversarial machine learning
 - title: Postdoc, CSML, IIT
   from: 2017
   to: 2020
   logos:
-    - light: /images/logos/iit-white.png
-      size: compact
-      light_filter: invert
-      alt: Istituto Italiano di Tecnologia
-      source: https://www.iit.it/o/iit-theme/images/iit-logo_w.png
-  description: <b>Team:</b> Computational statistics and machine learning (CSML)<br>
-               <b>Laboratory:</b> Italian Institute of Technology (IIT)<br>
-               <b>Supervisor:</b> Massimiliano Pontil<br>
-               <b>Title:</b> Non-smooth bilevel optimization for multi-task learning<br>
-               <b>Keywords:</b> Multi-task learning, bilevel optimization, hyperparameters selection
-
-
+  - light: /images/logos/iit-white.png
+    size: compact
+    light_filter: invert
+    alt: Istituto Italiano di Tecnologia
+    source: https://www.iit.it/o/iit-theme/images/iit-logo_w.png
+  id: iit-postdoc-2017
+  details:
+  - label: Team
+    value: Computational statistics and machine learning (CSML)
+  - label: Laboratory
+    value: Italian Institute of Technology (IIT)
+  - label: Supervisor
+    value: Massimiliano Pontil
+  - label: Title
+    value: Non-smooth bilevel optimization for multi-task learning
+  - label: Keywords
+    value: Multi-task learning, bilevel optimization, hyperparameters selection
 - title: Ph.D., Sisyphe, LPENSL
   from: 2013
   to: 2016
   logos:
-    - light: /images/logos/lpensl-transparent.png
-      dark_filter: white
-      alt: Laboratoire de Physique de l’ENS de Lyon
-      source: https://physique.ens-lyon.fr/sites/default/files/inline-images/Logo_LAB_PHY_COUL_02_TRANS.png
-  description: <b>Team:</b> Signaux, systèmes et physique (Sisyphe)<br>
-               <b>Laboratory:</b> Laboratoire de Physique de l'ENS de Lyon (LPENSL)<br>
-               <b>Supervisors:</b> Patrice Abry and Nelly Pustelnik<br>
-               <b>Title:</b> Optimization methods for the analysis of scale-invariant processes<br>
-               <b>Keywords:</b> Multifractal analysis, change-points detection, online optimization, models selection
-               
+  - light: /images/logos/lpensl-transparent.png
+    dark_filter: white
+    alt: Laboratoire de Physique de l’ENS de Lyon
+    source: https://physique.ens-lyon.fr/sites/default/files/inline-images/Logo_LAB_PHY_COUL_02_TRANS.png
+  id: phd-ens-lyon-2013
+  details:
+  - label: Team
+    value: Signaux, systèmes et physique (Sisyphe)
+  - label: Laboratory
+    value: Laboratoire de Physique de l'ENS de Lyon (LPENSL)
+  - label: Supervisors
+    value: Patrice Abry and Nelly Pustelnik
+  - label: Title
+    value: Optimization methods for the analysis of scale-invariant processes
+  - label: Keywords
+    value: Multifractal analysis, change-points detection, online optimization, models selection
+  degree: PhD in Physics
 - title: B.Sc. & M.Sc., Ecole Normale Supérieure de Lyon
   from: 2010
   to: 2013
   logos:
-    - light: /images/logos/ens-lyon.svg
-      size: compact
-      dark_filter: white
-      alt: ENS de Lyon
-      source: https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg
-  description: <b>Program:</b> Sciences de la matière<br>
-               <b>Major:</b> Physics<br>
-               <b>Specialty:</b> Complex systems
+  - light: /images/logos/ens-lyon.svg
+    size: compact
+    dark_filter: white
+    alt: ENS de Lyon
+    source: https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg
+  id: bsc-msc-ens-lyon-2010
+  details:
+  - label: Program
+    value: Sciences de la matière
+  - label: Major
+    value: Physics
+  - label: Specialty
+    value: Complex systems
