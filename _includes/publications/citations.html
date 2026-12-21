@@ -1,4 +1,8 @@
 {%- assign citation_data = site.data.publication_enrichment[include.publication.slug].openalex -%}
 {%- if citation_data.status == 'matched' and citation_data.citation_count > 0 -%}
-  <a class="publication-action publication-citations no-underline" href="{{ citation_data.citing_url | escape }}" title="Citation data from OpenAlex, retrieved {{ citation_data.retrieved_at | escape }}">{{ citation_data.citation_count }} {% if citation_data.citation_count == 1 %}citation{% else %}citations{% endif %} · OpenAlex</a>
+  {%- capture citation_label -%}{{ citation_data.citation_count }} {% if citation_data.citation_count == 1 %}citation{% else %}citations{% endif %} on OpenAlex, retrieved {{ citation_data.retrieved_at }}{%- endcapture -%}
+  <a class="publication-action publication-citations no-underline" href="{{ citation_data.citing_url | escape }}" title="{{ citation_label | escape }}" aria-label="{{ citation_label | escape }}">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 5h6v7H6a5 5 0 0 0 4 5v2a7 7 0 0 1-7-7V6a1 1 0 0 1 1-1Zm11 0h6v7h-4a5 5 0 0 0 4 5v2a7 7 0 0 1-7-7V6a1 1 0 0 1 1-1Z"/></svg>
+    <span aria-hidden="true">{{ citation_data.citation_count }}</span>
+  </a>
 {%- endif -%}

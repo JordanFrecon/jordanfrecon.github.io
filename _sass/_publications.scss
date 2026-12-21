@@ -299,7 +299,14 @@
   }
 
   .publication-citation-download { color: var(--pub-accent); }
-  .publication-citations { color: var(--pub-muted); }
+  .publication-citations {
+    margin-left: auto;
+    gap: .35rem;
+    color: var(--pub-muted);
+    white-space: nowrap;
+
+    svg { flex-shrink: 0; }
+  }
 
   .publications-empty {
     margin: 1.75rem 0;

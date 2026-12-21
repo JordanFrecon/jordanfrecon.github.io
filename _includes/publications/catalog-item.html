@@ -36,10 +36,12 @@
         {% if publication_bib_file %}
           <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ panel_id }}-bib">BibTeX</button>
         {% endif %}
-        {% include publications/citations.html publication=publication %}
       {% endif %}
       {% if abstract != "" %}
         <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ panel_id }}-abstract">Abstract</button>
+      {% endif %}
+      {% if publication_type != "unpublished" %}
+        {% include publications/citations.html publication=publication %}
       {% endif %}
     </div>
     {% if abstract != "" %}
