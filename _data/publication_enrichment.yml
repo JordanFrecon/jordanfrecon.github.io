@@ -853,10 +853,23 @@
 2018_Frecon_J_p-icml_iglsbo:
   publication_fingerprint: cb8a3768480ff25b8690b8c032a378ea33c5ea00436db3db1b5a9e70eec6312f
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details: []
+    status: curated
+    path: /download/2018_Frecon_J_p-icml_iglsbo.bib
+    source_kind: curated_metadata
+    source: https://jordan-patracone.com/download/2018_Frecon_J_p-icml_iglsbo.pdf
+    sha256: 968481ad0f97dc0950cfe8cc2fa50fc72d3b116c2191b2d5577cf306178ba340
+    verified_fields:
+      title: '{Inferring the group Lasso structure via bilevel optimization}'
+      author: Jordan Frecon and Saverio Salzo and Massimiliano Pontil
+      year: '2018'
+      booktitle: ICML Workshop - Modern Trends in Nonconvex Optimization for Machine Learning
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -956,13 +969,26 @@
 2021_Frecon_J_p-CAp_adl:
   publication_fingerprint: b37ce6ddc150026140c9fe9653941a66cc29d3172d06d210ee351ce5d2d26d7b
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues:
-    - path: /download/2021_Frecon_J_p-CAp_adl.txt
-      issues:
-      - invalid BibTeX
-    details: []
+    status: curated
+    path: /download/2021_Frecon_J_p-CAp_adl.bib
+    source_kind: curated_metadata
+    source: download/2021_Frecon_J_p-CAp_adl.txt
+    sha256: 389cad4d4a5a43b3685eda3bf7a95e5e47fb0f7fe4392f2f30e6312b5900725b
+    verified_fields:
+      title: '{Adversarial Dictionary Learning}'
+      author: Jordan Frecon and Lucas Anquetil and Gilles Gasso and Stéphane Canu
+      year: '2021'
+      booktitle: Conférence sur l'Apprentissage Automatique
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues:
+      - path: /download/2021_Frecon_J_p-CAp_adl.txt
+        issues:
+        - invalid BibTeX
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -986,13 +1012,26 @@
 2021_Frecon_J_p-CAp_soowb:
   publication_fingerprint: 3de09654bda9fd8cd1f89444714f94cf5afc963566884ef9ba03eb126bac9c0c
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues:
-    - path: /download/2021_Frecon_J_p-CAp_soowb.txt
-      issues:
-      - invalid BibTeX
-    details: []
+    status: curated
+    path: /download/2021_Frecon_J_p-CAp_soowb.bib
+    source_kind: curated_metadata
+    source: download/2021_Frecon_J_p-CAp_soowb.txt
+    sha256: b127a976738d83f6c4c43e3468ffc37db78871cdf864e6961243ccaf4040cf15
+    verified_fields:
+      title: '{Smooth optimization of orthogonal wavelet basis}'
+      author: Jordan Frecon and Riccardo Grazzi and Saverio Salzo and Massimiliano Pontil
+      year: '2021'
+      booktitle: Conférence sur l'Apprentissage Automatique
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues:
+      - path: /download/2021_Frecon_J_p-CAp_soowb.txt
+        issues:
+        - invalid BibTeX
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -1028,10 +1067,24 @@
 2024_Girault_B_p-CAp_pinn:
   publication_fingerprint: 4031af6c0356cf683ca333f7af344ba7cba8bd21578c37392cb56f73ba78bf1e
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details: []
+    status: curated
+    path: /download/2024_Girault_B_p-CAp_pinn.bib
+    source_kind: curated_metadata
+    source: _publications/2024_Girault_B_p-CAp_pinn.md
+    sha256: 9fffb0f6ebfa3384acbf789c6ff5caa14b1d99c40ae1d4a8fb99259e1b98e877
+    verified_fields:
+      title: '{Erreur d’approximation pour les fonctions Sobolev regulières avec des réseaux de neurones
+        tanh - impact théorique sur les PINNs}'
+      author: B. Girault and R. Emonet and A. Habrard and J. Patracone and M. Sebban
+      year: '2024'
+      booktitle: Conférence sur l'Apprentissage Automatique
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -1134,10 +1187,24 @@
 2024_Mezidi_AR_p-CAp_bfno:
   publication_fingerprint: 6c42a77fdd319a06f85d853a979ca0387dc824f23b0af33b2b96e9a05a71ec73
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details: []
+    status: curated
+    path: /download/2024_Mezidi_AR_p-CAp_bfno.bib
+    source_kind: curated_metadata
+    source: _publications/2024_Mezidi_AR_p-CAp_bfno.md
+    sha256: 31e05a862b000fc4e179c5dd6b956770c47741aeb2662a7a8d67b6cf072ff9b1
+    verified_fields:
+      title: '{Bregman Fourier Neural Operators}'
+      author: A.-R. Mezidi and R. Emonet and J. Patracone and A. Habrard and M. Pontil and S. Salzo and
+        M. Sebban
+      year: '2024'
+      booktitle: Conférence sur l'Apprentissage Automatique
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -1151,10 +1218,23 @@
 2024_Mezidi_AR_w-ercoftac_bno:
   publication_fingerprint: d77cc35ba012b14a080f94057501680a2fb07e7fad74a07c5ec6c3f80a57e802
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details: []
+    status: curated
+    path: /download/2024_Mezidi_AR_w-ercoftac_bno.bib
+    source_kind: curated_metadata
+    source: _publications/2024_Mezidi_AR_w-ercoftac_bno.md
+    sha256: 6544d7ccd08d83f879784776f12d2e20145feb954590ffed83f062a3928e4238
+    verified_fields:
+      title: '{Bregman Neural Operators for Predicting Fluid Dynamics}'
+      author: A.-R. Mezidi and R. Emonet and J. Patracone and A. Habrard and S. Salzo and M. Sebban
+      year: '2024'
+      booktitle: Workshop - Machine Learning for Fluid Dynamics
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -1163,10 +1243,24 @@
 2024_Mezidi_AR_w-fmia_bno:
   publication_fingerprint: 4a3996c567b60da30b039f54d495b63b42b7fa799a44a6753c64cff532257f90
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details: []
+    status: curated
+    path: /download/2024_Mezidi_AR_w-fmia_bno.bib
+    source_kind: curated_metadata
+    source: https://www.dataia.eu/sites/default/files/Pre%CC%81sentation-DATAIA.pdf
+    sha256: 6ab5bf2b81642e1a3d234ad528d0071047059ef9eb3e3af9fc6271480c57bf35
+    verified_fields:
+      title: '{A Bilevel Optimization Framework for Training Bregman Neural Operators}'
+      author: Abdel-Rahim Mezidi and Rémi Emonet and Jordan Frecon and Amaury Habrard and Saverio Salzo
+        and Marc Sebban
+      year: '2024'
+      booktitle: Workshop - Fondements Mathématiques de l'IA
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -1458,10 +1552,19 @@
 2025_Gao_B_p-gretsi_koopman:
   publication_fingerprint: 56013414c9b75cc90ebfee9977074585f536254cb6a9e0f91b857e604a7aca31
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
+    status: retrieved
+    path: /download/2025_Gao_B_p-gretsi_koopman.bib
+    source: https://api.hal.science/search/?q=halId_s%3Ahal-05024738&wt=bibtex&rows=1
+    retrieved_at: '2026-12-21'
+    sha256: b37e77f07af3b9396a5bc15b786358bee8656c193fcd91e97d14669e7763f231
+    verified_fields:
+      title: '{Apprentissage incr{\''e}mental de l''op{\''e}rateur de Koopman pour syst{\`e}mes non-autonomes
+        via pr{\''e}diction conforme}'
+      author: Gao, Ben and Patracone, Jordan and Alata, Olivier and Chr{\'e}tien, St{\'e}phane
+      year: '2025'
+      booktitle: '{Colloque GRETSI''25}'
     existing_issues: []
-    details: []
+    source_kind: hal_record
   openalex:
     status: matched
     openalex_id: W4415024586
@@ -1559,10 +1662,20 @@
 2025_Gao_B_w-colt_csouc:
   publication_fingerprint: 38af5bf2b3ed0a3f439a80084712c0a7e77cf94f5665a619e2250a084bd818b4
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
+    status: retrieved
+    path: /download/2025_Gao_B_w-colt_csouc.bib
+    source: https://api.hal.science/search/?q=halId_s%3Ahal-05224472&wt=bibtex&rows=1
+    retrieved_at: '2026-12-21'
+    sha256: 9f8da992dbe0ed114c94d3b7219c638a69bb7fad0949a71d08ae339faf21e2b4
+    verified_fields:
+      title: '{When to Learn: Conformal Scores as Online Update Criteria}'
+      author: Gao, Ben and Patracone, Jordan and Chr{\'e}tien, St{\'e}phane and Alata, Olivier
+      year: '2025'
+      booktitle: '{Workshop on Predictions and Uncertainty at COLT 2025}'
     existing_issues: []
-    details: []
+    source_kind: hal_record
+    metadata_note: The official author order differs from curated page metadata; the official order is
+      preserved in BibTeX.
   openalex:
     status: unmatched
     citation_count: null
@@ -1599,11 +1712,18 @@
 2025_Mezidi_AR_w-diffsys_drhybrid:
   publication_fingerprint: 6744bd448956806da93d1577baa5e711e66be62365daf3c809aa6b24fe8d5f43
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
+    status: retrieved
+    path: /download/2025_Mezidi_AR_w-diffsys_drhybrid.bib
+    source: https://api.hal.science/search/?q=halId_s%3Ahal-05343823&wt=bibtex&rows=1
+    retrieved_at: '2026-12-21'
+    sha256: e73ca3b2099a2e8ee53b344809e58cc9c8183e43e3046b7b37c24d997d74c187
+    verified_fields:
+      title: '{Douglas-Rachford Splitting for Hybrid Differentiable Models}'
+      author: Mezidi, Abdel-Rahim and Patracone, Jordan and Habrard, Amaury
+      year: '2025'
+      booktitle: '{Workshop on Differentiable Systems and Scientific Machine Learning (DiffSys)}'
     existing_issues: []
-    details:
-    - 'api2.openreview.net: HTTP 403'
+    source_kind: hal_record
   openalex:
     status: matched
     openalex_id: W7103911203
@@ -1621,11 +1741,26 @@
 2025_Venturini_S_j-tmlr_mib:
   publication_fingerprint: f8a48b9dd17452bc6c1ffc6c51a66a3ec76003bdd217db30bdc936a6262d04da
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details:
-    - 'api2.openreview.net: HTTP 403'
+    status: curated
+    path: /download/2025_Venturini_S_j-tmlr_mib.bib
+    source_kind: curated_metadata
+    source: https://jordan-patracone.com/download/2025_Venturini_S_j-tmlr_mib.pdf
+    sha256: 8e6a24cd96cbb86ea760b27fdfbd4277afd002dfb341ee0080c7ebd7b99459ed
+    verified_fields:
+      title: '{Relax and Penalize - a New Bilevel Approach to Mixed-Binary Hyperparameter Optimization}'
+      author: Sara Venturini and Marianna De Santis and Jordan Patracone and Martin Schmidt and Francesco
+        Rinaldi and Saverio Salzo
+      year: '2025'
+      journal: Transactions on Machine Learning Research
+      url: https://openreview.net/forum?id=A1R1cQ93Cb
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details:
+      - 'api2.openreview.net: HTTP 403'
   openalex:
     status: ambiguous
     citation_count: null
@@ -1670,10 +1805,23 @@
 2026_Gao_B_p-iclr_hedgeDM:
   publication_fingerprint: 1c7ef5205862ca3164422e34848f9f700e1ff5826a588248bd01a530bbd23943
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details: []
+    status: curated
+    path: /download/2026_Gao_B_p-iclr_hedgeDM.bib
+    source_kind: curated_metadata
+    source: _publications/2026_Gao_B_p-iclr_hedgeDM.md
+    sha256: 164f659959de8d74e40a973ac925ec82fc5253afb19fcbf93c4301aec7b37755
+    verified_fields:
+      title: '{Cautious Adaptation under Persistent–Transient Ambiguity for Online Forecasting}'
+      author: B. Gao and J. Patracone and O. Alata
+      year: '2027'
+      booktitle: International Conference on Learning Representations
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details: []
   openalex:
     status: unmatched
     citation_count: null
@@ -1709,11 +1857,24 @@
 2026_Mitarchuk_V_preprint_gen:
   publication_fingerprint: 6cd26d57b9b2a536da23b905c57c2dc26e875c829fd861414af8dea50a864d51
   bibtex:
-    status: not_found
-    reason: No validated HAL preprint BibTeX export found.
-    existing_issues: []
-    details:
-    - No unique HAL preprint matched the title, authors and year
+    status: curated
+    path: /download/2026_Mitarchuk_V_preprint_gen.bib
+    source_kind: curated_metadata
+    source: _publications/2026_Mitarchuk_V_preprint_gen.md
+    sha256: 4ce971046b8be33341efd5482d068f7c3d2752bcbbbc2e3b636355f79e7ab071
+    verified_fields:
+      title: '{The Metric Matters: Certifying Generative Models with Validation and PAC-Bayes Bounds}'
+      author: V. Mitarchuk and A. Habrard and Q. Bertrand and J. Patracone and G. Gasso and R. Emonet
+      year: '2026'
+      note: Preprint
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated HAL preprint BibTeX export found.
+      existing_issues: []
+      details:
+      - No unique HAL preprint matched the title, authors and year
   openalex:
     status: unmatched
     citation_count: null
@@ -1774,11 +1935,19 @@
 2026_Pinto_D_w-axiom_gibbs:
   publication_fingerprint: df0e30d63eb513cfa2ea9cdb7f67c3beabebd088c16e9df08f3cd2c31120dcbf
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
+    status: retrieved
+    path: /download/2026_Pinto_D_w-axiom_gibbs.bib
+    source: https://api.hal.science/search/?q=halId_s%3Ahal-05806077&wt=bibtex&rows=1
+    retrieved_at: '2026-12-21'
+    sha256: 01d856755267a9faa321b39b7f79fbb6c69ca467324cbf60da15c00f8b5e91c0
+    verified_fields:
+      title: '{Beyond Gaussian Initialization: Activation-Induced Gibbs States for Critical and Width-Efficient
+        Networks}'
+      author: Pinto-Su{\'a}rez, Diego and Patracone, Jordan and Sebban, Marc
+      year: '2026'
+      booktitle: '{Workshop AXIOM Foundations of Efficient Deep Learning}'
     existing_issues: []
-    details:
-    - 'api2.openreview.net: HTTP 403'
+    source_kind: hal_record
   openalex:
     status: ambiguous
     citation_count: null
@@ -1794,10 +1963,24 @@
 2026_Zouaoui_Z_w-optique-bfc_scattering:
   publication_fingerprint: 84183867ffd9784e65d345a0d472bcd669ee0ca63834e0940ea235c1dc7cc976
   bibtex:
-    status: not_found
-    reason: No validated official BibTeX export found.
-    existing_issues: []
-    details: []
+    status: curated
+    path: /download/2026_Zouaoui_Z_w-optique-bfc_scattering.bib
+    source_kind: curated_metadata
+    source: _publications/2026_Zouaoui_Z_w-optique-bfc_scattering.md
+    sha256: 6089281f3b64af4940ed6059664caa112193423741726175c786215c7ccaf0fc
+    verified_fields:
+      title: '{Solving the scattering problem by N coupled Fabry-Pérot resonators knowing QNM of single
+        slabs}'
+      author: Z. Zouaoui and V. Kalt and J. Patracone and A. Habrard and J.-P. Banon
+      year: '2026'
+      booktitle: Congrès OPTIQUE Bourgogne Franche-Comté
+    record_note: Formatted from existing author-curated metadata; unavailable DOI, pages and publisher
+      details are omitted.
+    export_search:
+      status: not_found
+      reason: No validated official BibTeX export found.
+      existing_issues: []
+      details: []
   openalex:
     status: unmatched
     citation_count: null

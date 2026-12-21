@@ -74,19 +74,57 @@ class PublicationsTest(unittest.TestCase):
             # A different author order in an export must not be trusted.
             doc['authFullName_s'].reverse()
             with self.assertRaisesRegex(enrich.FetchError, 'author order'):
-                enrich.hal_preprint_bib(client, {**PAPER, 'type': 'preprint'}, {})
+                enrich.hal_bibtex(client, {**PAPER, 'type': 'preprint'}, {})
 
     def test_hal_export_scope_excludes_published_papers_and_arbitrary_urls(self):
         with self.assertRaisesRegex(enrich.FetchError, 'only enabled for preprints'):
-            enrich.hal_preprint_bib(None, PAPER, {})
+            enrich.hal_bibtex(None, PAPER, {})
         with self.assertRaisesRegex(enrich.FetchError, 'invalid HAL record URL'):
-            enrich.hal_preprint_bib(None, {**PAPER, 'type': 'preprint', 'hal': 'https://example.com/hal-12345678'}, {})
+            enrich.hal_bibtex(None, {**PAPER, 'type': 'preprint', 'hal': 'https://example.com/hal-12345678'}, {})
         with tempfile.TemporaryDirectory() as temp:
             client = enrich.Client(Path(temp))
             client.session.get = lambda *args, **kwargs: SimpleNamespace(status_code=200, headers={'Content-Type': 'text/plain; charset=utf-8'}, content=BIB.encode(), text=BIB)
             self.assertEqual(client.get('https://api.hal.science/search/', bib=True, allow_hal=True), BIB)
             for url in ['https://arxiv.org/example', 'https://hal.science/hal-12345678/bibtex']:
                 with self.assertRaises(enrich.FetchError): client.get(url, bib=True, allow_hal=True)
+
+    def test_explicit_hal_published_record_must_match_venue(self):
+        doc = {'title_s': ['A Verified Example'], 'authFullName_s': ['Jordan Frécon', 'Saverio Salzo'],
+               'producedDateY_i': 2025, 'halId_s': 'hal-12345678', 'conferenceTitle_s': PAPER['venue']}
+        text = BIB.replace('Proceedings of ICML', PAPER['venue'])
+        client = SimpleNamespace(json=lambda *args, **kwargs: {'response': {'docs': [doc]}}, get=lambda *args, **kwargs: text)
+        self.assertEqual(enrich.hal_bibtex(client, PAPER, {'hal_bibtex': True})[0], text)
+        doc['conferenceTitle_s'] = 'A different workshop'
+        with self.assertRaisesRegex(enrich.FetchError, 'venue does not match'):
+            enrich.hal_bibtex(client, PAPER, {'hal_bibtex': True})
+
+    def test_curated_bibtex_formats_known_fields_without_inventing_identifiers(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(enrich, 'ROOT', Path(temp)):
+            result, text = enrich.curated_bibtex(PAPER, {}, {'status': 'not_found'})
+            entry = enrich.parse_bib(text)
+            self.assertEqual(result['status'], 'curated')
+            self.assertEqual(result['source_kind'], 'curated_metadata')
+            self.assertIn('not a publisher BibTeX export', text)
+            self.assertEqual(entry['year'], '2025')
+            self.assertEqual(entry['author'], 'J. Frecon and S. Salzo')
+            self.assertEqual(entry['booktitle'], PAPER['venue'])
+            self.assertNotIn('doi', entry); self.assertNotIn('pages', entry)
+            self.assertEqual(enrich.bib_issues(PAPER, entry, {}), [])
+            preprint = {**PAPER, 'type': 'preprint'}
+            _, text = enrich.curated_bibtex(preprint, {}, {'status': 'not_found'})
+            entry = enrich.parse_bib(text)
+            self.assertEqual(entry['entrytype'], 'unpublished')
+            self.assertNotIn('booktitle', entry)
+
+    def test_bibtex_only_does_not_query_or_change_historical_counts(self):
+        previous = {'openalex': {'status': 'matched', 'citation_count': 4, 'retrieved_at': '2025-01-01'}}
+        with tempfile.TemporaryDirectory() as temp:
+            manifest = Path(temp) / 'data.yml'; manifest.write_text(yaml.safe_dump({PAPER['id']: previous}))
+            args = SimpleNamespace(cache=Path(temp), offline=True, refresh=False, publication=None, dry_run=False, bibtex_only=True)
+            with patch.object(enrich, 'MANIFEST', manifest), patch.object(enrich, 'SOURCES', Path(temp) / 'none'), patch.object(enrich, 'inventory', return_value=[PAPER]), patch.object(enrich, 'official_record', return_value=None), patch.object(enrich, 'get_bibtex', return_value=({'status': 'preserved'}, None)), patch.object(enrich, 'get_citations') as query, contextlib.redirect_stdout(io.StringIO()):
+                enrich.run(args)
+                query.assert_not_called()
+            self.assertEqual(yaml.safe_load(manifest.read_text())[PAPER['id']]['openalex'], previous['openalex'])
 
     def test_html_export_is_extracted_and_official_author_order_preserved(self):
         client = SimpleNamespace(get=lambda *args, **kwargs: '<html><pre>' + BIB + '</pre></html>')

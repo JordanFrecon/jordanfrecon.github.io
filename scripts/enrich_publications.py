@@ -326,10 +326,10 @@ def verify_bib_record(paper, entry, record, rules):
     return issues
 
 
-def hal_preprint_bib(client, paper, rules):
-    """Export HAL BibTeX only for locally designated preprints, never published papers."""
-    if paper['type'] != 'preprint':
-        raise FetchError('HAL BibTeX is only enabled for preprints')
+def hal_bibtex(client, paper, rules):
+    """Export HAL BibTeX for preprints or an explicitly verified published record."""
+    if paper['type'] != 'preprint' and not rules.get('hal_bibtex'):
+        raise FetchError('HAL BibTeX is only enabled for preprints or explicitly verified records')
     endpoint = 'https://api.hal.science/search/'
     hal_url = rules.get('hal') or paper.get('hal')
     if hal_url:
@@ -343,7 +343,7 @@ def hal_preprint_bib(client, paper, rules):
     else:
         query = 'title_t:' + json.dumps(paper['title'], ensure_ascii=False)
     data = client.json(endpoint, params={'q': query, 'wt': 'json', 'rows': 5,
-        'fl': 'halId_s,title_s,authFullName_s,producedDateY_i,uri_s,doiId_s'}, bib=True, allow_hal=True)
+        'fl': 'halId_s,title_s,authFullName_s,producedDateY_i,uri_s,doiId_s,conferenceTitle_s,journalTitle_s'}, bib=True, allow_hal=True)
     matches = [doc for doc in data.get('response', {}).get('docs', [])
         if max(similarity(title, paper['title']) for title in doc.get('title_s', [''])) >= .95
         and author_check(split_authors(paper['authors']), doc.get('authFullName_s', []))[0]
@@ -351,6 +351,10 @@ def hal_preprint_bib(client, paper, rules):
     if len(matches) != 1:
         raise FetchError('No unique HAL preprint matched the title, authors and year')
     doc = matches[0]
+    if paper['type'] != 'preprint':
+        venue = doc.get('conferenceTitle_s') or doc.get('journalTitle_s') or ''
+        if not any(norm(alias) in norm(venue) for alias in VENUE_ALIASES.get(paper.get('publication'), [paper['venue']])):
+            raise FetchError('HAL venue does not match this publication')
     if not re.fullmatch(r'hal-\d+', doc.get('halId_s', '')):
         raise FetchError('invalid HAL identifier in response')
     text = client.get(endpoint, params={'q': 'halId_s:' + doc['halId_s'], 'wt': 'bibtex', 'rows': 1}, bib=True, allow_hal=True)
@@ -365,6 +369,10 @@ def hal_preprint_bib(client, paper, rules):
             issues.append('BibTeX title differs from HAL record')
         if doi(entry.get('doi')) != doi(doc.get('doiId_s')):
             issues.append('BibTeX DOI differs from HAL record')
+        if paper['type'] != 'preprint':
+            exported_venue = entry.get('booktitle') or entry.get('journal') or ''
+            if not (norm(venue) in norm(exported_venue) or norm(exported_venue) in norm(venue) or similarity(venue, exported_venue) >= .65):
+                issues.append('BibTeX venue differs from HAL record')
     if issues:
         raise FetchError('; '.join(issues))
     return text, endpoint + '?' + urlencode({'q': 'halId_s:' + doc['halId_s'], 'wt': 'bibtex', 'rows': 1})
@@ -381,7 +389,7 @@ def get_bibtex(client, paper, rules, record, old):
         issues = verify_bib_record(paper, entry, record, rules)
         if not issues:
             result = {'status': 'preserved', 'path': '/' + path.relative_to(ROOT).as_posix(), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'verified_against': record.get('URL') if record else rules.get('official_url'), 'verification': 'official_record' if record else 'existing_metadata'}
-            if old.get('path') == result['path'] and old.get('status') in {'retrieved', 'preserved'} and old.get('sha256') == result['sha256']:
+            if old.get('path') == result['path'] and old.get('status') in {'retrieved', 'preserved', 'curated'} and old.get('sha256') == result['sha256']:
                 result = old
             return result, None
         previous.append({'path': '/' + path.relative_to(ROOT).as_posix(), 'issues': issues})
@@ -391,13 +399,15 @@ def get_bibtex(client, paper, rules, record, old):
     attempts = []
     is_preprint = paper['type'] == 'preprint'
     if is_preprint:
-        attempts.append(lambda: hal_preprint_bib(client, paper, rules))
+        attempts.append(lambda: hal_bibtex(client, paper, rules))
     if not is_preprint and rules.get('bibtex_url'):
         attempts.append(lambda: publisher_bib(client, rules['bibtex_url']))
     if not is_preprint and rules.get('official_url') and 'openreview.net/' not in rules['official_url']:
         attempts.append(lambda: publisher_bib(client, rules['official_url']))
     if not is_preprint and rules.get('openreview_id'):
         attempts.append(lambda: openreview_bib(client, rules['openreview_id']))
+    if not is_preprint and rules.get('hal_bibtex'):
+        attempts.append(lambda: hal_bibtex(client, paper, rules))
     identifier = doi((record or {}).get('DOI') or rules.get('doi') or paper.get('doi'))
     if identifier and not is_preprint:
         if identifier.startswith('10.1007/'):
@@ -431,6 +441,8 @@ def get_bibtex(client, paper, rules, record, old):
                 result['source_kind'] = 'hal_preprint'
                 if int(entry['year']) != int(paper['year']):
                     result['record_note'] = f"HAL export year {entry['year']} is preserved; curated page year {paper['year']} is unchanged."
+            elif urlsplit(source).hostname in HAL_API_HOSTS:
+                result['source_kind'] = 'hal_record'
             if not ordered:
                 result['metadata_note'] = 'The official author order differs from curated page metadata; the official order is preserved in BibTeX.'
             if rules.get('record_note'):
@@ -440,6 +452,37 @@ def get_bibtex(client, paper, rules, record, old):
             errors.append(str(error))
     reason = 'No validated HAL preprint BibTeX export found.' if is_preprint else 'No validated official BibTeX export found.'
     return {'status': 'not_found', 'reason': reason, 'existing_issues': previous, 'details': sorted(set(errors))}, None
+
+
+def curated_bibtex(paper, rules, missing):
+    """Format known, author-curated metadata when no matching export is available."""
+    path = ROOT / 'download' / (paper['id'] + '.bib')
+    if path.exists():
+        return missing, None
+    entry_type = {'journal': 'article', 'conference': 'inproceedings', 'workshop': 'inproceedings',
+                  'preprint': 'unpublished', 'unpublished': 'unpublished', 'thesis': 'phdthesis'}.get(paper['type'], 'misc')
+    fields = {'ENTRYTYPE': entry_type, 'ID': paper['id'], 'title': '{' + paper['title'] + '}',
+              'author': ' and '.join(split_authors(paper['authors'])), 'year': str(paper['year'])}
+    if paper['type'] in {'conference', 'workshop', 'journal'}:
+        fields['journal' if paper['type'] == 'journal' else 'booktitle'] = paper['venue']
+    elif paper['type'] in {'preprint', 'unpublished'}:
+        fields['note'] = 'Preprint'
+    # Explicit reviewed corrections may use original author materials, never guesses.
+    fields.update(rules.get('bibtex_fields', {}))
+    entry = {k.lower(): v for k, v in fields.items()}
+    issues = bib_issues(paper, entry, rules)
+    if issues:
+        raise FetchError('Cannot format curated BibTeX: ' + '; '.join(issues))
+    database = bibtexparser.bibdatabase.BibDatabase()
+    database.entries = [fields]
+    text = '% Formatted from author-curated metadata; not a publisher BibTeX export.\n' + bibtexparser.dumps(database)
+    result = {'status': 'curated', 'path': '/' + path.relative_to(ROOT).as_posix(),
+              'source_kind': 'curated_metadata', 'source': rules.get('metadata_source') or '_publications/' + paper['id'] + '.md',
+              'sha256': hashlib.sha256(text.encode()).hexdigest(),
+              'verified_fields': {k: v for k, v in fields.items() if k not in {'ID', 'ENTRYTYPE'}},
+              'record_note': 'Formatted from existing author-curated metadata; unavailable DOI, pages and publisher details are omitted.',
+              'export_search': missing}
+    return result, text
 
 
 def work_authors(work):
@@ -558,6 +601,8 @@ def run(args):
         except FetchError as error:
             result['official_record_note'] = str(error)
         bib, text = get_bibtex(client, paper, rules, record, old.get('bibtex', {}))
+        if not bib.get('path') and getattr(args, 'fill_from_metadata', False):
+            bib, text = curated_bibtex(paper, rules, bib)
         result['bibtex'] = bib
         if text and not args.dry_run:
             atomic_text(ROOT / bib['path'].lstrip('/'), text)
@@ -566,19 +611,23 @@ def run(args):
         elif bib.get('path'):
             counts['existing_bibtex_files_retained'] += 1
         counts['bibtex_' + bib['status']] += 1
-        try:
-            result['openalex'] = get_citations(client, paper, rules, record)
-        except FetchError as error:
-            previous = old.get('openalex', {})
-            if previous.get('status') == 'matched' and old.get('publication_fingerprint') == fingerprint:
-                result['openalex'] = {**previous, 'last_refresh_status': 'error', 'last_refresh_error': str(error), 'last_attempted_at': datetime.now(timezone.utc).date().isoformat()}
-            else:
-                result['openalex'] = {'status': 'error', 'citation_count': None, 'checked_at': datetime.now(timezone.utc).date().isoformat(), 'reason': str(error)}
-        counts['openalex_' + result['openalex']['status']] += 1
+        if getattr(args, 'bibtex_only', False):
+            result['openalex'] = old.get('openalex', {'status': 'not_requested', 'citation_count': None})
+        else:
+            try:
+                result['openalex'] = get_citations(client, paper, rules, record)
+            except FetchError as error:
+                previous = old.get('openalex', {})
+                if previous.get('status') == 'matched' and old.get('publication_fingerprint') == fingerprint:
+                    result['openalex'] = {**previous, 'last_refresh_status': 'error', 'last_refresh_error': str(error), 'last_attempted_at': datetime.now(timezone.utc).date().isoformat()}
+                else:
+                    result['openalex'] = {'status': 'error', 'citation_count': None, 'checked_at': datetime.now(timezone.utc).date().isoformat(), 'reason': str(error)}
+            counts['openalex_' + result['openalex']['status']] += 1
         if record:
             result['official_record'] = {k: record[k] for k in ['DOI', 'URL', 'title', 'author', 'container-title', 'page', 'published', 'published-print', 'published-online'] if record.get(k)}
         manifest[key] = result
-        print(f"{key}: BibTeX {bib['status']}; OpenAlex {result['openalex']['status']}", flush=True)
+        message = 'not refreshed' if getattr(args, 'bibtex_only', False) else result['openalex']['status']
+        print(f"{key}: BibTeX {bib['status']}; OpenAlex {message}", flush=True)
         # Save progress atomically so an interrupted/rate-limited run remains useful.
         if not args.dry_run:
             atomic_text(MANIFEST, yaml.safe_dump(dict(sorted(manifest.items())), allow_unicode=True, sort_keys=False, width=100))
@@ -592,4 +641,6 @@ if __name__ == '__main__':
     parser.add_argument('--offline', action='store_true', help='Read cached HTTP responses only; never use the network.')
     parser.add_argument('--refresh', action='store_true', help='Refresh cached HTTP responses, retaining valid local BibTeX files.')
     parser.add_argument('--dry-run', action='store_true', help='Do not write BibTeX files or the Jekyll data file.')
+    parser.add_argument('--bibtex-only', action='store_true', help='Update BibTeX without requesting OpenAlex counts; retain historical local counts.')
+    parser.add_argument('--fill-from-metadata', action='store_true', help='Fill remaining gaps using known publication metadata, with explicit provenance.')
     run(parser.parse_args())

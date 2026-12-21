@@ -24,16 +24,43 @@
   verified_pages: 83470--83495
   record_note: NeurIPS official BibTeX lists pages 83470--83495; Crossref lists 93066–93091. Publisher
     export takes priority.
+2025_Gao_B_p-gretsi_koopman:
+  hal_bibtex: true
+2025_Gao_B_w-colt_csouc:
+  hal_bibtex: true
 2025_Mezidi_AR_p-icml_bno:
   official_url: https://proceedings.mlr.press/v267/mezidi25a.html
 2025_Mezidi_AR_w-diffsys_drhybrid:
   official_url: https://openreview.net/forum?id=98TUbfhYqy
   openreview_id: 98TUbfhYqy
+  hal_bibtex: true
+  hal: https://hal.science/hal-05343823
 2025_Venturini_S_j-tmlr_mib:
   official_url: https://openreview.net/forum?id=A1R1cQ93Cb
   openreview_id: A1R1cQ93Cb
+  metadata_source: https://jordan-patracone.com/download/2025_Venturini_S_j-tmlr_mib.pdf
+  bibtex_fields:
+    author: Sara Venturini and Marianna De Santis and Jordan Patracone and Martin Schmidt and Francesco Rinaldi and Saverio Salzo
+    url: https://openreview.net/forum?id=A1R1cQ93Cb
 2026_Mezidi_AR_p-icml_hybridprox:
   official_url: https://proceedings.mlr.press/v306/mezidi26a.html
 2026_Pinto_D_w-axiom_gibbs:
   official_url: https://openreview.net/forum?id=la30jCCN1h
   openreview_id: la30jCCN1h
+  hal_bibtex: true
+2018_Frecon_J_p-icml_iglsbo:
+  metadata_source: https://jordan-patracone.com/download/2018_Frecon_J_p-icml_iglsbo.pdf
+  bibtex_fields:
+    author: Jordan Frecon and Saverio Salzo and Massimiliano Pontil
+2021_Frecon_J_p-CAp_adl:
+  metadata_source: download/2021_Frecon_J_p-CAp_adl.txt
+  bibtex_fields:
+    author: Jordan Frecon and Lucas Anquetil and Gilles Gasso and Stéphane Canu
+2021_Frecon_J_p-CAp_soowb:
+  metadata_source: download/2021_Frecon_J_p-CAp_soowb.txt
+  bibtex_fields:
+    author: Jordan Frecon and Riccardo Grazzi and Saverio Salzo and Massimiliano Pontil
+2024_Mezidi_AR_w-fmia_bno:
+  metadata_source: https://www.dataia.eu/sites/default/files/Pre%CC%81sentation-DATAIA.pdf
+  bibtex_fields:
+    author: Abdel-Rahim Mezidi and Rémi Emonet and Jordan Frecon and Amaury Habrard and Saverio Salzo and Marc Sebban

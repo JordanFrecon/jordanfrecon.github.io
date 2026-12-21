@@ -326,13 +326,6 @@
   .publication-copy-status:empty { display: none; }
 
   .publication-citation-download { color: var(--pub-accent); }
-  .publication-citations {
-    margin-left: auto;
-    color: var(--pub-muted);
-    white-space: nowrap;
-
-    &:hover { color: var(--pub-muted); }
-  }
 
   .publications-empty {
     margin: 1.75rem 0;
@@ -366,7 +359,6 @@
     .publication-filter { padding: .3rem .55rem; font-size: var(--text-filter); }
     .publication-row { padding: 1rem 0; }
     .publication-panel { padding: .7rem .8rem; }
-    .publication-citations { margin-left: 0; }
   }
 }
 

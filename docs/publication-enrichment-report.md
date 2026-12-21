@@ -2,6 +2,44 @@
 
 Retrieval: 21 December 2026. Scope: all 42 publication records. Publication front matter was not modified.
 
+## Current state: complete BibTeX, no citation counts
+
+Citation counts and OpenAlex links have been removed from every publication list and individual page. Historical audit data remains local and is not used by the templates. The following earlier sections record the initial retrieval history, not the current display.
+
+All **42 publication records now have a working BibTeX entry**:
+
+| Source | Entries |
+| --- | ---: |
+| Existing valid entries, unchanged | 14 |
+| Retrieved publisher, DOI-service or HAL exports | 17 |
+| Minimal entries from existing metadata / author materials | 11 |
+
+This update added 15 files: four verified HAL exports and eleven explicitly marked curated entries. All 36 pre-existing `.bib`/`.txt` files remain byte-for-byte unchanged. No author-maintained publication front matter was changed.
+
+The new HAL exports are for GRETSI 2025 (`hal-05024738`), COLT Predictions and Uncertainty 2025 (`hal-05224472`), DiffSys 2025 (`hal-05343823`) and AXIOM 2026 (`hal-05806077`). Their titles, authors, years and venues match the individual records. COLT’s BibTeX uses the HAL author order (Chrétien before Alata); the page metadata stays unchanged.
+
+Curated entries use known titles, authors, venues and years. They omit unverified DOI, pages, volume and publisher information. The TMLR author order follows the published PDF; the FMIA 2024 entry retains Jordan **Frecon**, as named on the original presentation. The two malformed CAp 2021 legacy entries were left unchanged; valid `.bib` files use the known information without the broken brace syntax.
+
+| Curated entry ID | Basis |
+| --- | --- |
+| `2018_Frecon_J_p-icml_iglsbo` | [Author material](https://jordan-patracone.com/download/2018_Frecon_J_p-icml_iglsbo.pdf) |
+| `2021_Frecon_J_p-CAp_adl` | `download/2021_Frecon_J_p-CAp_adl.txt` |
+| `2021_Frecon_J_p-CAp_soowb` | `download/2021_Frecon_J_p-CAp_soowb.txt` |
+| `2024_Girault_B_p-CAp_pinn` | `_publications/2024_Girault_B_p-CAp_pinn.md` |
+| `2024_Mezidi_AR_p-CAp_bfno` | `_publications/2024_Mezidi_AR_p-CAp_bfno.md` |
+| `2024_Mezidi_AR_w-ercoftac_bno` | `_publications/2024_Mezidi_AR_w-ercoftac_bno.md` |
+| `2024_Mezidi_AR_w-fmia_bno` | [Author material](https://www.dataia.eu/sites/default/files/Pre%CC%81sentation-DATAIA.pdf) |
+| `2025_Venturini_S_j-tmlr_mib` | [Author material](https://jordan-patracone.com/download/2025_Venturini_S_j-tmlr_mib.pdf) |
+| `2026_Gao_B_p-iclr_hedgeDM` | `_publications/2026_Gao_B_p-iclr_hedgeDM.md` |
+| `2026_Mitarchuk_V_preprint_gen` | `_publications/2026_Mitarchuk_V_preprint_gen.md` |
+| `2026_Zouaoui_Z_w-optique-bfc_scattering` | `_publications/2026_Zouaoui_Z_w-optique-bfc_scattering.md` |
+
+Workshop HAL links that identify differently titled conference papers were not reused as their BibTeX entries. No independent publication/acceptance record was found for the ICLR 2027 entry, so its title, venue and year remain those provided in the author-maintained metadata; no acceptance or additional bibliographic details were inferred.
+
+The maintenance command is `python3 scripts/enrich_publications.py --bibtex-only --fill-from-metadata`. It preserves existing entries and historical counts, performs no OpenAlex requests, and records the source of each new BibTeX file. All 18 deterministic tests pass; the website is also checked with an isolated Jekyll render and browser interactions.
+
+## Historical retrieval notes
+
 ## HAL preprint update
 
 Following the revised request, HAL BibTeX is now allowed for preprints. Three entries were retrieved and validated against HAL metadata:

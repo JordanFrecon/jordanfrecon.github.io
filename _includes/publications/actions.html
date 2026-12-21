@@ -30,6 +30,5 @@
     {% if include.bib_file %}
       <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ include.panel_id }}-bib">{% include publications/icon.html name='bibtex' %}BibTeX{% include publications/icon.html name='chevron' %}</button>
     {% endif %}
-    {% include publications/citations.html publication=action_publication %}
   {% endif %}
 </div>
