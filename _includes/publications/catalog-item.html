@@ -19,39 +19,12 @@
       {% endif %}
       {% include publications/ranking.html venue=publication_venue type=publication_type %}
     </div>
-    <div class="publication-actions">
-      {% if publication_type != "unpublished" %}
-        {% if article_url != "" %}
-          <a class="publication-action no-underline" href="{{ article_url | escape }}">Article</a>
-        {% endif %}
-        {% if publication.doi %}
-          <a class="publication-action no-underline" href="https://doi.org/{{ publication.doi }}">DOI</a>
-        {% endif %}
-        {% if publication.toolbox %}
-          <a class="publication-action no-underline" href="{{ publication.toolbox }}">Code</a>
-        {% endif %}
-        {% if publication.spotlight %}
-          <a class="publication-action no-underline" href="{{ publication.spotlight }}">Spotlight</a>
-        {% endif %}
-        {% if publication_bib_file %}
-          <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ panel_id }}-bib">BibTeX</button>
-        {% endif %}
-      {% endif %}
-      {% if abstract != "" %}
-        <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ panel_id }}-abstract">Abstract</button>
-      {% endif %}
-      {% if publication_type != "unpublished" %}
-        {% include publications/citations.html publication=publication %}
-      {% endif %}
-    </div>
+    {% include publications/actions.html publication=publication type=publication_type article_url=article_url abstract=abstract panel_id=panel_id bib_file=publication_bib_file %}
     {% if abstract != "" %}
       <div class="publication-panel publication-abstract" id="{{ panel_id }}-abstract" hidden>{{ publication.content | markdownify }}</div>
     {% endif %}
     {% if publication_type != "unpublished" and publication_bib_file %}
-      <div class="publication-panel" id="{{ panel_id }}-bib" data-citation-url="{{ publication_bib_path | relative_url }}" hidden>
-        <pre tabindex="0"><code>Loading citation…</code></pre>
-        <a class="publication-citation-download no-underline" href="{{ publication_bib_path | relative_url }}" download>Download BibTeX</a>
-      </div>
+      {% include publications/bibtex-panel.html panel_id=panel_id path=publication_bib_path %}
     {% endif %}
   </div>
 </li>

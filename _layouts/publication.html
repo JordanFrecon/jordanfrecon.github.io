@@ -22,36 +22,10 @@ layout: default
    {% include publications/resolve-bibtex.html publication=page %}
    <div class="publication-downloads publications-page" data-publication-list>
    <h2 id="downloads">Downloads</h2>
-   <p class="publication-actions">
-     {% capture article_url %}{% include publications/article-url.html publication=page %}{% endcapture %}
-     {% if article_url != "" %}
-     <a href="{{ article_url | escape }}"><i class="far fa-file-alt"></i> Article</a>
-     {% endif %}
-     {% if page.supplementary %}
-     <a href="/download/{{ page.slug }}_supp.pdf"><i class="far fa-file-pdf"></i> Supplementary</a>
-     {% endif %}
-     {% if page.slides %}
-     <a href="/download/{{ page.slug }}_slides.pdf"><i class="far fa-file-pdf"></i> Slides</a>
-     {% endif %}
-     {% if page.poster %}
-     <a href="/download/{{ page.slug }}_poster.pdf"><i class="far fa-file-pdf"></i> Poster</a>
-     {% endif %}
-     {% if publication_bib_file %}
-     <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ page.slug }}-bib">BibTeX</button>
-     {% endif %}
-     {% if page.doi %}
-     <a href="http://dx.doi.org/{{ page.doi }}"><i class="fas fa-external-link-alt"></i> DOI</a>
-     {% endif %}
-     {% if page.toolbox %}
-     <a href="{{ page.toolbox }}"><i class="fab fa-github"></i> Toolbox</a>
-     {% endif %}
-     {% include publications/citations.html publication=page %}
-   </p>
+   {% capture article_url %}{% include publications/article-url.html publication=page %}{% endcapture %}
+   {% include publications/actions.html publication=page type=publication_type article_url=article_url panel_id=page.slug bib_file=publication_bib_file %}
    {% if publication_bib_file %}
-   <div class="publication-panel" id="{{ page.slug }}-bib" data-citation-url="{{ publication_bib_path | relative_url }}" hidden>
-     <pre tabindex="0"><code>Loading citation…</code></pre>
-     <a class="publication-citation-download no-underline" href="{{ publication_bib_path | relative_url }}" download>Download BibTeX</a>
-   </div>
+     {% include publications/bibtex-panel.html panel_id=page.slug path=publication_bib_path %}
    {% endif %}
    </div>
    <script src="{{ '/assets/js/publications.js' | relative_url }}" defer></script>

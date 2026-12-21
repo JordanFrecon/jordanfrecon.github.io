@@ -1,0 +1,35 @@
+{% assign action_publication = include.publication %}
+<div class="publication-actions">
+  {% if include.type != 'unpublished' %}
+    {% if include.article_url != '' %}
+      <a class="publication-action no-underline" href="{{ include.article_url | escape }}">{% include publications/icon.html name='article' %}Article</a>
+    {% endif %}
+    {% if action_publication.toolbox %}
+      <a class="publication-action no-underline" href="{{ action_publication.toolbox }}">{% include publications/icon.html name='code' %}Code</a>
+    {% endif %}
+    {% if action_publication.doi %}
+      <a class="publication-action no-underline" href="https://doi.org/{{ action_publication.doi }}">{% include publications/icon.html name='external' %}DOI</a>
+    {% endif %}
+    {% if action_publication.supplementary %}
+      <a class="publication-action no-underline" href="{{ '/download/' | append: action_publication.slug | append: '_supp.pdf' | relative_url }}">{% include publications/icon.html name='article' %}Supplementary</a>
+    {% endif %}
+    {% if action_publication.slides %}
+      <a class="publication-action no-underline" href="{{ '/download/' | append: action_publication.slug | append: '_slides.pdf' | relative_url }}">{% include publications/icon.html name='article' %}Slides</a>
+    {% endif %}
+    {% if action_publication.poster %}
+      <a class="publication-action no-underline" href="{{ '/download/' | append: action_publication.slug | append: '_poster.pdf' | relative_url }}">{% include publications/icon.html name='article' %}Poster</a>
+    {% endif %}
+    {% if action_publication.spotlight %}
+      <a class="publication-action no-underline" href="{{ action_publication.spotlight }}">{% include publications/icon.html name='external' %}Spotlight</a>
+    {% endif %}
+  {% endif %}
+  {% if include.abstract and include.abstract != '' %}
+    <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ include.panel_id }}-abstract">{% include publications/icon.html name='abstract' %}Abstract{% include publications/icon.html name='chevron' %}</button>
+  {% endif %}
+  {% if include.type != 'unpublished' %}
+    {% if include.bib_file %}
+      <button class="publication-action" type="button" data-publication-toggle aria-expanded="false" aria-controls="{{ include.panel_id }}-bib">{% include publications/icon.html name='bibtex' %}BibTeX{% include publications/icon.html name='chevron' %}</button>
+    {% endif %}
+    {% include publications/citations.html publication=action_publication %}
+  {% endif %}
+</div>

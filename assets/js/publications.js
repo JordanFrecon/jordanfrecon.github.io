@@ -13,6 +13,8 @@
         if (!response.ok) throw new Error("Citation unavailable");
         panel.querySelector("code").textContent = await response.text();
         panel.dataset.citationLoaded = "true";
+        const copy = panel.querySelector("[data-publication-copy]");
+        if (copy) copy.disabled = false;
       } catch {
         panel.querySelector("code").textContent = "Could not load the citation. Use the download link below.";
         delete panel.dataset.citationLoaded;
@@ -20,13 +22,47 @@
     };
 
     // Abstract and BibTeX panels also work in lists without search controls.
-    catalog.addEventListener("click", (event) => {
+    catalog.addEventListener("click", async (event) => {
       const toggle = event.target.closest("[data-publication-toggle]");
       if (toggle) {
         const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+        if (!panel) return;
         panel.hidden = !panel.hidden;
         toggle.setAttribute("aria-expanded", String(!panel.hidden));
         if (!panel.hidden) loadCitation(panel);
+      }
+      const copy = event.target.closest("[data-publication-copy]");
+      if (copy && !copy.disabled) {
+        const panel = copy.closest("[data-citation-url]");
+        if (!panel || panel.dataset.citationLoaded !== "true") return;
+        const text = panel.querySelector("code").textContent;
+        const status = panel.querySelector("[data-citation-status]");
+        status.textContent = "";
+        copy.disabled = true;
+        try {
+          try {
+            if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+            await navigator.clipboard.writeText(text);
+          } catch {
+            // Support browsers or contexts that restrict the Clipboard API.
+            const field = document.createElement("textarea");
+            field.value = text;
+            field.style.cssText = "position:fixed;top:-9999px;opacity:0";
+            document.body.appendChild(field);
+            try {
+              field.select();
+              if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+            } finally {
+              field.remove();
+            }
+          }
+          status.textContent = "Copied to clipboard.";
+        } catch {
+          status.textContent = "Could not copy. Select the citation text to copy it.";
+        } finally {
+          copy.disabled = false;
+          copy.focus({ preventScroll: true });
+        }
       }
     });
     if (!catalog.matches("[data-publication-catalog]")) return;

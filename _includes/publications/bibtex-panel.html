@@ -1,0 +1,11 @@
+<div class="publication-panel publication-bibtex" id="{{ include.panel_id }}-bib" data-citation-url="{{ include.path | relative_url }}" hidden>
+  <div class="publication-panel-header">
+    <strong class="publication-panel-title">BibTeX</strong>
+    <div class="publication-panel-tools">
+      <button class="publication-action" type="button" data-publication-copy disabled>{% include publications/icon.html name='copy' %}Copy</button>
+      <a class="publication-action publication-citation-download no-underline" href="{{ include.path | relative_url }}" download>{% include publications/icon.html name='download' %}Download</a>
+    </div>
+  </div>
+  <pre tabindex="0"><code>Loading citation…</code></pre>
+  <p class="publication-copy-status" data-citation-status role="status" aria-live="polite"></p>
+</div>
