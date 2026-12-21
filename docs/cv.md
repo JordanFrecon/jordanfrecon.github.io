@@ -1,135 +1,180 @@
-# Automatic CV
+# Automatic academic CV
 
-The CV contains the header, **Academic appointments & education**, **Research funding and leadership**, and **Publications**. Typst generates an English A4 PDF, including the 2021 IIT external-collaborator appointment documented in the About biography. The six visible website timeline entries keep their existing content and logos.
+The CV is generated from the website’s structured data with Typst, then included
+in the existing Jekyll/Pages deployment. Edit the shared sources rather than the
+PDF or a second CV database. Generated PDFs and caches are ignored by Git.
 
 ## Shared sources
 
 | Information | Authoritative source |
 | --- | --- |
-| Name | `_config.yml`: `title` |
-| Email and documented professional identifiers | `_config.yml`: `author` |
-| Website URL | `_config.yml`: `url` if set; otherwise `CNAME` |
-| Current appointment, research field and PDF path | `_data/profile.yml` |
-| Dates, positions, degrees and affiliations | `_data/timeline.yml` |
-| Research funding, roles, periods and project titles | `_grants/*.md` front matter |
-| Publications, authors, years and supervised author IDs | `_publications/*.md` front matter |
-| Venue names, types and verified rankings | `_data/venues.yml` |
-| Supervised author names and aliases | `_data/students.yml` |
-| Additional verified publication links | `_data/publication_sources.yml` |
-| PDF layout | `cv/cv.typ` |
-| Compiler version and official release checksum | `cv/toolchain.json` |
+| Name, email, optional professional identifiers | `_config.yml`: `title`, `author` |
+| Website and base path | `_config.yml`: `url`, `baseurl`; `CNAME` fallback |
+| Current appointment, previous surname, research statement, PDF path | `_data/profile.yml` |
+| Appointments, degrees, institutions, header logos | `_data/timeline.yml` |
+| Research themes informing the shared statement | `_research/*.md` |
+| Funding and project roles | `_grants/*.md` |
+| Scientific coordination roles | `_data/responsibilities.yaml`; grant `responsibility_id` references |
+| People, supervision status, short topics, co-supervisors, subsequent positions | `_data/students.yml` |
+| Papers, author order, supervision associations, acceptance status | `_publications/*.md` |
+| Venue names and types | `_data/venues.yml` |
+| Official paper URLs and DOI supplements | `_data/publication_sources.yml`, existing `download/*.bib` / `*.txt` |
+| Lectures and workshop presentations | `_data/invited_talks.yaml`, `_data/presentations.yaml` |
+| Event organization, reviewing, outreach | `_data/scientific_animation.yaml`, `_data/reviews.yaml`, `_data/dissemination.yaml` |
+| Teaching and coordination | `_data/teaching_load.yml`, earlier `_data/teaching.yml` |
+| English labels and institutional spelling | `_data/teaching_load_translations.yml` |
+| Course materials, academic levels and title associations | `_courses/*.md` |
+| Presentation, bundled fonts and pinned compiler | `cv/cv.typ`, `cv/fonts/`, `cv/toolchain.json` |
 
-Timeline descriptions are structured `details` rather than embedded HTML. Each detail has a `label` and either a `value` or a list of institution `parts`. About renders these details, while the CV selects concise institutions and short research summaries from the same data. Supervisors and lengthy project descriptions are omitted; the short PhD title is retained. `show_in_about: false` keeps supplementary documented facts out of the visible timeline; they remain available to the CV. An optional `degree` field supplies the precise degree wording to the CV and biography without changing the visible timeline’s short title. Each entry has a stable, unique `id`; `profile.current_appointment` selects the ongoing role and affiliations used by both About and the CV header.
+The homepage and CV consume the same `profile.research_statement`. It describes
+the website’s current research themes; the CV does not print a long topic list.
+The About page’s visible timeline remains unchanged. Its two associate-professor
+records share `position_group` and form one 2022–Present CV appointment, retaining
+the MALICE affiliation since 2023. Supplementary details can use
+`show_in_about: false` without being hidden from the CV.
 
-Records sharing a `position_group` are combined only in the CV. The two associate-professor records become one 2022–Present appointment, using the latest affiliations with “since 2023.” Their website entries stay separate. All seven source records are represented by six CV rows; the generated `source_ids` retain the correspondence. A detail’s optional `short_name` supplies a compact institutional name without altering the website text.
+## Organization and typography
 
-Edit these shared sources, not a second CV database. The About introduction derives its current role and affiliations from the same appointment as the CV. The older `timeline (copie).yml` backup is not used.
+The eight sections are Education and professional experience; Research interests;
+Research funding and projects; Research supervision; Publications; Invited talks
+and seminars; Academic service; Teaching. Appointments and education share one
+reverse chronological timeline with right-aligned dates. Event organization and
+outreach are retained under Academic service; teaching coordination leads Teaching.
 
-## Research funding and leadership
+Poppins is bundled with its SIL Open Font License for reproducible compilation
+with system fonts disabled. The palette uses `#315E51` accents, `#202523` main text,
+`#535E58` secondary text and `#E3EBE6` separators on white. Institutional logos are
+restricted to the header and preserve their aspect ratios. Font sizes and entry
+spacing favor readability without targeting a fixed page count.
 
-The generator reads all grant records directly from the website’s `_grants` collection,
-including completed awards. It groups them by PI, Co-PI and Partner, sorting each group
-by starting year, newest first (then title and identifier for stable ties). The two
-UNIKPiML awards remain separate because they have different funders and funding.
+There are no forced page breaks. Section/subsection blocks are sticky, individual
+entries are unbreakable, and page headers query Typst metadata to show the section
+name followed by “(continued)” when necessary. Footers retain the name and page
+number. Publication titles, authors and venues stay on the same page.
 
-Each compact entry contains its title, dates, optional project subtitle, funder and
-recorded funding. Missing amounts are omitted; annual amounts such as `€8k/year` and
-non-monetary support such as `1 PhD` are retained verbatim. No funding totals or
-assumptions about personal versus consortium shares are added. Grant Markdown bodies,
-logos and publication lists are not imported. The section begins on a new page,
-with individual entries kept together and role headings attached to their first entry.
+## Funding and supervision
 
-Edit the existing grant front matter to update the CV automatically through the same
-GitHub Actions build. A malformed record, unsupported role or invalid year fails the
-build rather than silently dropping an award.
+Funding is grouped by PI, Co-PI and Partner, newest first. MONALISA and DYNAMO are
+prominent, with acronym, programme and full title. DYNAMO’s scientific coordination
+role and French–Italian institutional context are resolved through its shared
+responsibility record and shown once under funding, avoiding a duplicate service
+entry. The two UNIKPiML awards
+remain separate: they have different funders and funding sources.
 
-## Publications
+Unqualified amounts are **omitted** from the CV. Existing website amounts remain
+unchanged. To show a confirmed amount, use `amount_scope: team` or
+`amount_scope: consortium` with the existing `amount`, or provide explicit
+`team_amount` and/or `consortium_amount` fields. The CV labels these “Team funding”
+and “Consortium budget” and never calculates a combined total. Scope must be
+confirmed rather than inferred from the investigator role.
 
-All records in `_publications` are included, including preprints, workshops and the
-thesis. The section begins on a new page and uses compact numbered entries with year
-headings. Titles, author order and spelling, and publication years are taken verbatim
-from front matter, including the former surname Frécon/Frecon. The year field governs
-ordering even when it differs from the filename prefix.
+Supervision separates PhD students, postdoctoral researchers and research interns,
+then current/former members. Explicit `status` fields take priority; internship
+status can be inferred from documented month ranges at build time. Upcoming and
+unspecified periods remain distinct rather than being silently omitted or called
+former. Postdoc/PhD entries use `research_topics` (falling back to the documented
+project title), retain co-supervisors and subsequent positions, and select concrete
+publication outcomes through `supervised_authors`. Accepted outcomes are labelled;
+workshops remain identified as workshops. Internships use a more compact layout.
 
-The ordering matches the website: newest years first, then A*/Q1, A/Q2, preprints,
-and all remaining entries within each year. Filename ties follow the website’s
-reverse order. Venue names, acronyms, types and verified ranks come from the shared
-venue catalogue. An explicit type override cannot inherit a different venue type’s
-ranking. Ranking labels link to their documented source.
+## Publications and status
 
-The CV author’s name is bold; names matched through each publication’s
-`supervised_authors` IDs and the shared student aliases are underlined. Duplicate
-student records for successive supervision periods share their aliases. Unknown or
-unmatched supervised-author references fail clearly rather than underline the wrong
-person. A short note explains the underlining once, at the beginning of the section.
+The CV groups papers into peer-reviewed journal articles; international
+peer-reviewed conference proceedings; preprints; workshops and other scientific
+communications. Each category is reverse chronological. The website’s existing
+publication ordering and ranking UI are unchanged; rankings, quartiles and citation
+counts are omitted from the CV.
 
-Paper titles are clickable. Link precedence is: available local PDF unless `nopdf`
-is true; explicit PDF URL; HAL/arXiv record; documented supplementary HAL record;
-DOI; official publication record; existing website publication page. The local PDF
-and website links respect the configured website/base URL. No external API requests
-are needed to generate the publication section. Abstracts, grant associations,
-thumbnails, citation counts and BibTeX contents are not printed.
+The database has 42 records. The CV prints 41 papers in the four categories and
+links the doctoral thesis under Education and professional experience instead of creating a redundant thesis
+publication category. Your names under both surnames are bold; explicitly matched
+supervised authors are underlined, explained once at the section’s start.
 
-## Build locally
+Set a publication’s `status` to `accepted`, `forthcoming`, `in_press`, `published`,
+`submitted` or `under_review` as appropriate. The ICLR 2027 paper is explicitly
+`accepted`, confirmed by the author, and labelled “Accepted; forthcoming.” A future
+venue/year alone does not establish acceptance: unconfirmed or submitted records
+are shown with the manuscripts and an explicit status label. Publication years
+remain authoritative even if a filename has an older year prefix.
 
-One-time Python dependency setup (Python 3.9+; CI uses Python 3.12):
+Title links prioritize official publication URLs, then DOIs from the shared
+metadata or existing BibTeX. Repository records are used for preprints and where
+no publisher record is documented. Existing local PDF or website links remain the
+fallback when no official record is available; no URLs or identifiers are invented.
+No external API calls are made while generating the CV. Optional `author.orcid`,
+`author.google_scholar` (or `scholar`) and `author.hal` fields produce discreet header
+links when documented; unavailable/unverified identifiers are omitted.
+
+## Teaching, talks and service
+
+Course materials are linked within the corresponding teaching entries, without
+a separate materials list. Matching uses the authored course title and optional
+`teaching_titles` aliases referencing original tracker titles; changing an English
+translation does not break those explicit associations. New materials without
+tracker history remain visible under their institution, without invented dates.
+Hidden drafts are omitted. Course levels retain BSc 3 / MSc 1 / MSc 2 wording.
+
+The tracker takes precedence for years it covers, with legacy records supplying
+earlier teaching. Consecutive academic years are compressed; gaps stay explicit.
+Responsibility and institution labels use the shared English glossary. Hours,
+load reductions, balances and personal leave details are not part of this overview.
+
+Invited talks combine the same sources and date-precision rules as Activities.
+Upcoming/future lectures remain excluded (including SampTA). Available slide and
+recording links stay with their talk. Reviewing is grouped by venue and year,
+merging duplicates; it is not presented as an editorial-board appointment.
+
+## Local command and automated deployment
+
+One-time setup (Python 3.9+; CI uses 3.12):
 
 ```sh
 python3 -m pip install -r scripts/requirements/cv.txt
 ```
 
-Generate the PDF with one command:
+Generate the PDF:
 
 ```sh
 python3 scripts/build_cv.py
 ```
 
-On Linux x86-64, this downloads the pinned Typst compiler from its official GitHub release if needed and verifies its SHA-256 checksum. On other platforms, install the exact version in `cv/toolchain.json` and put it on `PATH`, or set `TYPST_BIN` to that executable. An explicitly supplied compiler with the wrong version fails clearly.
+On Linux x86-64, the script downloads the pinned Typst release if needed and checks
+its SHA-256 checksum. On another platform, install the exact version from
+`cv/toolchain.json` on `PATH`, or set `TYPST_BIN`. No remote fonts or Typst packages
+are needed. The PDF is written atomically to
+`assets/cv/Jordan_Patracone_CV.pdf`; `.cache/cv/` holds generated input and tooling.
 
-The template uses the website’s Poppins typeface, bundled under `cv/fonts/` with its SIL Open Font License and provenance. System fonts are disabled. The palette uses dark green `#315E51`, main text `#202523`, secondary text `#717B76` and separators `#E3EBE6` on white. A compact text timeline has right-aligned dates; the current appointment’s light-background logos appear only in the header, preserving their aspect ratios. The footer contains the name and page number.
+The existing `.github/workflows/jekyll.yml` builds the PDF before Jekyll on pushes
+to master/main, pull requests and `workflow_dispatch`. Only a successful production
+build on the default branch deploys. The PDF and website use the same revision and
+Pages artifact. There are no generated-file commits or second deployment workflow.
+About links to `/assets/cv/Jordan_Patracone_CV.pdf` through `relative_url`.
+GitHub Pages must use **GitHub Actions** as its source.
 
-No remote fonts, Typst packages, creation timestamps or manually maintained CV content are required. Generated input and the compiler are cached under `.cache/cv/`. The PDF is written atomically to:
+The CV sources, scripts, fonts and dependencies are excluded from public output.
+`vendor` must stay excluded because CI installs gems under `vendor/bundle`, whose
+example posts otherwise break the Jekyll build. The legacy, unlinked
+`_bibliography/references.bib` is also excluded from the incompatible Scholar
+converter; blog references continue to use `_data/bibliography.yml`.
 
-```text
-assets/cv/Jordan_Patracone_CV.pdf
-```
-
-The PDF and cache are ignored by Git. There are no generated-file commits. Sources and build scripts are excluded from the public website, while `assets/cv/` is included.
-
-`vendor`, `Gemfile` and `Gemfile.lock` are also excluded. The Ruby setup action installs gems under `vendor/bundle`; without this exclusion Jekyll processes the gems' example posts as website content and fails on their template dates. The published-artifact checker rejects these dependency files as a regression check.
-
-Optional checks, using Poppler (`poppler-utils` on Ubuntu):
+## Verification and limits
 
 ```sh
 python3 -m unittest discover -s tests -p test_cv.py -v
 python3 scripts/check_cv.py
-```
-
-The checker verifies selectable text, career/grant dates, publication years, author order, venues and ranks, source ordering, funding details, A4 size and clickable links. After a normal Jekyll build:
-
-```sh
 python3 scripts/check_cv.py --site-dir _site
 ```
 
-For a project Pages site, pass the build’s base path with `--baseurl /repository-name`. The About link uses Jekyll’s `relative_url` filter, and the checker verifies that the published PDF is byte-identical to the generated one and that the link includes the correct base path.
+The artifact check accepts `--baseurl /repository-name` for project sites. It
+verifies identical generated/published PDFs, the About link, publication inventory,
+local paper/course/slide link targets, source exclusions, content order, dates,
+authors and venues. PDF checks also ensure intact entries, non-orphaned headings,
+continuation headings, A4 pages and name/page footers. Use Poppler’s `pdftoppm` to
+render and visually inspect every page after layout changes.
 
-## GitHub Actions and publication
-
-The existing `.github/workflows/jekyll.yml` is extended; there is one Pages deployment pipeline. Pushes to `master` or `main` and manual `workflow_dispatch` runs build the CV and website. All pull requests validate the same compilation and website output but cannot upload or deploy Pages artifacts.
-
-Only a successful push/manual build on the repository’s actual default branch deploys. The repository currently uses `master`; the previous workflow only watched `main`. Relevant data/template/script changes therefore automatically produce a matching PDF. Other website changes also rebuild the same combined artifact, avoiding an outdated or omitted CV.
-
-The order is: shared-data tests → pinned Typst PDF → PDF checks → Jekyll → published PDF/About-link checks → Pages artifact upload → deployment. Compilation, missing entries, stale output or a broken download link fails the build before deployment. The existing Gemfile and GitHub Pages plugin selection are retained. The unlinked `_bibliography/references.bib` input is excluded from automatic HTML conversion because the legacy Scholar converter is incompatible with modern Ruby; the source remains unchanged, and the blog’s rendered references still use `_data/bibliography.yml`.
-
-The published URL is `/assets/cv/Jordan_Patracone_CV.pdf`, linked as **Download CV (PDF)** from About. The file is part of the deployed `_site` artifact, not only a temporary Actions download. No navigation item is created.
-
-GitHub repository **Settings → Pages → Source** must use **GitHub Actions** for custom artifact deployment. This change does not modify remote repository settings or push commits. Actual Actions execution, environment approvals and public deployment can only be verified after the changes are pushed and the workflow runs.
-
-
-## Validation status
-
-The five-page PDF was compiled and visually inspected. All eight shared-data tests pass, covering the career timeline, 13 grants and 42 publications, automatic propagation of edits, author formatting metadata, ranking/type overrides, omitted unknown amounts and malformed input. The complete production Jekyll build passes with Bundler’s CI `vendor/bundle` layout. The PDF/content/link checks confirm that the published artifact contains the current PDF, omits build dependencies, and preserves the six visible About timeline entries. Publication order is compared against the rendered website catalogue, and local publication link targets must exist in the published output. The download link was also checked with a non-empty project base URL during the initial implementation.
-
-The first GitHub run passed CV generation and verification but failed during website building. A local reproduction with the CI dependency layout found Jekyll reading a gem’s example post as content; excluding `vendor` fixes that failure. The revised CV design has been verified locally; no remote workflow run or deployment was triggered as part of this design change. A separate managed branch-publishing workflow also ran during the initial implementation, so the repository’s Pages source must be GitHub Actions to avoid competing publication paths.
-
-Reference: [Typst CLI](https://github.com/typst/typst), [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+The refined eight-page PDF passes all thirteen data tests and PDF checks. A local
+production build checks delivery through About. Remote workflow execution and
+public deployment are not triggered by these local edits. External rechecking was
+limited by DNS/access failures; six records retain existing local PDF/website
+fallbacks where a verified official record is unavailable. No unverified Scholar,
+ORCID or HAL profile URL was added.

@@ -1,5 +1,8 @@
 # Keys match the tracker titles, so importing updated hours preserves translations.
 courses:
+  Agregation de Physique:
+    en: Preparation for the Physics Agrégation
+    fr: Préparation à l'agrégation de physique
   Langage C, Algorithmie et structures de données:
     en: C Programming, Algorithms and Data Structures
     fr: Langage C, Algorithmie et structures de données
@@ -62,3 +65,7 @@ responsibilities:
   FM37 Alternance FISE 3: FM37 · Work-Study Programme, FISE 3
 components:
   UFR des Sciences: Faculty of Science
+institutions:
+  ENS Lyon: ENS de Lyon
+  INSA Rouen: INSA Rouen Normandie
+  Univ. Lyon 1: Université Claude Bernard Lyon 1

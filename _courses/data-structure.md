@@ -1,5 +1,6 @@
 ---
 title: Algorithmic and Data Structure
+teaching_titles: [Algorithmique et structures de données, "Langage C, Algorithmie et structures de données"]
 layout: course
 shortid: datastruct
 description: Comprehensive understanding of fundamental data structures in C/C++

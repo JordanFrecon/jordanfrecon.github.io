@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check PDF content and its inclusion in the deployed Jekyll artifact."""
+"""Verify CV content, pagination and inclusion in the deployed Jekyll artifact."""
 import argparse
 import hashlib
 from html.parser import HTMLParser
@@ -13,6 +13,7 @@ from build_cv import ROOT, build_data, load_yaml, website_url
 
 
 def normalized(text):
+    text = re.sub(r'(?<=\w)-\s*\n\s*(?=\w)', '-', text)
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', text)).strip()
 
 
@@ -26,77 +27,83 @@ class Links(HTMLParser):
             self.anchors.append(dict(attrs))
 
 
+def dates(entry):
+    return str(entry['from']) + (' - Present' if entry['to'] is None else
+                               (' - ' + str(entry['to']) if entry['to'] != entry['from'] else ''))
+
+
 def check(site_dir=None, baseurl=''):
     data, pdf = build_data()
     content = pdf.read_bytes()
     assert content.startswith(b'%PDF-') and len(content) > 1000, 'Generated CV is not a PDF'
-    text = normalized(subprocess.check_output(['pdftotext', '-layout', str(pdf), '-'], text=True))
+    # Logical order keeps wrapped titles intact when dates occupy a right column.
+    raw_pages = subprocess.check_output(['pdftotext', '-raw', str(pdf), '-'], text=True).split('\f')
+    pages = [normalized(page) for page in raw_pages if page.strip()]
+    text = ' '.join(pages)
+    urls = subprocess.check_output(['pdfinfo', '-url', str(pdf)], text=True)
+    link_targets = []
     assert normalized(data['name']) in text, 'Name missing from PDF'
     assert normalized(data['professional_title']) in text, 'Professional title missing from PDF'
-    assert 'Academic appointments & education' in text, 'CV section missing'
-    cursor = 0
-    for item in data['entries']:
-        cursor = text.find(normalized(item['title']), cursor)
-        assert cursor >= 0, f"Missing or incorrectly ordered entry: {item['id']}"
-        cursor += len(normalized(item['title']))
-        for line in item['lines']:
-            assert normalized(line) in text, f"Missing affiliation/program: {item['id']}"
-        dates = str(item['from'])
-        if item['to'] is None:
-            dates += ' - Present'
-        elif item['to'] != item['from']:
-            dates += ' - ' + str(item['to'])
-        assert dates in text, f"Date range missing: {item['id']}"
-    if data['grants']:
-        heading = 'Research funding and leadership'
-        cursor = text.find(heading)
-        assert cursor >= 0, 'Research funding section missing'
-        for index, grant in enumerate(data['grants']):
-            cursor = text.find(normalized(grant['title']), cursor)
-            assert cursor >= 0, f"Missing or incorrectly ordered grant: {grant['id']}"
-            next_entry = cursor + len(normalized(grant['title']))
-            # Bound each check to this grant, so repeated titles cannot hide omissions.
-            following = data['grants'][index + 1:index + 2]
-            stop = text.find(normalized(following[0]['title']), next_entry) if following else len(text)
-            assert stop >= 0, 'Following grant is missing'
-            record = text[cursor:stop]
-            for key in ['subtitle', 'funder', 'amount']:
-                if grant[key]:
-                    assert normalized(grant[key]) in record, f"Missing grant {key}: {grant['id']}"
-            dates = str(grant['from'])
-            if grant['to'] is None:
-                dates += ' - Present'
-            elif grant['to'] != grant['from']:
-                dates += ' - ' + str(grant['to'])
-            assert dates in record, f"Missing grant dates: {grant['id']}"
-            cursor = next_entry
-    if data['publications']:
-        cursor = text.find('Publications')
-        assert cursor >= 0, 'Publications section missing'
-        for index, paper in enumerate(data['publications']):
-            cursor = text.find(normalized(paper['title']), cursor)
-            assert cursor >= 0, f"Missing or incorrectly ordered publication: {paper['id']}"
-            next_entry = cursor + len(normalized(paper['title']))
-            following = data['publications'][index + 1:index + 2]
-            stop = text.find(normalized(following[0]['title']), next_entry) if following else len(text)
-            assert stop >= 0, 'Following publication is missing'
-            record = text[cursor:stop]
-            authors = ', '.join(a['name'] for a in paper['authors'])
-            assert normalized(authors) in record, f"Missing or reordered authors: {paper['id']}"
-            assert normalized(paper['venue']) in record, f"Missing publication venue: {paper['id']}"
-            if paper['rank']:
-                assert 'Rank ' + paper['rank'] in record, f"Missing publication rank: {paper['id']}"
-            # The year heading precedes the title and is shared by the year's entries.
-            assert str(paper['year']) in text[:cursor], f"Missing publication year: {paper['id']}"
-            cursor = next_entry
-    urls = subprocess.check_output(['pdfinfo', '-url', str(pdf)], text=True)
+    if data['previous_publication_name']:
+        assert normalized(data['previous_publication_name']) in text, 'Former publication name missing'
     for contact in data['contacts']:
         assert contact['url'] in urls, f"Contact link missing: {contact['label']}"
-    for paper in data['publications']:
-        if paper['url']:
-            assert paper['url'] in urls, f"Publication link missing: {paper['id']}"
-        if paper['rank_url']:
-            assert paper['rank_url'] in urls, f"Publication ranking link missing: {paper['id']}"
+    cursor = 0
+    displayed_papers = 0
+    for section in data['document']:
+        cursor = text.find(normalized(section['title']), cursor)
+        assert cursor >= 0, f"Section missing or in the wrong order: {section['title']}"
+        cursor += len(normalized(section['title']))
+        records = []
+        if section['kind'] == 'timeline':
+            for entry in section['entries']:
+                records.append((entry['id'], entry['title'], [dates(entry)] + entry['lines'], entry['links']))
+        elif section['kind'] == 'text':
+            assert normalized(section['text']) in text, 'Shared research statement missing'
+        elif section['kind'] == 'grants':
+            for grant in data['grants']:
+                parts = [dates(grant), grant['funder'], grant['subtitle'], grant['scientific_role'], grant['scientific_context']] + grant['funding']
+                records.append((grant['id'], grant['title'], parts, []))
+        elif section['kind'] == 'publications':
+            for group in data['publication_groups']:
+                assert normalized(group['title']) in text, f"Publication category missing: {group['title']}"
+                for paper in group['papers']:
+                    parts = [str(paper['year']), ', '.join(a['name'] for a in paper['authors']), paper['venue'], paper['status_label']]
+                    records.append((paper['id'], paper['title'], parts, [{'label': 'Paper', 'url': paper['url']}]))
+                    displayed_papers += 1
+        elif section['kind'] == 'rows':
+            for group in section['groups']:
+                if group['rows'] and group['title']:
+                    assert normalized(group['title']) in text, f"Subsection missing: {group['title']}"
+                for row in group['rows']:
+                    links = row['links'] + ([{'label': 'Entry', 'url': row['url']}] if row['url'] else [])
+                    records.append((row['id'], row['title'], [row['period']] + row['lines'], links))
+        for id, title, parts, links in records:
+            position = text.find(normalized(title), cursor)
+            assert position >= 0, f'Missing or incorrectly ordered entry: {id}'
+            cursor = position + len(normalized(title))
+            required = [normalized(part) for part in [title] + parts if part]
+            assert any(all(part in page for part in required) for page in pages), f'Entry missing details or split across pages: {id}'
+            for link in links:
+                if link['url']:
+                    assert link['url'] in urls, f'Link missing: {id} / {link["label"]}'
+                    link_targets.append((id, link['url']))
+    assert 'Rank A' not in text and 'Rank Q' not in text, 'Ranking badges should not be printed in the CV'
+    if not any(g['funding'] for g in data['grants']):
+        assert '€' not in text, 'Unqualified funding amounts must be omitted'
+    # Headings are sticky; inspect the last body line of each physical page as a regression check.
+    layout_pages = subprocess.check_output(['pdftotext', '-layout', str(pdf), '-'], text=True).split('\f')
+    headings = {normalized(s['title']) for s in data['document']}
+    headings.update(normalized(g['title']) for s in data['sections'] for g in s['groups'] if g['title'])
+    headings.update(normalized(g['title']) for g in data['publication_groups'])
+    for page in layout_pages:
+        lines = [normalized(line) for line in page.splitlines() if line.strip()]
+        if lines:
+            assert lines[-1].startswith(data['name']), 'Name/page footer missing'
+            if len(lines) > 1:
+                assert lines[-2] not in headings, 'Orphaned heading at the bottom of a page'
+    if len(pages) > 5:
+        assert 'Publications (continued)' in text, 'Publication continuation heading missing'
     info = subprocess.check_output(['pdfinfo', str(pdf)], text=True)
     assert 'A4' in info, 'CV must use A4 pages'
     if site_dir:
@@ -111,18 +118,18 @@ def check(site_dir=None, baseurl=''):
         catalogue = Links()
         catalogue.feed((site_dir / 'publications/index.html').read_text(encoding='utf-8'))
         expected_papers = [baseurl.rstrip('/') + '/publications/' + re.sub(r'[^a-z0-9]+', '-', p['id'].lower()).strip('-') for p in data['publications']]
-        expected_set = set(expected_papers)
-        actual_papers = [a.get('href') for a in catalogue.anchors if a.get('href') in expected_set]
-        assert actual_papers == expected_papers, 'CV publication order differs from website catalogue'
+        actual_papers = {a.get('href') for a in catalogue.anchors if a.get('href') in set(expected_papers)}
+        assert actual_papers == set(expected_papers), 'Website and CV publication inventories differ'
         base = website_url(ROOT, load_yaml(ROOT / '_config.yml'))
-        for paper in data['publications']:
-            if base and paper['url'].startswith(base.rstrip('/') + '/'):
-                path = site_dir / unquote(paper['url'][len(base.rstrip('/')):].lstrip('/'))
-                assert path.is_file() or path.with_suffix('.html').is_file() or (path / 'index.html').is_file(), f"Publication link target not published: {paper['id']}"
+        for id, url in link_targets:
+            if base and url.startswith(base.rstrip('/') + '/'):
+                relative_link = url[len(base.rstrip('/')):].split('#', 1)[0].split('?', 1)[0]
+                path = site_dir / unquote(relative_link.lstrip('/'))
+                assert path.is_file() or path.with_suffix('.html').is_file() or (path / 'index.html').is_file(), f'CV link target not published: {id}'
         assert not (site_dir / 'cv/cv.typ').exists(), 'Typst sources should not be published'
         for dependency in ['vendor', 'Gemfile', 'Gemfile.lock']:
             assert not (site_dir / dependency).exists(), f'Build dependencies were published: {dependency}'
-    print(f"CV verified: {len(data['entries'])} career entries, {len(data['grants'])} grants, {len(data['publications'])} publications, A4, selectable text and clickable links" + ('; deployed PDF and About link match' if site_dir else ''))
+    print(f'CV verified: {len(pages)} A4 pages, {len(data["document"])} sections, {displayed_papers} publication entries; intact entries, ordered content, footers and clickable links' + ('; deployed PDF and About link match' if site_dir else ''))
 
 
 if __name__ == '__main__':

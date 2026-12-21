@@ -3,3 +3,10 @@
 field: Machine Learning
 current_appointment: malice-2023
 cv_pdf: /assets/cv/Jordan_Patracone_CV.pdf
+previous_publication_name: Jordan Frécon
+# Shared with the homepage; based on the current research axes in _research/.
+research_statement: >-
+  My research focuses on the mathematical foundations of machine learning, with
+  particular emphasis on the interplay between optimization, neural architectures
+  and physical models. I develop structured, efficient and adaptive learning
+  methods for complex physical and dynamical systems.

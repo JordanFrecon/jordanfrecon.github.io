@@ -1,4 +1,5 @@
 import copy
+from datetime import date
 import importlib.util
 from pathlib import Path
 import shutil
@@ -15,27 +16,30 @@ SPEC.loader.exec_module(cv)
 class CVDataTest(unittest.TestCase):
     def fixture(self, path):
         (path / '_data').mkdir()
-        for name in ['_config.yml', 'CNAME', '_data/profile.yml', '_data/timeline.yml', '_data/venues.yml', '_data/students.yml', '_data/publication_sources.yml']:
+        for name in ['_config.yml', 'CNAME', '_data/profile.yml', '_data/timeline.yml', '_data/venues.yml', '_data/students.yml', '_data/publication_sources.yml',
+                     '_data/invited_talks.yaml', '_data/presentations.yaml', '_data/scientific_animation.yaml', '_data/responsibilities.yaml',
+                     '_data/reviews.yaml', '_data/dissemination.yaml', '_data/teaching.yml', '_data/teaching_load.yml', '_data/teaching_load_translations.yml']:
             (path / name).write_bytes((cv.ROOT / name).read_bytes())
         shutil.copytree(cv.ROOT / '_grants', path / '_grants')
         shutil.copytree(cv.ROOT / '_publications', path / '_publications')
+        shutil.copytree(cv.ROOT / '_research', path / '_research')
+        shutil.copytree(cv.ROOT / '_courses', path / '_courses')
 
     def test_all_documented_appointments_are_in_reverse_order(self):
         data, path = cv.build_data()
         source = cv.load_yaml(cv.ROOT / '_data/timeline.yml')
-        self.assertEqual(len(data['entries']), len(source) - 1)
+        groups = [s.get('position_group') or s['id'] for s in source]
+        self.assertEqual(len(data['entries']), len(set(groups)))
         self.assertEqual({id for e in data['entries'] for id in e['source_ids']}, {e['id'] for e in source})
-        self.assertEqual(data['entries'][0]['from'], 2022)
-        self.assertEqual(data['entries'][0]['title'], 'Associate Professor')
-        self.assertEqual(set(data['entries'][0]['source_ids']), {'malice-2023', 'data-intelligence-2022'})
-        self.assertIn('since 2023', ' '.join(data['entries'][0]['lines']))
+        combined = next(e for e in data['entries'] if 'malice-2023' in e['source_ids'])
+        self.assertEqual(set(combined['source_ids']), {'malice-2023', 'data-intelligence-2022'})
+        self.assertEqual(combined['from'], min(e['from'] for e in source if e['id'] in combined['source_ids']))
         litis = next(e for e in data['entries'] if e['id'] == 'litis-2020')
         self.assertIn('LITIS · INSA Rouen Normandie', litis['lines'])
         self.assertEqual([e['from'] for e in data['entries']], sorted([e['from'] for e in data['entries']], reverse=True))
         external = next(e for e in data['entries'] if e['id'] == 'iit-external-2021')
         self.assertEqual(external['from'], 2021)
         self.assertEqual(external['to'], 2021)
-        self.assertIsNone(data['entries'][0]['to'])
         self.assertEqual(path, cv.ROOT / 'assets/cv/Jordan_Patracone_CV.pdf')
 
     def test_shared_website_data_changes_the_cv_without_a_second_database(self):
@@ -83,16 +87,13 @@ class CVDataTest(unittest.TestCase):
         data, _ = cv.build_data()
         grants = {g['id']: g for g in data['grants']}
         self.assertEqual(set(grants), {p.stem for p in (cv.ROOT / '_grants').glob('*.md')})
-        self.assertEqual([g['role'] for g in data['grants']], ['PI'] * 5 + ['Co-PI'] * 3 + ['Partner'] * 5)
+        source = {p.stem: item for p, item in cv.collection_records(cv.ROOT, 'grants')}
+        self.assertEqual([g['role'] for g in data['grants']], sorted((item['role'] for item in source.values()), key={'PI': 0, 'Co-PI': 1, 'Partner': 2}.get))
         for role in ['PI', 'Co-PI', 'Partner']:
             starts = [g['from'] for g in data['grants'] if g['role'] == role]
             self.assertEqual(starts, sorted(starts, reverse=True))
-        self.assertEqual(grants['2025_dynamo']['amount'], '€8k/year')
-        self.assertEqual(grants['2023_unikpiml']['amount'], '1 PhD')
-        self.assertEqual(grants['2024_unikpiml']['amount'], '€8.5k')
-        self.assertEqual(grants['2026_prodige-ai']['amount'], '')
-        self.assertEqual(grants['2023_ai-data-analysis']['amount'], '')
-        self.assertEqual(grants['2022_elan']['to'], 2024)
+        for id, grant in grants.items():
+            self.assertEqual(grant['amount'], str(source[id]['amount']) if source[id].get('amount') is not None else '')
 
     def test_grant_edits_flow_through_and_malformed_records_fail(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -120,11 +121,11 @@ class CVDataTest(unittest.TestCase):
         self.assertTrue(hybrid['authors'][0]['supervised'])
         self.assertTrue(hybrid['authors'][1]['self'])
         self.assertFalse(hybrid['authors'][2]['supervised'])
-        self.assertEqual(hybrid['url'], 'https://hal.science/hal-05647774')
+        self.assertEqual(hybrid['url'], 'https://proceedings.mlr.press/v306/mezidi26a.html')
         old = next(p for p in papers if p['id'] == '2022_Frecon_J_p-icml_bnn')
         self.assertEqual(old['authors'][0]['name'], 'J. Frecon')
         self.assertTrue(old['authors'][0]['self'])
-        self.assertTrue(old['url'].endswith('/download/2022_Frecon_J_p-icml_bnn.pdf'))
+        self.assertEqual(old['url'], 'https://proceedings.mlr.press/v162/frecon22a.html')
         self.assertNotIn('grants', hybrid)
 
     def test_publication_edits_types_and_unknown_supervision_are_respected(self):
@@ -149,6 +150,103 @@ class CVDataTest(unittest.TestCase):
             self.assertTrue(cv.website_url(root, config).endswith('/academic'))
             item['supervised_authors'] = ['unknown-student']; save()
             with self.assertRaisesRegex(ValueError, 'Unknown supervised author'): cv.build_data(root)
+
+    def test_full_cv_uses_shared_sections_and_preserves_supervision_periods(self):
+        data, _ = cv.build_data()
+        self.assertEqual(len(data['research_interests']), sum(r.get('status') == 'present' for p, r in cv.collection_records(cv.ROOT, 'research', title_key='name')))
+        sections = {s['title']: s for s in data['sections']}
+        self.assertEqual(list(sections), ['Research supervision', 'Invited talks and seminars', 'Academic service', 'Teaching'])
+        self.assertEqual([s['title'] for s in data['document']], ['Education and professional experience', 'Research interests',
+                         'Research funding and projects', 'Research supervision', 'Publications', 'Invited talks and seminars', 'Academic service', 'Teaching'])
+        self.assertEqual(sum(len(s['entries']) for s in data['document'] if s['kind'] == 'timeline'), len(data['entries']))
+        supervision = sections['Research supervision']
+        rows = [r for g in supervision['groups'] for r in g['rows']]
+        students = cv.load_yaml(cv.ROOT / '_data/students.yml')
+        self.assertEqual(len(rows), len(students))
+        self.assertEqual(len([r for r in rows if r['title'] == 'Abdel-Rahim Mezidi']), 2)
+        matthieu = next(r for r in rows if r['title'] == 'Matthieu Muller')
+        self.assertEqual(matthieu['period'], 'February 2026 - Present')
+        self.assertNotIn('0 publications', str(supervision))
+        self.assertNotIn('profile_url', str(supervision))
+        self.assertNotIn(students[0]['title'], str(supervision))
+        ben = next(r for r in rows if r['title'] == 'Ben Gao')
+        self.assertIn('Selected outcomes:', ' '.join(ben['lines']))
+        diego = next(r for r in rows if r['title'] == 'Diego Pinto-Suarez')
+        self.assertTrue(any(line.startswith('Selected ') for line in diego['lines']))
+        self.assertTrue(any(g['title'] == 'Postdoctoral researchers - Former' for g in supervision['groups']))
+        self.assertEqual(cv.academic_period(['2022-2023', '2023-2024', '2025-2026']), '2022 - 2024, 2025 - 2026')
+
+    def test_activities_omit_upcoming_lectures_and_merge_duplicate_reviewing(self):
+        lectures, events, service, outreach = cv.activity_sections(cv.ROOT, 'https://example.test', date(2026, 12, 21))
+        lecture_ids = {r['id'] for r in lectures['groups'][0]['rows']}
+        self.assertNotIn('2027-sampta', lecture_ids)
+        self.assertIn('2019-iit-riken', lecture_ids)
+        self.assertIn('2026-mlds-deds', lecture_ids)
+        early, _, _, _ = cv.activity_sections(cv.ROOT, None, date(2026, 3, 1))
+        self.assertNotIn('2026-piml-day', {r['id'] for r in early['groups'][0]['rows']})
+        journal = next(r for r in service['groups'][0]['rows'] if r['title'] == 'Journals')
+        self.assertEqual(journal['lines'][0].count('IEEE TSP ('), 1)
+
+    def test_teaching_uses_tracker_translations_and_earlier_records_without_private_totals(self):
+        teaching, duties = cv.teaching_data(cv.ROOT, 'https://example.test/cv', 'Télécom Saint-Etienne')
+        rows = [r for g in teaching['groups'] for r in g['rows']]
+        self.assertTrue(any(r['title'] == 'C Programming, Algorithms and Data Structures' for r in rows))
+        self.assertTrue(any(r['title'] == 'Electromagnetism (BSc 1)' for r in rows))
+        self.assertFalse(any(g['title'] == 'Course materials' for g in teaching['groups']))
+        materials = {link['url'] for row in rows for link in row['links']}
+        materials.update(row['url'] for row in rows if row['url'].startswith('https://example.test/cv/courses/'))
+        expected = {'https://example.test/cv/courses/' + p.stem for p, c in cv.collection_records(cv.ROOT, 'courses') if not c.get('hidden')}
+        self.assertEqual(materials, expected)
+        self.assertTrue(all(url.startswith('https://example.test/cv/courses/') for url in materials))
+        self.assertTrue(any(r['title'].startswith('Teaching Block Coordinator') for r in duties['rows']))
+        self.assertNotIn('load_reductions', str(teaching) + str(duties))
+        self.assertNotIn('eqTD', str(teaching) + str(duties))
+
+    def test_shared_full_cv_sources_update_without_duplicate_content(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            responsibilities = cv.load_yaml(root / '_data/responsibilities.yaml')
+            responsibilities[0]['role'] = 'Updated institutional role'
+            (root / '_data/responsibilities.yaml').write_text(yaml.safe_dump(responsibilities))
+            translations = cv.load_yaml(root / '_data/teaching_load_translations.yml')
+            translations['courses']['Langage C, Algorithmie et structures de données']['en'] = 'Updated English course'
+            (root / '_data/teaching_load_translations.yml').write_text(yaml.safe_dump(translations))
+            (root / '_courses/hidden-example.md').write_text('---\ntitle: Hidden draft course\nhidden: true\n---\n')
+            data, _ = cv.build_data(root)
+            self.assertIn('Updated institutional role', str(data['sections']))
+            self.assertIn('Updated English course', str(data['sections']))
+            self.assertNotIn('Hidden draft course', str(data['sections']))
+
+    def test_scoped_funding_and_publication_categories(self):
+        data, _ = cv.build_data()
+        raw_grants = {p.stem: g for p, g in cv.collection_records(cv.ROOT, 'grants')}
+        for grant in data['grants']:
+            source = raw_grants[grant['id']]
+            if not source.get('team_amount') and not source.get('consortium_amount') and source.get('amount_scope') not in {'team', 'consortium'}:
+                self.assertFalse(grant['funding'])
+        dynamo = next(g for g in data['grants'] if g['title'] == 'DYNAMO')
+        self.assertEqual(dynamo['scientific_role'], 'Founder and Scientific Coordinator')
+        self.assertIn('IIT Genoa', dynamo['scientific_context'])
+        service_rows = [r for s in data['sections'] if s['title'] == 'Academic service' for g in s['groups'] for r in g['rows']]
+        self.assertFalse(any(r['id'] == dynamo['responsibility_id'] for r in service_rows))
+        grouped = [p for g in data['publication_groups'] for p in g['papers']]
+        self.assertEqual(len(grouped), sum(p['type'] != 'thesis' for p in data['publications']))
+        self.assertFalse(any(p['type'] == 'thesis' for p in grouped))
+        dated_papers = cv.publication_data(cv.ROOT, cv.load_yaml(cv.ROOT / '_config.yml'), date(2026, 12, 21))
+        accepted = next(p for p in dated_papers if p['id'] == '2026_Gao_B_p-iclr_hedgeDM')
+        self.assertEqual(accepted['status_label'], 'Accepted; forthcoming')
+        for group in data['publication_groups']:
+            self.assertEqual([p['year'] for p in group['papers']], sorted((p['year'] for p in group['papers']), reverse=True))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            path = root / '_grants/2030_scoped.md'
+            path.write_text('---\ntitle: Scoped funding\nrole: PI\nstart: 2030\nend: 2034\nconsortium_amount: €500k\nteam_amount: €80k\n---\n')
+            grants = cv.grant_data(root)
+            self.assertEqual(grants[0]['funding'], ['Consortium budget: €500k', 'Team funding: €80k'])
+        intern = {'year': 2030, 'month': 'April-July'}
+        self.assertEqual(cv.supervision_status(intern, date(2030, 5, 1)), 'current')
+        self.assertEqual(cv.supervision_status(intern, date(2030, 12, 1)), 'past')
+        self.assertEqual(cv.supervision_status(intern, date(2029, 12, 1)), 'upcoming')
 
 
 if __name__ == '__main__':

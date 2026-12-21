@@ -1,5 +1,6 @@
 ---
 title: Data Science with Python
+teaching_titles: [Python et sciences de données]
 layout: course
 shortid: datascience
 description: A introduction to data science with Python

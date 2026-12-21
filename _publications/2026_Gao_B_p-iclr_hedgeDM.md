@@ -7,6 +7,7 @@ supervised_authors:
 publication: iclr
 pdf_url: https://openreview.net/pdf?id=Bc8c54iApj
 year: 2027
+status: accepted
 doi:
 image: False
 research: [dynamicalSyst, onlineLearning]
