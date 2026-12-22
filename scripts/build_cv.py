@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the About CV from shared website data with a pinned Typst compiler."""
+"""Build full and short About CVs from shared website data with a pinned Typst compiler."""
 from __future__ import annotations
 
 import argparse
@@ -204,7 +204,8 @@ def publication_data(root, config, as_of=None):
         papers.append({'id': path.stem, 'title': item['title'], 'year': year, 'type': kind,
                        'venue': venue_name, 'rank': rank, 'rank_url': ranking.get('url', '') if valid_rank else '',
                        'tier': tier, 'authors': authors, 'supervised_ids': supervised, 'url': url,
-                       'acronym': venue.get('acronym', ''), 'category': category, 'status': status, 'status_label': status_label})
+                       'acronym': venue.get('acronym', ''), 'category': category, 'status': status, 'status_label': status_label,
+                       'selected': item.get('selected') is True})
     # Liquid's year sort followed by reverse also reverses filename ties.
     papers.sort(key=lambda paper: paper['id'], reverse=True)
     return sorted(papers, key=lambda paper: (-paper['year'], paper['tier']))
@@ -578,6 +579,67 @@ def publication_summary(papers):
             'conferences': len(conferences), 'conference_ranks': ranks}
 
 
+def short_cv_data(data, as_of=None):
+    """A bounded research-focused selection, derived from the same website records."""
+    as_of = as_of or date.today()
+    roles = {'PI': 0, 'Co-PI': 1, 'Partner': 2}
+    grants = [grant for grant in data['grants'] if grant['role'] != 'Partner'
+              and (grant['to'] is None or grant['to'] >= as_of.year)]
+    featured_order = {grant['id']: index for index, grant in enumerate(data['grants']) if grant['featured']}
+    grants.sort(key=lambda grant: (not grant['featured'], featured_order.get(grant['id'], 999),
+                                   -grant['from'], roles[grant['role']], grant['id']))
+    sections = {section['title']: section for section in data['sections']}
+    supervision = []
+    for group in sections.get('Research supervision', {}).get('groups', []):
+        if group['title'].endswith(' - Current') and group['title'].startswith(('PhD', 'Postdoctoral')):
+            kind = 'PhD student' if group['title'].startswith('PhD') else 'Postdoctoral researcher'
+            for entry in group['rows']:
+                supervision.append(dict(entry, title=entry['title'] + ' · ' + kind,
+                                        lines=[line for line in entry['lines'] if line.startswith('Co-supervised with ')]))
+    activities = sections.get('Academic service', {}).get('groups', [])
+    service = []
+    for group in activities:
+        if group['title'] == 'Scientific event organization':
+            service.extend(group['rows'][:2])
+        elif group['title'] == 'Responsibilities and committees':
+            service.extend(entry for entry in group['rows'] if entry['period'].endswith('Present'))
+        elif group['title'] == 'Reviewing':
+            for entry in group['rows']:
+                service.append(dict(entry, lines=[re.sub(r'\s*\([^)]*\)', '', line) for line in entry['lines']]))
+    teaching = sections.get('Teaching', {})
+    course_groups = [group for group in teaching.get('groups', []) if group['format'] == 'table']
+    years = [year for group in course_groups for entry in group['rows'] for year in entry['academic_years']]
+    latest = max(years) if years else None
+    teaching_summary = []
+    for group in course_groups:
+        courses = [entry for entry in group['rows'] if latest in entry['academic_years']]
+        if courses:
+            teaching_summary.append(cv_row('courses:' + group['title'], group['title'], latest,
+                                          ['; '.join(entry['title'] + (' (' + entry['level'] + ')' if entry['level'] else '') for entry in courses)]))
+    for group in teaching.get('groups', []):
+        if group['format'] == 'responsibilities':
+            duties = [entry for entry in group['rows'] if any(source.startswith('duty:' + str(latest) + ':') for source in entry['sources'])]
+            if duties:
+                teaching_summary.append(cv_row('coordination:' + group['title'], group['title'], latest,
+                                              ['; '.join(entry['title'] for entry in duties)]))
+    return {
+        'career': [dict(entry, lines=entry['lines'][:1]) for entry in data['entries']],
+        'grants': grants[:5],
+        'publications': [paper for paper in data['publications'] if paper['selected'] and paper['type'] != 'thesis'][:3],
+        'supervision': supervision,
+        'lectures': [row for group in sections.get('Invited talks and seminars', {}).get('groups', []) for row in group['rows']][:2],
+        'service': service,
+        'teaching': teaching_summary,
+    }
+
+
+def cv_output(root, key):
+    path = root / load_yaml(root / '_data/profile.yml')[key].lstrip('/')
+    if not path.resolve().is_relative_to(root.resolve()) or path.suffix != '.pdf':
+        raise ValueError(f'{key} must be a PDF path within the website')
+    return path
+
+
 def build_data(root=ROOT):
     config = load_yaml(root / '_config.yml')
     profile = load_yaml(root / '_data/profile.yml')
@@ -655,9 +717,9 @@ def build_data(root=ROOT):
     entries = sorted(grouped, key=lambda item: (item['from'], item['to'] or 9999), reverse=True)
     logos = [{'path': logo['light'], 'alt': logo['alt']} for logo in current.get('logos', [])
              if (root / logo['light'].lstrip('/')).is_file()][:3]
-    output = root / profile['cv_pdf'].lstrip('/')
-    if not output.resolve().is_relative_to(root.resolve()) or output.suffix != '.pdf':
-        raise ValueError('cv_pdf must be a PDF path within the website')
+    output = cv_output(root, 'cv_pdf')
+    if cv_output(root, 'short_cv_pdf').resolve() == output.resolve():
+        raise ValueError('The full and short CV must have different PDF paths')
     papers = publication_data(root, config)
     grants = grant_data(root)
     for entry in entries:
@@ -694,13 +756,16 @@ def build_data(root=ROOT):
         {'title': 'Research funding and projects', 'kind': 'grants'},
         dict(supervision, kind='rows'), {'title': 'Publications', 'kind': 'publications'},
         dict(lectures, kind='rows'), dict(service, kind='rows'), teaching]
-    return {'name': name, 'professional_title': title, 'affiliations': affiliations,
+    data = {'name': name, 'professional_title': title, 'affiliations': affiliations,
             'contacts': contacts, 'entries': entries, 'logos': logos, 'portrait': portrait,
             'grants': grants, 'publications': papers,
             'previous_publication_name': profile.get('previous_publication_name', ''),
             'publication_groups': publication_groups(papers), 'publication_summary': publication_summary(papers), 'document': document,
             'research_interests': research,
-            'sections': [s for s in sections if any(g['rows'] for g in s['groups'])]}, output
+            'sections': [s for s in sections if any(g['rows'] for g in s['groups'])],
+            'full_cv_url': absolute_url(profile['cv_pdf'], website_url(root, config))}
+    data['short_cv'] = short_cv_data(data)
+    return data, output
 
 
 def write_if_changed(path, data):
@@ -744,8 +809,12 @@ def compiler(root=ROOT):
     return str(destination)
 
 
-def build(root=ROOT, data_only=False):
+def build(root=ROOT, data_only=False, variant='full'):
+    if variant not in {'full', 'short'}:
+        raise ValueError('CV variant must be full or short')
     data, output = build_data(root)
+    if variant == 'short':
+        output = cv_output(root, 'short_cv_pdf')
     payload = root / '.cache/cv/data.json'
     write_if_changed(payload, (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode())
     if data_only:
@@ -757,7 +826,7 @@ def build(root=ROOT, data_only=False):
         subprocess.run([executable, 'compile', '--root', str(root), '--ignore-system-fonts',
                         '--font-path', str(root / 'cv/fonts'),
                         '--input', 'data=/' + payload.relative_to(root).as_posix(),
-                        str(root / 'cv/cv.typ'), str(temporary)], check=True)
+                        str(root / ('cv/short.typ' if variant == 'short' else 'cv/cv.typ')), str(temporary)], check=True)
         result = temporary.read_bytes()
         if not result.startswith(b'%PDF-') or len(result) < 1000:
             raise ValueError('Typst did not produce a valid PDF')
@@ -770,8 +839,10 @@ def build(root=ROOT, data_only=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-only', action='store_true', help='Export shared data without compiling')
+    parser.add_argument('--variant', choices=['full', 'short', 'all'], default='all', help='PDF variant (default: all)')
     args = parser.parse_args()
     try:
-        print(build(data_only=args.data_only))
+        for variant in (['full', 'short'] if args.variant == 'all' and not args.data_only else [args.variant if args.variant != 'all' else 'full']):
+            print(build(data_only=args.data_only, variant=variant))
     except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
         raise SystemExit('CV build failed: ' + str(error))

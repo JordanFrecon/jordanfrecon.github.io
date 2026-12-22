@@ -3,6 +3,7 @@
 field: Machine Learning
 current_appointment: malice-2023
 cv_pdf: /assets/cv/Jordan_Patracone_CV.pdf
+short_cv_pdf: /assets/cv/Jordan_Patracone_Short_CV.pdf
 previous_publication_name: Jordan Frécon
 # Shared with the homepage; based on the current research axes in _research/.
 research_statement: >-

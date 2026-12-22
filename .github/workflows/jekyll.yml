@@ -35,9 +35,9 @@ jobs:
           sudo apt-get install -y poppler-utils
       - name: Test shared CV data
         run: python3 -m unittest discover -s tests -p test_cv.py -v
-      - name: Generate and verify CV
+      - name: Generate and verify full and short CVs
         run: |
-          python3 scripts/build_cv.py
+          python3 scripts/build_cv.py --variant all
           python3 scripts/check_cv.py
       - name: Setup Ruby
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1

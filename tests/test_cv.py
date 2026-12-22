@@ -14,6 +14,40 @@ SPEC.loader.exec_module(cv)
 
 
 class CVDataTest(unittest.TestCase):
+    def test_short_cv_derives_a_bounded_research_selection_from_shared_records(self):
+        data, _ = cv.build_data()
+        short = data['short_cv']
+        expected = [paper['id'] for paper in data['publications'] if paper['selected'] and paper['type'] != 'thesis'][:3]
+        self.assertEqual([paper['id'] for paper in short['publications']], expected)
+        self.assertLessEqual(len(short['grants']), 5)
+        featured = [grant['id'] for grant in data['grants'] if grant['featured'] and
+                    (grant['to'] is None or grant['to'] >= date.today().year)]
+        self.assertEqual([grant['id'] for grant in short['grants'][:len(featured)]], featured)
+        self.assertTrue(all(grant['role'] in {'PI', 'Co-PI'} for grant in short['grants']))
+        self.assertEqual([entry['id'] for entry in short['career']], [entry['id'] for entry in data['entries']])
+        self.assertEqual([entry['lines'] for entry in short['career']], [entry['lines'][:1] for entry in data['entries']])
+        self.assertTrue(all('intern' not in entry['title'].lower() for entry in short['supervision']))
+        self.assertLessEqual(len(short['lectures']), 2)
+
+    def test_short_cv_selection_updates_automatically_and_cannot_overwrite_full_cv(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            for year in range(2030, 2034):
+                item = {'title': f'Selected paper {year}', 'authors': 'J. Patracone', 'publication': 'icml',
+                        'year': year, 'status': 'accepted', 'selected': True}
+                (root / f'_publications/{year}_selected.md').write_text('---\n' + yaml.safe_dump(item) + '---\n')
+            data, _ = cv.build_data(root)
+            self.assertEqual([paper['year'] for paper in data['short_cv']['publications']], [2033, 2032, 2031])
+            item['selected'] = False
+            (root / '_publications/2033_selected.md').write_text('---\n' + yaml.safe_dump(item) + '---\n')
+            data, _ = cv.build_data(root)
+            self.assertEqual([paper['year'] for paper in data['short_cv']['publications']], [2032, 2031, 2030])
+            profile = cv.load_yaml(root / '_data/profile.yml')
+            profile['short_cv_pdf'] = profile['cv_pdf']
+            (root / '_data/profile.yml').write_text(yaml.safe_dump(profile))
+            with self.assertRaisesRegex(ValueError, 'different PDF paths'):
+                cv.build_data(root)
+
     def fixture(self, path):
         (path / '_data').mkdir()
         for name in ['_config.yml', 'CNAME', '_data/profile.yml', '_data/timeline.yml', '_data/venues.yml', '_data/students.yml', '_data/publication_sources.yml',

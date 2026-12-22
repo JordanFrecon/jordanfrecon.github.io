@@ -1,6 +1,6 @@
 # Automatic academic CV
 
-The CV is generated from the website’s structured data with Typst, then included
+The full and short CVs are generated from the website’s structured data with Typst, then included
 in the existing Jekyll/Pages deployment. Edit the shared sources rather than the
 PDF or a second CV database. Generated PDFs and caches are ignored by Git.
 
@@ -26,6 +26,52 @@ PDF or a second CV database. Generated PDFs and caches are ignored by Git.
 | English labels and institutional spelling | `_data/teaching_load_translations.yml` |
 | Course materials, academic levels and title associations | `_courses/*.md` |
 | Presentation, bundled fonts and pinned compiler | `cv/cv.typ`, `cv/fonts/`, `cv/toolchain.json` |
+| Short CV presentation and output location | `cv/short.typ`, `_data/profile.yml`: `short_cv_pdf` |
+
+## Two-page short CV
+
+The short CV is a separate, research-focused PDF generated from the same exported
+data. It reuses the portrait, affiliations, contact links, English text and green
+visual identity. There is no separate biography or publication database.
+
+Its automatic selection is:
+
+- The shared research statement and all career entries, with concise institution
+  details rather than research keywords or thesis descriptions.
+- Up to five PI/Co-PI awards whose end year has not passed: featured leadership
+  awards first in the full CV's order, followed by the most recently started
+  awards. Partner roles and unspecified amounts are not printed in this variant.
+- Up to three newest papers marked `selected: true`, using the existing
+  year/ranking order; plus overall journal/conference counts and rank breakdowns.
+  The selected flag is shared with the homepage. Author order, bold self-names and
+  underlined supervised authors are retained. The thesis is excluded.
+- Current PhD/postdoc supervision; two latest documented invited lectures; two
+  event-organization entries, concise reviewing and current institutional service.
+- Courses and educational coordination in the latest documented teaching year.
+
+Earlier service details, interns and the complete teaching/publication lists remain
+available in the full CV, linked from each short-CV footer. No forced page breaks
+are used. Typst compilation **fails if the short CV exceeds two pages**, and the
+PDF checker independently enforces this limit and checks intact entries and links.
+Future content growth must be addressed by reviewing the short selection/layout,
+not by clipping content or silently shrinking fonts.
+
+Both PDFs are generated with:
+
+```sh
+python3 scripts/build_cv.py
+```
+
+To rebuild only the short version, use:
+
+```sh
+python3 scripts/build_cv.py --variant short
+```
+
+The stable short URL is `/assets/cv/Jordan_Patracone_Short_CV.pdf`. About has distinct
+**Full CV** and **Short CV** buttons, both opening PDFs in a new tab and respecting
+`baseurl`. The existing Actions workflow builds and validates both before the
+single website deployment; pull requests validate without publishing.
 
 The homepage and CV consume the same `profile.research_statement`. Beneath the
 paragraph, the CV shows current research themes as compact outlined labels sized
@@ -194,7 +240,7 @@ One-time setup (Python 3.9+; CI uses 3.12):
 python3 -m pip install -r scripts/requirements/cv.txt
 ```
 
-Generate the PDF:
+Generate both PDFs:
 
 ```sh
 python3 scripts/build_cv.py
@@ -204,16 +250,19 @@ On Linux x86-64, the script downloads the pinned Typst release if needed and che
 its SHA-256 checksum. On another platform, install the exact version from
 `cv/toolchain.json` on `PATH`, or set `TYPST_BIN`. No remote fonts or Typst packages
 are needed. The PDF is written atomically to
-`assets/cv/Jordan_Patracone_CV.pdf`; `.cache/cv/` holds generated input and tooling.
+`assets/cv/Jordan_Patracone_CV.pdf` and `assets/cv/Jordan_Patracone_Short_CV.pdf`;
+`.cache/cv/` holds generated input and tooling. `--variant full` builds only the full
+CV; `--variant short` builds only the short CV; `--data-only` exports the shared
+input without compiling either PDF.
 
 The existing `.github/workflows/jekyll.yml` builds the PDF before Jekyll on pushes
 to master/main, pull requests and `workflow_dispatch`. Only a successful production
 build on the default branch deploys. The PDF and website use the same revision and
 Pages artifact. There are no generated-file commits or second deployment workflow.
-About links to `/assets/cv/Jordan_Patracone_CV.pdf` through `relative_url`, using an
-outlined “View CV (PDF)” button with an inline document icon. It opens the PDF in a
-new browser tab without forcing a download. Its colours follow both site palettes
-and light/dark modes.
+About links to both PDF paths through `relative_url`, using outlined Full CV and
+Short CV buttons with inline document icons. They open PDFs in a new browser tab
+without forcing downloads. Their colours follow both site palettes and light/dark
+modes.
 GitHub Pages must use **GitHub Actions** as its source.
 
 The CV sources, scripts, fonts and dependencies are excluded from public output.
@@ -237,7 +286,7 @@ authors and venues. PDF checks also ensure intact entries, non-orphaned headings
 continuation headings, A4 pages and name/page footers. Use Poppler’s `pdftoppm` to
 render and visually inspect every page after layout changes.
 
-The generated PDF passes all seventeen data tests and PDF checks, including
+Both generated PDFs pass all nineteen data tests and PDF checks, including
 publication summary totals, ranking breakdowns and exclusion of manuscripts.
 Teaching tests cover complete source coverage, known aliases, distinct subjects sharing
 materials, missing levels, future additions, academic-year gaps and unmatched

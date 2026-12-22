@@ -9,7 +9,7 @@ import subprocess
 import unicodedata
 from urllib.parse import unquote
 
-from build_cv import ROOT, build_data, load_yaml, website_url
+from build_cv import ROOT, build_data, cv_output, load_yaml, website_url
 
 
 def normalized(text):
@@ -30,6 +30,52 @@ class Links(HTMLParser):
 def dates(entry):
     return str(entry['from']) + (' - Present' if entry['to'] is None else
                                (' - ' + str(entry['to']) if entry['to'] != entry['from'] else ''))
+
+
+def check_short_cv(data, site_dir=None, baseurl=''):
+    pdf = cv_output(ROOT, 'short_cv_pdf')
+    content = pdf.read_bytes()
+    assert content.startswith(b'%PDF-'), 'Short CV is not a PDF'
+    pages = [normalized(page) for page in subprocess.check_output(['pdftotext', '-raw', str(pdf), '-'], text=True).split('\f') if page.strip()]
+    assert 1 <= len(pages) <= 2, f'Short CV exceeds two pages ({len(pages)} pages)'
+    assert 'A4' in subprocess.check_output(['pdfinfo', str(pdf)], text=True), 'Short CV must use A4 pages'
+    text = ' '.join(pages)
+    urls = subprocess.check_output(['pdfinfo', '-url', str(pdf)], text=True)
+    for label in [data['name'], data['professional_title'], data['document'][0]['text']]:
+        assert normalized(label) in text, 'Short CV profile information missing'
+    for contact in data['contacts']:
+        assert contact['url'] in urls, 'Short CV contact link missing'
+    if data['full_cv_url']:
+        assert data['full_cv_url'] in urls, 'Short CV must link to the full CV'
+    short = data['short_cv']
+    records = [(entry['id'], [entry['title'], dates(entry)] + entry['lines']) for entry in short['career']]
+    records += [(grant['id'], [grant['title'], grant['funder'], grant['role'], dates(grant), grant['scientific_role'], grant['scientific_context']]) for grant in short['grants']]
+    for paper in short['publications']:
+        records.append((paper['id'], [paper['title'], paper['venue'], str(paper['year'])] + [author['name'] for author in paper['authors']]))
+        if paper['url']:
+            assert paper['url'] in urls, 'Short CV paper link missing'
+    for key in ['supervision', 'lectures', 'service', 'teaching']:
+        for entry in short[key]:
+            records.append((entry['id'], [entry['title'], entry['period']] + entry['lines']))
+            if entry['url']:
+                assert entry['url'] in urls, f'Short CV entry link missing: {entry["id"]}'
+    for id, parts in records:
+        required = [normalized(part) for part in parts if part]
+        assert any(all(part in page for part in required) for page in pages), f'Short CV entry missing or split: {id}'
+    for index, page in enumerate(pages, 1):
+        assert normalized(data['name']) in page, 'Short CV name/footer missing'
+        assert re.search(rf'\b{index}\s*/\s*{len(pages)}\b', page), 'Short CV page footer missing'
+    if site_dir:
+        relative = load_yaml(ROOT / '_data/profile.yml')['short_cv_pdf']
+        published = site_dir / relative.lstrip('/')
+        assert published.is_file() and published.read_bytes() == content, 'Published short CV missing or stale'
+        links = Links()
+        links.feed((site_dir / 'about/index.html').read_text())
+        assert any(anchor.get('href') == baseurl.rstrip('/') + relative and anchor.get('target') == '_blank'
+                   and 'download' not in anchor and 'about-cv-button' in anchor.get('class', '')
+                   and 'noopener' in anchor.get('rel', '').split() for anchor in links.anchors), 'About short CV button missing or incorrect'
+        assert not (site_dir / 'cv/short.typ').exists(), 'Short CV template should not be published'
+    print(f'Short CV verified: {len(pages)} A4 pages, {len(short["publications"])} selected papers, intact entries and full CV link' + ('; published PDF and About button match' if site_dir else ''))
 
 
 def check(site_dir=None, baseurl=''):
@@ -159,6 +205,7 @@ def check(site_dir=None, baseurl=''):
         for dependency in ['vendor', 'Gemfile', 'Gemfile.lock']:
             assert not (site_dir / dependency).exists(), f'Build dependencies were published: {dependency}'
     print(f'CV verified: {len(pages)} A4 pages, {len(data["document"])} sections, {displayed_papers} publication entries; intact entries, ordered content, footers and clickable links' + ('; deployed PDF and About link match' if site_dir else ''))
+    check_short_cv(data, site_dir, baseurl)
 
 
 if __name__ == '__main__':
