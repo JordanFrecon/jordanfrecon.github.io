@@ -2,10 +2,10 @@
 
 The homepage introduction uses a centered two-column profile at 80% of the normal
 content width, increasing to 90% on smaller desktops and 100% on tablets/mobile.
-The portrait and text use centered, content-sized columns. The academic identity is
-vertically centered against the portrait alone; horizontal institutional logos occupy
-a separate row beneath the portrait. Mobile stacks portrait, logos and identity with
-centered text, showing each affiliation on its own line
+The portrait and identity use centered, content-sized columns, vertically centered
+against each other. Small institutional logos form a centered horizontal row in the
+identity block, between affiliations and professional links, with 12 px above and
+below. Mobile stacks portrait and identity with centered text, showing each affiliation on its own line
 without separator dots. Desktop retains two affiliation lines. Logos
 come from the current appointment in `_data/timeline.yml`, including institutional
 links and light/dark variants. Below the profile, the full-width research introduction

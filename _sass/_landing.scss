@@ -41,15 +41,13 @@
 }
 
 .landing-institutions {
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: .75rem;
   width: 100%;
   max-width: 220px;
+  margin: .75rem auto;
 }
 
 .landing-institution {
@@ -138,6 +136,8 @@
   .landing-link-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
 }
 
+.landing-institutions + .landing-links { margin-top: 0; }
+
 .landing-research {
   margin-top: 1.25rem;
   font-size: var(--text-body);
@@ -174,7 +174,7 @@
   .landing-portrait { width: 160px; }
   .landing-identity {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 2;
     margin-top: .4rem;
     text-align: center;
   }
