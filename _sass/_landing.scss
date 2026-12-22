@@ -40,41 +40,45 @@
   object-position: center;
 }
 
-.landing-institutions {
+.home-institutions {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .75rem;
+  gap: 2rem;
   width: 100%;
-  max-width: 220px;
-  margin: .75rem auto;
+  margin: 2rem auto 1rem;
 }
 
-.landing-institution {
+.home-institution {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 1 auto;
-  max-width: 100%;
+  flex: 0 1 160px;
+  max-width: 160px;
   min-width: 0;
 
-  // Inria's source includes more transparent padding than the LabHC wordmark.
-  &:first-child img { height: 30px; }
+  // Balance the wide LabHC wordmark with Inria, preserving both aspect ratios.
+  &:last-child { flex-basis: 200px; max-width: 200px; }
+
+  &:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 4px;
+  }
 
   img {
     display: block;
-    width: auto;
+    width: 100%;
     max-width: 100%;
-    height: 26px;
+    height: auto;
     object-fit: contain;
   }
 
-  .landing-logo-dark { display: none; }
+  .home-logo-dark { display: none; }
 }
 
-[data-theme="dark"] .landing-institution--themed {
-  .landing-logo-light { display: none; }
-  .landing-logo-dark { display: block; }
+[data-theme="dark"] .home-institution--themed {
+  .home-logo-light { display: none; }
+  .home-logo-dark { display: block; }
 }
 
 .landing-identity {
@@ -135,8 +139,6 @@
 
   .landing-link-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
 }
-
-.landing-institutions + .landing-links { margin-top: 0; }
 
 .landing-research {
   margin-top: 1.25rem;

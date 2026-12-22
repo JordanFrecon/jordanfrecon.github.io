@@ -12,14 +12,6 @@
       <p class="landing-position">{{ current_role | escape }} in {{ site.data.profile.field | escape }}</p>
       <p class="landing-affiliations"><a href="https://www.telecom-st-etienne.fr/">Télécom Saint-Étienne</a> <span class="landing-affiliation-separator" aria-hidden="true">·</span> <a href="https://www.univ-st-etienne.fr/en/index.html">Jean Monnet University</a></p>
       <p class="landing-affiliations"><a href="{{ laboratory.website | escape }}">Hubert Curien Laboratory</a> <span class="landing-affiliation-separator" aria-hidden="true">·</span> <a href="{{ current_team.url | escape }}">MALICE Inria team</a></p>
-      <div class="landing-institutions" aria-label="Institutional affiliations">
-        {% for logo in current_appointment.logos %}
-          <a class="landing-institution{% if logo.dark %} landing-institution--themed{% endif %}" href="{{ logo.url | escape }}" aria-label="{{ logo.alt | escape }}">
-            <img class="landing-logo-light" src="{{ logo.light | relative_url }}" alt="" width="{% if forloop.first %}85{% else %}113{% endif %}" height="{% if forloop.first %}30{% else %}26{% endif %}">
-            {% if logo.dark %}<img class="landing-logo-dark" src="{{ logo.dark | relative_url }}" alt="" width="{% if forloop.first %}85{% else %}113{% endif %}" height="{% if forloop.first %}30{% else %}26{% endif %}">{% endif %}
-          </a>
-        {% endfor %}
-      </div>
       {% assign scholar_profile = site.author.google_scholar | default: site.author.scholar %}
       <nav class="landing-links" aria-label="Professional links">
         <a href="{{ site.data.profile.short_cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Short CV (PDF, opens in a new tab)">{% include landing/link-icon.html name='cv' %}<span>CV</span></a>

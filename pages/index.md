@@ -49,3 +49,12 @@ permalink: /
 
 </div>
 
+{% assign institutional_appointment = site.data.timeline | where: 'id', site.data.profile.current_appointment | first %}
+<div class="home-institutions" aria-label="Institutional affiliations">
+  {% for logo in institutional_appointment.logos %}
+    <a class="home-institution{% if logo.dark %} home-institution--themed{% endif %}" href="{{ logo.url | escape }}" aria-label="{{ logo.alt | escape }}">
+      <img class="home-logo-light" src="{{ logo.light | relative_url }}" alt="" width="{% if forloop.first %}160{% else %}200{% endif %}" height="{% if forloop.first %}56{% else %}46{% endif %}">
+      {% if logo.dark %}<img class="home-logo-dark" src="{{ logo.dark | relative_url }}" alt="" width="{% if forloop.first %}160{% else %}200{% endif %}" height="{% if forloop.first %}56{% else %}46{% endif %}">{% endif %}
+    </a>
+  {% endfor %}
+</div>
