@@ -5,8 +5,16 @@
 {% assign abstract = publication.content | strip_html | strip %}
 {% capture search_text %}{{ publication.title }} {{ publication.authors }} {{ publication_venue_name }} {{ publication.publication }} {{ publication.year }}{% endcapture %}
 {% capture panel_id %}{{ include.id_prefix | default: "publication" }}-{{ publication.slug }}{% endcapture %}
+{% assign publication_thumbnail = nil %}
+{% if include.show_thumbnail == true and publication.image == true %}
+  {% capture thumbnail_path %}/images/publications/{{ publication.slug }}.png{% endcapture %}
+  {% assign publication_thumbnail = site.static_files | where: "path", thumbnail_path | first %}
+{% endif %}
 
-<li class="publication-row" data-publication-row data-type="{{ publication_type | escape }}" data-search="{{ search_text | strip_newlines | escape }}">
+<li class="publication-row{% if publication_thumbnail %} publication-row--thumbnail{% endif %}" data-publication-row data-type="{{ publication_type | escape }}" data-search="{{ search_text | strip_newlines | escape }}">
+  {% if publication_thumbnail %}
+    <a class="publication-thumbnail no-underline" href="{{ publication.url | relative_url }}"><img src="{{ publication_thumbnail.path | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" loading="lazy" decoding="async"></a>
+  {% endif %}
   <div class="publication-row-body">
     <h3 class="publication-row-title"><a class="no-underline" href="{{ publication.url | relative_url }}">{{ publication.title }}</a></h3>
     <p class="publication-row-authors">{% include publications/authors.html publication=publication %}</p>

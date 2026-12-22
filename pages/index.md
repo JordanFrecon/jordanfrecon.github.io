@@ -6,6 +6,15 @@ permalink: /
 {% include landing.html %}
 
 <div class="home-updates publications-page col-lg-10 mx-auto">
+  {% assign selected_publications = site.publications | where: "selected", true %}
+  {% if selected_publications.size > 0 %}
+    <section class="home-selected-publications" aria-labelledby="home-publications-title">
+      <h2 class="home-section-title" id="home-publications-title">Selected publications</h2>
+      {% include publications/list.html publications=selected_publications id_prefix="home-selected" show_thumbnails=true %}
+      <p class="home-publications-link"><a href="{{ '/publications/' | relative_url }}">See all publications <span aria-hidden="true">→</span></a></p>
+    </section>
+  {% endif %}
+
   <section class="home-news news-feed" aria-labelledby="home-news-title">
     <h2 class="home-section-title" id="home-news-title">Latest News</h2>
     {% assign news_list = site.news | sort: "date" | reverse %}

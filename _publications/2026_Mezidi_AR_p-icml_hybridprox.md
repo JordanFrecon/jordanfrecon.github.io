@@ -1,6 +1,7 @@
 ---
 layout: publication
 title: Proximal Splitting Methods for Hybrid Differentiable Models
+selected: true
 authors: A.-R. Mezidi, J. Patracone and A. Habrard
 supervised_authors:
   - abdel-rahim-mezidi
@@ -8,7 +9,7 @@ publication: icml
 hal: https://hal.science/hal-05647774
 year: 2026
 doi:
-image: false
+image: True
 grants:
   - 2023_unikpiml
   - 2024_unikpiml

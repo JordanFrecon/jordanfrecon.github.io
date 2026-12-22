@@ -211,8 +211,9 @@ to master/main, pull requests and `workflow_dispatch`. Only a successful product
 build on the default branch deploys. The PDF and website use the same revision and
 Pages artifact. There are no generated-file commits or second deployment workflow.
 About links to `/assets/cv/Jordan_Patracone_CV.pdf` through `relative_url`, using an
-outlined download button with an inline document/download icon. Its colours follow
-both site palettes and light/dark modes; the original download filename is retained.
+outlined “View CV (PDF)” button with an inline document icon. It opens the PDF in a
+new browser tab without forcing a download. Its colours follow both site palettes
+and light/dark modes.
 GitHub Pages must use **GitHub Actions** as its source.
 
 The CV sources, scripts, fonts and dependencies are excluded from public output.

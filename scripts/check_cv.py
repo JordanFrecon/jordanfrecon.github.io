@@ -140,8 +140,10 @@ def check(site_dir=None, baseurl=''):
         links = Links()
         links.feed((site_dir / 'about/index.html').read_text(encoding='utf-8'))
         expected = baseurl.rstrip('/') + relative
-        assert any(a.get('href') == expected and 'download' in a for a in links.anchors), 'About download link is missing or has the wrong base URL'
-        assert any(a.get('href') == expected and 'about-cv-button' in a.get('class', '') for a in links.anchors), 'Boxed About CV link missing'
+        cv_links = [a for a in links.anchors if a.get('href') == expected and 'about-cv-button' in a.get('class', '')]
+        assert cv_links, 'Boxed About CV link missing or has the wrong base URL'
+        assert any(a.get('target') == '_blank' and 'download' not in a
+                   and 'noopener' in a.get('rel', '').split() for a in cv_links), 'About CV link must open a new tab without forcing a download'
         catalogue = Links()
         catalogue.feed((site_dir / 'publications/index.html').read_text(encoding='utf-8'))
         expected_papers = [baseurl.rstrip('/') + '/publications/' + re.sub(r'[^a-z0-9]+', '-', p['id'].lower()).strip('-') for p in data['publications']]
