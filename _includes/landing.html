@@ -6,14 +6,6 @@
   <div class="landing-profile">
     <div class="landing-visual">
       <img src="{{ site.author.image | relative_url }}" alt="{{ site.title | escape }}" class="landing-portrait" width="210" height="210">
-      <div class="landing-institutions" aria-label="Institutional affiliations">
-        {% for logo in current_appointment.logos %}
-          <a class="landing-institution{% if logo.dark %} landing-institution--themed{% endif %}" href="{{ logo.url | escape }}" aria-label="{{ logo.alt | escape }}">
-            <img class="landing-logo-light" src="{{ logo.light | relative_url }}" alt="" width="{% if forloop.first %}85{% else %}113{% endif %}" height="{% if forloop.first %}30{% else %}26{% endif %}">
-            {% if logo.dark %}<img class="landing-logo-dark" src="{{ logo.dark | relative_url }}" alt="" width="{% if forloop.first %}85{% else %}113{% endif %}" height="{% if forloop.first %}30{% else %}26{% endif %}">{% endif %}
-          </a>
-        {% endfor %}
-      </div>
     </div>
     <div class="landing-identity">
       <h1 id="landing-name">{{ site.title | escape }}</h1>
@@ -35,6 +27,14 @@
         {% if site.author.github %}<a href="https://github.com/{{ site.author.github | escape }}">{% include landing/link-icon.html name='github' %}<span>GitHub</span></a>{% endif %}
         {% if site.author.email %}<a href="mailto:{{ site.author.email | escape }}">{% include landing/link-icon.html name='contact' %}<span>Contact</span></a>{% endif %}
       </nav>
+    </div>
+    <div class="landing-institutions" aria-label="Institutional affiliations">
+      {% for logo in current_appointment.logos %}
+        <a class="landing-institution{% if logo.dark %} landing-institution--themed{% endif %}" href="{{ logo.url | escape }}" aria-label="{{ logo.alt | escape }}">
+          <img class="landing-logo-light" src="{{ logo.light | relative_url }}" alt="" width="{% if forloop.first %}85{% else %}113{% endif %}" height="{% if forloop.first %}30{% else %}26{% endif %}">
+          {% if logo.dark %}<img class="landing-logo-dark" src="{{ logo.dark | relative_url }}" alt="" width="{% if forloop.first %}85{% else %}113{% endif %}" height="{% if forloop.first %}30{% else %}26{% endif %}">{% endif %}
+        </a>
+      {% endfor %}
     </div>
   </div>
   <div class="landing-research">

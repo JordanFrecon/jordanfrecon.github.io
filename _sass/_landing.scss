@@ -12,18 +12,20 @@
   display: grid;
   width: 80%;
   margin-inline: auto;
-  grid-template-columns: 220px minmax(0, 1fr);
-  // Center the identity against the combined portrait and logo group.
+  // Center the visible columns, rather than an empty flexible text track.
+  grid-template-columns: 210px minmax(0, max-content);
+  justify-content: center;
   align-items: center;
   column-gap: 2.5rem;
+  row-gap: .85rem;
 }
 
 .landing-visual {
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: .85rem;
   min-width: 0;
 }
 
@@ -39,6 +41,9 @@
 }
 
 .landing-institutions {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,6 +80,8 @@
 }
 
 .landing-identity {
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   text-align: left;
 
@@ -162,11 +169,15 @@
 @media (max-width: 767px) {
   .landing-profile {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 1.25rem;
   }
 
   .landing-portrait { width: 160px; }
-  .landing-identity { text-align: center; }
+  .landing-identity {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: .4rem;
+    text-align: center;
+  }
   .landing-links { justify-content: center; }
 
   .landing-affiliations {
