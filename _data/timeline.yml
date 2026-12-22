@@ -5,9 +5,11 @@
   - light: /images/logos/inria.png
     dark: /images/logos/inria-white.png
     alt: Inria
+    url: https://www.inria.fr/
   - light: /images/logos/labhc.png
     dark: /images/logos/labhc-white.png
     alt: Laboratoire Hubert Curien
+    url: https://laboratoirehubertcurien.univ-st-etienne.fr/
   id: malice-2023
   details:
   - label: Team

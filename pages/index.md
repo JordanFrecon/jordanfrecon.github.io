@@ -47,9 +47,5 @@ permalink: /
     <p class="home-applicant-note"><strong>Note to applicants:</strong> Please take the time to write a personal email explaining your interest in my research. Generic, AI-generated emails will not receive a response.</p>
   </section>
 
-  <div class="logos">
-    <img src="{{ '/images/logos/inria.png' | relative_url }}" alt="Inria logo">
-    <img src="{{ '/images/logos/labhc.png' | relative_url }}" alt="LabHC logo">
-  </div>
 </div>
 

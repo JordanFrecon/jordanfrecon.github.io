@@ -1,45 +1,134 @@
-// Fine Circle Responsive Image
-// Inspired by https://stackoverflow.com/a/6615994/10194811
+.landing-intro {
+  margin-top: 1.5rem;
+  color: var(--site-text);
 
-#container {
-  display: inline-block;
-  position: relative;
-  width: 100%;
+  a:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
 }
 
-#dummy {
-  padding-top: 100%; /* 1:1 aspect ratio */
+.landing-profile {
+  display: grid;
+  grid-template-columns: minmax(200px, 28%) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 2.25rem;
 }
 
-#element {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
+.landing-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
 }
 
-.circle-image {
-  width: 100%;
-  height: 100%;
+.landing-portrait {
+  display: block;
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
   object-position: center;
 }
 
-.landing-description {
-  max-width: 100%;
-  margin: 0 auto;
+.landing-institutions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 212px;
+}
+
+.landing-institution {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+
+  // The wide LabHC wordmark needs slightly more width for equal visual weight.
+  &:last-child { flex-grow: 1.33; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .landing-logo-dark { display: none; }
+}
+
+[data-theme="dark"] .landing-institution--themed {
+  .landing-logo-light { display: none; }
+  .landing-logo-dark { display: block; }
+}
+
+.landing-identity {
+  min-width: 0;
+  text-align: left;
+
+  h1 {
+    margin: 0 0 .4rem;
+    font-size: var(--text-title);
+  }
+}
+
+.landing-position {
+  margin: 0 0 .65rem;
+  color: var(--site-accent);
+  font-size: var(--text-item-title);
+  font-weight: 500;
+  line-height: var(--leading-compact);
+}
+
+.landing-affiliations {
+  margin: .15rem 0 0;
+  color: var(--site-muted);
   font-size: var(--text-body);
-  line-height: var(--leading-body);
-  overflow-wrap: anywhere;
+  line-height: var(--leading-compact);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover { color: var(--site-accent); text-decoration: underline; }
+  }
+}
+
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-top: .85rem;
+  font-size: var(--text-secondary);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .15rem 0;
+    color: var(--site-accent);
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover { color: var(--site-accent-hover); text-decoration: underline; }
+  }
+
+  .landing-link-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
 }
 
 .landing-research {
-  margin-top: 1.4rem;
-  color: var(--site-text);
+  margin-top: 1.25rem;
   font-size: var(--text-body);
   line-height: var(--leading-body);
+  text-align: left;
 
   p { margin: 0; }
 
@@ -52,30 +141,18 @@
     text-underline-offset: .15em;
 
     &:hover { text-decoration-thickness: 2px; }
-    &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 3px; }
+  }
+}
+
+@media (max-width: 767px) {
+  .landing-profile {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
   }
 
-  .landing-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: .5rem 1.15rem;
-    margin-top: .85rem;
-    font-size: var(--text-secondary);
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: .35rem;
-      padding: .15rem 0;
-      line-height: 1.4;
-      white-space: nowrap;
-      text-decoration: none;
-
-      &:hover { text-decoration: underline; }
-    }
-
-    .landing-link-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
-  }
+  .landing-portrait { width: 160px; }
+  .landing-institutions { max-width: 184px; }
+  .landing-institution img { height: 28px; }
+  .landing-identity { text-align: center; }
+  .landing-links { justify-content: center; }
 }

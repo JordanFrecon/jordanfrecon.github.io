@@ -1,9 +1,13 @@
 # Publications on the homepage
 
-The homepage introduction includes a leadership sentence linking to the MONALISA
-and DYNAMO grant records. Its centered professional link row pairs each label
-with a small decorative inline SVG icon, using the active blue/green accent in
-both colour themes. Blue is the default accent; saved blue/green preferences are
+The homepage introduction places the portrait and theme-aware institutional logos
+beside the academic profile on desktop, with centered stacking on mobile. Logos
+come from the current appointment in `_data/timeline.yml`, including institutional
+links and light/dark variants. Below the profile, the full-width research introduction
+includes a leadership sentence linking to the MONALISA and DYNAMO grant records.
+The profile's professional link row pairs each label with a small decorative inline
+SVG icon, using the active blue/green accent in both colour themes.
+Blue is the default accent; saved blue/green preferences are
 respected independently of light/dark mode. Links wrap naturally on narrow screens. The row uses the short-CV
 path from `_data/profile.yml` and Google Scholar, GitHub and email from
 `_config.yml`'s `author` fields. `author.google_scholar` accepts a full HTTPS profile
