@@ -1,5 +1,5 @@
 ---
-title: Multi-Task Structure Learning
+title: Multi-task structure learning
 tags: [Multi-Task, Clustering]
 style: fill
 color: secondary
@@ -134,7 +134,7 @@ $$
 $$
 
 
-## 4. Indicators and Groupwise regularization approaches
+## 4. Indicators and groupwise regularization approaches
 
 Another line of research to unveils groups of related tasks relies on the sum of $$L$$ penalties terms, each one of them applied to a different group of tasks. The $$L$$ groups are explicitly modeled by $$L$$ diagonal matrices $$Q_1,\ldots,Q_L$$ where $$Q_l\in\{0,1\}^{T\times T}$$ is the indicator matrix for the $$l$$-th group. The goal is then to estimate these indicator matrices so that the group-wise penalty best regularizes the parameter matrix.
 

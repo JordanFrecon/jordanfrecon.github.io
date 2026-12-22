@@ -1,5 +1,5 @@
 ---
-title: Agile Model for Remote Computing
+title: Agile model for remote computing
 tags: [Workflow, GitHub, Python]
 style: fill
 color: light

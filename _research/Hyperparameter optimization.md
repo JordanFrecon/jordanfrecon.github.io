@@ -1,5 +1,5 @@
 ---
-name: Hyperparameter Optimization
+name: Hyperparameter optimization
 status: present
 order: 7
 tools: [Bilevel optimization, Nonsmooth optimization, Model selection]

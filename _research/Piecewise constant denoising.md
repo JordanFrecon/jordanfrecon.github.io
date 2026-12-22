@@ -1,5 +1,5 @@
 ---
-name: Piecewise Constant Denoising
+name: Piecewise constant denoising
 status: past
 order: 2
 tools: [Potts model, Total-variation, Online denoising, Regularization parameter, Multivariate denoising]

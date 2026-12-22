@@ -1,4 +1,4 @@
-- title: Associate Professor, MALICE Inria, LabHC
+- title: Associate professor, MALICE Inria, LabHC
   from: 2023
   to: Present
   logos:
@@ -24,7 +24,7 @@
     - Jean Monnet University
     - Université de Lyon
   position_group: telecom-associate-professor
-- title: Associate Professor, Data Intelligence, LabHC
+- title: Associate professor, Data Intelligence, LabHC
   from: 2022
   to: 2023
   logos:
@@ -122,7 +122,7 @@
     value: Optimization methods for the analysis of scale-invariant processes
   - label: Keywords
     value: Multifractal analysis, change-points detection, online optimization, models selection
-  degree: PhD in Physics
+  degree: PhD in physics
 - title: B.Sc. & M.Sc., Ecole Normale Supérieure de Lyon
   from: 2010
   to: 2013
@@ -140,6 +140,6 @@
   - label: Program
     value: Sciences de la matière
   - label: Major
-    value: Physics
+    value: physics
   - label: Specialty
     value: Complex systems

@@ -1,5 +1,5 @@
 ---
-name: Robust and Reliable Machine Learning
+name: Robust and reliable machine learning
 status: present
 order: 6
 tools: [Adversarial learning, Robust statistics, Certification]

@@ -1,5 +1,5 @@
 ---
-name: Multivariate Scale Invariance
+name: Multivariate scale invariance
 status: past
 order: 1
 tools: [Monofractal, Multivariate data, Branch and bound algorithm, Internet traffic]

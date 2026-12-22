@@ -1,5 +1,5 @@
 ---
-name: Online and Adaptive Learning
+name: Online and adaptive learning
 status: present
 order: 5
 tools: [Conformal methods, Concept drift, Frugal learning]

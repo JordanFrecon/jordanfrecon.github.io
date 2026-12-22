@@ -271,7 +271,7 @@ def supervision_data(root, papers):
     students = load_yaml(root / '_data/students.yml')
     groups = []
     for kind, label in [('phd', 'PhD students'), ('postdoc', 'Postdoctoral researchers'), ('internship', 'Research interns')]:
-      for status, status_label in [('current', 'Current'), ('past', 'Former'), ('upcoming', 'Upcoming'), ('unspecified', 'Status not specified')]:
+      for status, status_label in [('current', 'current'), ('past', 'former'), ('upcoming', 'upcoming'), ('unspecified', 'status not specified')]:
         rows = []
         selected = [s for s in students if s['type'] == kind and
                     supervision_status(s) == status]
@@ -591,7 +591,7 @@ def short_cv_data(data, as_of=None):
     sections = {section['title']: section for section in data['sections']}
     supervision = []
     for group in sections.get('Research supervision', {}).get('groups', []):
-        if group['title'].endswith(' - Current') and group['title'].startswith(('PhD', 'Postdoctoral')):
+        if group['title'].endswith(' - current') and group['title'].startswith(('PhD', 'Postdoctoral')):
             kind = 'PhD student' if group['title'].startswith('PhD') else 'Postdoctoral researcher'
             for entry in group['rows']:
                 supervision.append(dict(entry, title=entry['title'] + ' · ' + kind,
@@ -692,7 +692,7 @@ def build_data(root=ROOT):
             raise ValueError(f"Invalid ending year for {item['id']}")
         role = item.get('degree') or item['title'].split(',')[0]
         if role == 'Postdoc':
-            role = 'Postdoctoral Researcher'
+            role = 'Postdoctoral researcher'
         if role == 'B.Sc. & M.Sc.':
             major = next((d['value'] for d in item.get('details', []) if d['label'] == 'Major'), None)
             role = 'BSc & MSc' + (' in ' + major if major else '')

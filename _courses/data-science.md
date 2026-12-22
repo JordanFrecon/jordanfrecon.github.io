@@ -1,5 +1,5 @@
 ---
-title: Data Science with Python
+title: Data science with Python
 teaching_titles: [Python et sciences de données]
 layout: course
 shortid: datascience
@@ -21,7 +21,7 @@ Participants are expected to have a proficient understanding of the following pr
 - Statistics (descriptive and inferential).
 - Mathematical foundations (analysis, linear algebra, etc.).
 
-## <i class="fas fa-bookmark"></i> Educational Goals
+## <i class="fas fa-bookmark"></i> Educational goals
 
 The course is designed to provide both programming practice and methodological grounding in data science:
 
@@ -31,17 +31,17 @@ The course is designed to provide both programming practice and methodological g
 - Apply appropriate feature transformations and selection techniques.
 - Employ methods to effectively represent, explore, and interpret data.
 
-## <i class="fas fa-file-download"></i> Course Materials
+## <i class="fas fa-file-download"></i> Course materials
 
 After a brief introduction, the course is structured into four 1.5-hour chapters, complemented by three practical sessions of three hours each.
 
 
 {% capture list_items %}
 Introduction, {{ site.baseurl }}/courses/data-science/introduction
-Analyzing Real-World Data with Pandas and Plotly, {{ site.baseurl }}/courses/data-science/tools
-Numerical Computing with NumPy, {{ site.baseurl }}/courses/data-science/numerical-computing
-Feature Engineering with Scikit-Learn, {{ site.baseurl }}/courses/data-science/feature-engineering
-Vectorization and Dimensionality Reduction with Scikit-Learn, {{ site.baseurl }}/courses/data-science/vectorization-reduction
+Analyzing real-world data with pandas and Plotly, {{ site.baseurl }}/courses/data-science/tools
+Numerical computing with NumPy, {{ site.baseurl }}/courses/data-science/numerical-computing
+Feature engineering with scikit-learn, {{ site.baseurl }}/courses/data-science/feature-engineering
+Vectorization and dimensionality reduction with scikit-learn, {{ site.baseurl }}/courses/data-science/vectorization-reduction
 {% endcapture %}
-{% include elements/list.html title="Course Program" %}
+{% include elements/list.html title="Course program" %}
 

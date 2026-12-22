@@ -1,74 +1,74 @@
 # Keys match the tracker titles, so importing updated hours preserves translations.
 courses:
   Agregation de Physique:
-    en: Preparation for the Physics Agrégation
+    en: Preparation for the physics agrégation
     fr: Préparation à l'agrégation de physique
   Langage C, Algorithmie et structures de données:
-    en: C Programming, Algorithms and Data Structures
-    fr: Langage C, Algorithmie et structures de données
+    en: C programming, algorithms and data structures
+    fr: Langage C, algorithmie et structures de données
   Algorithmique et structures de données:
-    en: Algorithms and Data Structures
+    en: Algorithms and data structures
     fr: Algorithmique et structures de données
   Stage opérationnel:
     activity: internship
-    en: Professional Internship
+    en: Professional internship
     fr: Stage opérationnel
   Python et sciences de données:
-    en: Python and Data Science
+    en: Python and data science
     fr: Python et sciences de données
   Machine learning:
     source_language: en
-    en: Machine Learning
+    en: Machine learning
   Stage fin d'études:
     activity: internship
-    en: Final-Year Internship
+    en: Final-year internship
     fr: Stage de fin d'études
   Deep Learning:
     source_language: en
-    en: Deep Learning
+    en: Deep learning
   Alternance:
     activity: work_study
-    en: Work-Study Supervision
+    en: Work-study supervision
     fr: Alternance
   Algorithms for data analysis:
     source_language: en
-    en: Algorithms for Data Analysis
+    en: Algorithms for data analysis
   Statistiques inférentielles:
-    en: Statistical Inference
+    en: Statistical inference
     fr: Statistiques inférentielles
   Big Data project:
     activity: project
     source_language: en
-    en: Big Data Project
+    en: Big data project
   Qualité de fonctionnement:
-    en: System Dependability
+    en: System dependability
     fr: Qualité de fonctionnement
   UE Advanced Machine Learning:
     source_language: en
-    en: Advanced Machine Learning
+    en: Advanced machine learning
   Projet d'ingénierie:
     activity: project
-    en: Engineering Project
+    en: Engineering project
     fr: Projet d'ingénierie
   Projet recherche et innovation:
     activity: project
-    en: Research and Innovation Project
+    en: Research and innovation project
     fr: Projet recherche et innovation
   Innovation en data:
-    en: Data Innovation
+    en: Data innovation
     fr: Innovation en data
 functions:
-  Responsable de bloc: Teaching Block Coordinator
-  Responsable pédagogique: Academic Coordinator
+  Responsable de bloc: Teaching block coordinator
+  Responsable pédagogique: Academic coordinator
 responsibilities:
-  Fondamentaux Scientifiques: Scientific Foundations
-  Numérique et transmission: Digital Technologies and Communications
-  Numérique et transmission (1): Digital Technologies and Communications (1)
-  Data science and engineering (1): Data Science and Engineering (1)
-  Data Science (1): Data Science (1)
-  Développement d'Applications Informatiques: Software Application Development
-  Alternance FISE 3: Work-Study Programme, FISE 3
-  FM37 Alternance FISE 3: FM37 · Work-Study Programme, FISE 3
+  Fondamentaux Scientifiques: Scientific foundations
+  Numérique et transmission: Digital technologies and communications
+  Numérique et transmission (1): Digital technologies and communications (1)
+  Data science and engineering (1): Data science and engineering (1)
+  Data Science (1): Data science (1)
+  Développement d'Applications Informatiques: Software application development
+  Alternance FISE 3: Work-study programme, FISE 3
+  FM37 Alternance FISE 3: FM37 · Work-study programme, FISE 3
 components:
   UFR des Sciences: Faculty of Science
 institutions:

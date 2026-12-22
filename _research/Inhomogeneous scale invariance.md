@@ -1,5 +1,5 @@
 ---
-name: Inhomogeneous Scale Invariance
+name: Inhomogeneous scale invariance
 status: past
 order: 4
 tools: [Multifractal, Segmentation, Textures]

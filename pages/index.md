@@ -15,7 +15,7 @@ permalink: /
   {% endif %}
 
   <section class="home-news news-feed" aria-labelledby="home-news-title">
-    <h2 class="home-section-title" id="home-news-title">Latest News</h2>
+    <h2 class="home-section-title" id="home-news-title">Latest news</h2>
     {% assign news_list = site.news | sort: "date" | reverse %}
     {% assign latest_news = news_list | slice: 0, 5 %}
     {% include news/list.html news=latest_news %}

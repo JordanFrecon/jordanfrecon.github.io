@@ -1,5 +1,5 @@
 ---
-title: Adversarial Attacks
+title: Adversarial attacks
 tags: [Neural network, Attack]
 style: border
 color: danger

@@ -1,5 +1,5 @@
 ---
-title: Nonsmooth Nonconvex Composite Optimization
+title: Nonsmooth nonconvex composite optimization
 tags: [Nonconvex, Nonsmooth, Optimization]
 style: fill
 color: info
@@ -11,7 +11,7 @@ biblio: [2010_Attouch_H_j-mor_pam,2013_Bolte_J_j-mp_palmnnp, 2016_Pock_T_j-is_ip
 > In progress. Upcoming: Uniformization of notations, full sets of assumptions, convergence results and comparisons
 
 
-## 1. Nonconvex Optimization Problem with Convex Nonsmooth Term
+## 1. Nonconvex optimization problem with convex nonsmooth term
 
 We consider the following generic optimization problem
 
@@ -210,7 +210,7 @@ $$ \begin{array}{l}x_0\in\mathbb{R}^{m}\\
 	x_{k+1} = \mathrm{prox}_{\gamma R}\; \left( x_k - \gamma g_k\right)
     \end{array}\right.\end{array}$$
 
-## 2. Nonconvex Optimization Problem with Nonconvex Nonsmooth Term
+## 2. Nonconvex optimization problem with nonconvex nonsmooth term
 
 We now consider a variant where the nonsmooth part can be nonconvex. To this effect, we consider optimization problems of the form
 
@@ -241,7 +241,7 @@ $$ \begin{array}{l}
     \end{array}\right.\end{array}$$
 	
 
-## 3. Nonconvex Block-Structured Optimization Problem
+## 3. Nonconvex block-structured optimization problem
 
 We consider the following block-structured optimization problem
 

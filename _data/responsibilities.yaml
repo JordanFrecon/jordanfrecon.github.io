@@ -1,13 +1,13 @@
 - id: 2020-2022-raimo
   years: [2020, 2021, 2022]
   organization: RAIMo AI Chair
-  role: Chair Assistant
+  role: Chair assistant
   title: null
   
 - id: 2020-2022-deep-in-normandy
   years: [2020, 2021, 2022]
   organization: CRIANN
-  role: Project Lead
+  role: Project lead
   title: Deep in Normandy
   
 - id: 2024-present-cumi-inria-lyon
@@ -20,5 +20,5 @@
 - id: 2025-2028-dynamo
   years: [2025, 2026, 2027, 2028]
   organization: Hubert Curien Laboratory / IIT Genoa
-  role: Founder and Scientific Coordinator
+  role: Founder and scientific coordinator
   title: Inria Associate Team DYNAMO

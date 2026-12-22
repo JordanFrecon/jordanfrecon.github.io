@@ -1,5 +1,5 @@
 ---
-title: Algorithms for Data Analysis
+title: Algorithms for data analysis
 layout: course
 shortid: datascience
 description: A quick introduction to data analysis for engineers
@@ -26,7 +26,7 @@ It is necessary to have prior knowledge on both the fundamentals of mathematics 
 - Python programming and vector manipulation using NumPy
 
 
-## <i class="fas fa-bookmark"></i> Educational Goals
+## <i class="fas fa-bookmark"></i> Educational goals
 
 This course is designed to provide a quick introduction to data analysis algorithms for data engineers. As such, it meets different educational objectives:
 - Understand the differences between artificial intelligence and machine learning
@@ -37,7 +37,7 @@ This course is designed to provide a quick introduction to data analysis algorit
 - Apply the most popular supervised learning algorithms (linear regression, SVM , decision trees, etc.)
 - Use two unsupervised learning algorithms (K-means, PCA)
 
-## <i class="fas fa-book"></i> Course Program
+## <i class="fas fa-book"></i> Course program
 
 The course is given in 10 sessions of 1.5 or 3 hours (indicated by <i class="fas fa-clock"></i>)
 
@@ -52,7 +52,7 @@ The course is given in 10 sessions of 1.5 or 3 hours (indicated by <i class="fas
 - Tutorial class on machine learning (<a href="{{ site.baseurl }}/courses/data-analysis/machine-learning"><i class="fas fa-chalkboard"></i> Slides</a>)
 <ul><li>Formal definition; Supervised learning; Unsupervised learning</li><li>What is learning; Hypothesis space; Generalization</li><li>Training, validating and testing models</li><li>Hyperparameters; Data splitting techniques; Regularization</li></ul>
 ---
-<b>Session 3.</b> ML for non ML Practionners <i class="fas fa-clock"></i>;
+<b>Session 3.</b> ML for non ML practionners <i class="fas fa-clock"></i>;
 Lab exercise: Diamonds market (<a href="{{ site.baseurl }}/jupyterlite/retro/notebooks/?path=data-analysis/lab2-diamonds-market/lab2-diamonds-market.ipynb"><i class="fab fa-python"></i> Jupyter notebook</a>)
 <ul><li>1D linear regression</li><li>Link between statistics and ML</li><li>Grid-search algorithm</li></ul>
 ---
@@ -94,16 +94,16 @@ Lab exercise: Diamonds market (<a href="{{ site.baseurl }}/jupyterlite/retro/not
 {% endcapture %}
 {% include elements/accordion-test.html id="program-data-analysis-v2" %}
 
-## <i class="fas fa-file-download"></i> Course Materials
+## <i class="fas fa-file-download"></i> Course materials
 
 {% capture list_items %}
 Introduction,{{ site.baseurl }}/courses/data-analysis/introduction
-Machine Learning,{{ site.baseurl }}/courses/data-analysis/machine-learning
-Numerical Optimization,{{ site.baseurl }}/courses/data-analysis/numerical-optimization
-Fundamental Supervised Models,{{ site.baseurl }}/courses/data-analysis/fundamental-supervised-models
-Advanced Supervised Models,{{ site.baseurl }}/courses/data-analysis/advanced-supervised-models
-Neural Networks,{{ site.baseurl }}/courses/data-analysis/neural-networks
-Unsupervised Learning,{{ site.baseurl }}/courses/data-analysis/unsupervised-learning
+Machine learning,{{ site.baseurl }}/courses/data-analysis/machine-learning
+Numerical optimization,{{ site.baseurl }}/courses/data-analysis/numerical-optimization
+Fundamental supervised models,{{ site.baseurl }}/courses/data-analysis/fundamental-supervised-models
+Advanced supervised models,{{ site.baseurl }}/courses/data-analysis/advanced-supervised-models
+Neural networks,{{ site.baseurl }}/courses/data-analysis/neural-networks
+Unsupervised learning,{{ site.baseurl }}/courses/data-analysis/unsupervised-learning
 {% endcapture %}
 {% include elements/list.html title="Slides" %}
 

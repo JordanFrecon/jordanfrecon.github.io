@@ -1,7 +1,9 @@
 # Publications on the homepage
 
-The homepage introduction places the portrait and theme-aware institutional logos
-beside the academic profile on desktop, with centered stacking on mobile. Logos
+The homepage introduction uses three desktop columns: circular portrait, academic
+profile, and stacked institutional logos. The profile is vertically centered against
+the portrait alone. On tablets, logos move to a separate horizontal row to preserve
+text width; mobile stacks portrait, profile, then logos in a centered layout. Logos
 come from the current appointment in `_data/timeline.yml`, including institutional
 links and light/dark variants. Below the profile, the full-width research introduction
 includes a leadership sentence linking to the MONALISA and DYNAMO grant records.

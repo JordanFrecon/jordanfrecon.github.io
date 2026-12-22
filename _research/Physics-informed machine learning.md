@@ -1,5 +1,5 @@
 ---
-name: Physics-Informed Machine Learning
+name: Physics-informed machine learning
 status: present
 order: 3
 tools: [Neural operators, PINNs, Hybrid models]

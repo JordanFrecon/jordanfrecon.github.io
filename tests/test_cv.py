@@ -90,7 +90,7 @@ class CVDataTest(unittest.TestCase):
             (root / '_data/timeline.yml').write_text(yaml.safe_dump(timeline))
             data, _ = cv.build_data(root)
             self.assertEqual(data['name'], config['title'])
-            self.assertEqual(data['professional_title'], 'Professor in Machine Learning')
+            self.assertEqual(data['professional_title'], 'Professor in machine learning')
             self.assertIn('Updated research team', data['affiliations'])
             self.assertEqual(data['entries'][0]['from'], 2022)
             self.assertIn('since 2028', ' '.join(data['entries'][0]['lines']))
@@ -212,9 +212,9 @@ class CVDataTest(unittest.TestCase):
         self.assertEqual(len(data['research_interests']), sum(r.get('status') == 'present' for p, r in cv.collection_records(cv.ROOT, 'research', title_key='name')))
         themes = data['research_interests']
         self.assertEqual([theme['order'] for theme in themes], sorted(theme['order'] for theme in themes))
-        self.assertEqual(themes[0]['title'], 'Structured Neural Architectures')
+        self.assertEqual(themes[0]['title'], 'Structured neural architectures')
         self.assertEqual(themes[0]['url'], cv.website_url(cv.ROOT, cv.load_yaml(cv.ROOT / '_config.yml')) + '/research/deep-learning')
-        self.assertNotIn('Fetal Heart Rate Analysis', [theme['title'] for theme in themes])
+        self.assertNotIn('Fetal heart rate analysis', [theme['title'] for theme in themes])
         sections = {s['title']: s for s in data['sections']}
         self.assertEqual(list(sections), ['Research supervision', 'Invited talks and seminars', 'Academic service', 'Teaching'])
         self.assertEqual([s['title'] for s in data['document']], ['Research interests', 'Education and professional experience',
@@ -236,7 +236,7 @@ class CVDataTest(unittest.TestCase):
         self.assertNotIn('(accepted)', ' '.join(ben['lines']))
         diego = next(r for r in rows if r['title'] == 'Diego Pinto-Suarez')
         self.assertTrue(any(line.startswith('Selected ') for line in diego['lines']))
-        self.assertTrue(any(g['title'] == 'Postdoctoral researchers - Former' for g in supervision['groups']))
+        self.assertTrue(any(g['title'] == 'Postdoctoral researchers - former' for g in supervision['groups']))
         self.assertEqual(cv.academic_period(['2022-2023', '2023-2024', '2025-2026']), '2022 - 2024, 2025 - 2026')
 
     def test_activities_omit_upcoming_lectures_and_merge_duplicate_reviewing(self):
@@ -254,7 +254,7 @@ class CVDataTest(unittest.TestCase):
         teaching = cv.teaching_data(cv.ROOT, 'https://example.test/cv', 'Télécom Saint-Etienne')
         rows = [r for g in teaching['groups'] for r in g['rows']]
         earlier = [detail for g in teaching['groups'] if g['format'] == 'earlier' for summary in g['rows'] for detail in summary['course_details']]
-        self.assertTrue(any(r['title'] == 'C Programming, Algorithms and Data Structures' for r in rows))
+        self.assertTrue(any(r['title'] == 'C programming, algorithms and data structures' for r in rows))
         self.assertTrue(any(r['title'] == 'Electromagnetism' and r['level'] == 'BSc 1' for r in earlier))
         self.assertEqual(teaching['parts'], ['Teaching coordination', 'Courses taught', 'Project and internship supervision', 'Earlier teaching experience'])
         self.assertFalse(any(g['title'] == 'Course materials' for g in teaching['groups']))
@@ -266,12 +266,12 @@ class CVDataTest(unittest.TestCase):
         self.assertTrue(any(g['title'].startswith('Course and block coordination') for g in teaching['groups']))
         self.assertNotIn('load_reductions', str(teaching))
         self.assertNotIn('eqTD', str(teaching))
-        first = next(r for r in rows if r['title'] == 'Algorithms and Data Structures')
-        second = next(r for r in rows if r['title'] == 'C Programming, Algorithms and Data Structures')
+        first = next(r for r in rows if r['title'] == 'Algorithms and data structures')
+        second = next(r for r in rows if r['title'] == 'C programming, algorithms and data structures')
         self.assertEqual(first['url'], second['url'])
         self.assertNotEqual(first['sources'], second['sources'])
         self.assertEqual(first['level'], 'BSc 3')
-        self.assertEqual(next(r for r in earlier if 'Physics Agrégation' in r['title'])['level'], '')
+        self.assertEqual(next(r for r in earlier if 'physics agrégation' in r['title'])['level'], '')
         self.assertTrue(any('Electromagnetism (BSc 1)' in ' '.join(r['lines']) for g in teaching['groups'] if g['format'] == 'earlier' for r in g['rows']))
 
     def test_teaching_preserves_every_source_record_once_and_merges_only_known_aliases(self):
@@ -288,14 +288,14 @@ class CVDataTest(unittest.TestCase):
         self.assertEqual(set(actual), expected)
         self.assertEqual(len(actual), len(set(actual)))
         duty_rows = [r for g in teaching['groups'] if g['format'] == 'responsibilities' for r in g['rows']]
-        self.assertEqual(len([r for r in duty_rows if r['title'] == 'Digital Technologies and Communications']), 1)
-        self.assertEqual(next(r for r in duty_rows if r['title'] == 'Digital Technologies and Communications')['period'], '2024 - 2027')
-        self.assertEqual(next(r for r in duty_rows if r['title'] == 'Work-Study Programme, MSc 2')['period'], '2022 - 2026')
-        self.assertTrue(any(r['title'] == 'Data Science' for r in duty_rows))
-        self.assertTrue(any(r['title'] == 'Data Science and Engineering' for r in duty_rows))
+        self.assertEqual(len([r for r in duty_rows if r['title'] == 'Digital technologies and communications']), 1)
+        self.assertEqual(next(r for r in duty_rows if r['title'] == 'Digital technologies and communications')['period'], '2024 - 2027')
+        self.assertEqual(next(r for r in duty_rows if r['title'] == 'Work-study programme, MSc 2')['period'], '2022 - 2026')
+        self.assertTrue(any(r['title'] == 'Data science' for r in duty_rows))
+        self.assertTrue(any(r['title'] == 'Data science and engineering' for r in duty_rows))
         activities = next(g for g in teaching['groups'] if g['part'] == 'Project and internship supervision')['rows']
-        self.assertTrue(any(r['title'] == 'Big Data Project' for r in activities))
-        self.assertTrue(any(r['title'] == 'Work-Study Supervision' for r in activities))
+        self.assertTrue(any(r['title'] == 'Big data project' for r in activities))
+        self.assertTrue(any(r['title'] == 'Work-study supervision' for r in activities))
 
     def test_teaching_additions_keep_gaps_unknown_levels_and_unmatched_authorship(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -309,7 +309,7 @@ class CVDataTest(unittest.TestCase):
             (root / '_courses/new-materials.md').write_text('---\ntitle: New authored materials\nyear: MSc 2\n---\n')
             teaching = cv.teaching_data(root, 'https://example.test', 'Télécom Saint-Etienne')
             rows = [r for g in teaching['groups'] for r in g['rows']]
-            algorithms = next(r for r in rows if r['title'] == 'Algorithms and Data Structures')
+            algorithms = next(r for r in rows if r['title'] == 'Algorithms and data structures')
             self.assertEqual(algorithms['period'], '2022 - 2027, 2028 - 2029')
             self.assertEqual(next(r for r in rows if r['title'] == 'New subject')['level'], '')
             self.assertTrue(any(r['title'] == 'New research activity' for g in teaching['groups'] if g['part'] == 'Project and internship supervision' for r in g['rows']))
@@ -355,7 +355,7 @@ class CVDataTest(unittest.TestCase):
             if not source.get('team_amount') and not source.get('consortium_amount') and source.get('amount_scope') not in {'team', 'consortium'}:
                 self.assertFalse(grant['funding'])
         dynamo = next(g for g in data['grants'] if g['title'] == 'DYNAMO')
-        self.assertEqual(dynamo['scientific_role'], 'Founder and Scientific Coordinator')
+        self.assertEqual(dynamo['scientific_role'], 'Founder and scientific coordinator')
         self.assertIn('IIT Genoa', dynamo['scientific_context'])
         service_rows = [r for s in data['sections'] if s['title'] == 'Academic service' for g in s['groups'] for r in g['rows']]
         self.assertFalse(any(r['id'] == dynamo['responsibility_id'] for r in service_rows))

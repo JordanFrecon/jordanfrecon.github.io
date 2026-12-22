@@ -19,7 +19,7 @@ weight: 7
 {% assign litis_institution = litis_postdoc.details | where: 'label', 'Institution' | first %}
 {% assign phd = site.data.timeline | where: 'id', 'phd-ens-lyon-2013' | first %}
 
-# **About Me**
+# **About me**
 
 Hi I am **{{ site.author.name }}** :wave:,<br><br>
 I am currently an {{ current_role | downcase }} in {{ site.data.profile.field | downcase }}. I teach at {{ teaching_institution.parts | first }} ({{ teaching_institution.parts | slice: 1, 2 | join: ', ' }}) and I conduct my research within the <a href="{{ research_team.url }}">{{ research_team.value }} project-team</a> ({{ research_laboratory.short_name | default: research_laboratory.value }}).<br><br>

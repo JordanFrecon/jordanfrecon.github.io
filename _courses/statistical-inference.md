@@ -1,5 +1,5 @@
 ---
-title: Statistical Inference
+title: Statistical inference
 layout: course
 description: Design, implementation, and interpretation of statistical tests 
 institution: Télécom Saint-Etienne
@@ -22,7 +22,7 @@ It is necessary to have prior knowledge in Probability. Therefore, it is advisab
 - Descriptive and mathematical statistics (frequency distribution, probability distribution, probability density function, cumulative distribution function, etc.).
 
 
-## <i class="fas fa-bookmark"></i> Educational Goals
+## <i class="fas fa-bookmark"></i> Educational goals
 
 This course is designed to provide a quick introduction to statistical inference for data engineers. As such, it meets different educational objectives:
 - Understand the principles of statistical inference.
@@ -32,7 +32,7 @@ This course is designed to provide a quick introduction to statistical inference
 - Use Python to design a test.
 
 
-## <i class="fas fa-book"></i> Course Program
+## <i class="fas fa-book"></i> Course program
 
 The course is divided in multiple parts of varying length (each symbol <i class="fas fa-clock"></i> approximately corresponds to 1.5 hour)
 
@@ -52,7 +52,7 @@ The course is divided in multiple parts of varying length (each symbol <i class=
 ---
 <b>Part 5.</b> Homogeneity tests: theory and practice <i class="fas fa-clock"></i>;
 - Tutorial class on tests of homogeneity (<a href="{{ site.baseurl }}/courses/statistical-inference/tests-homogeneity/"><i class="fas fa-chalkboard"></i> Slides</a>)
-<ul><li>Principles of Mean, Variance, and Proportion Homogeneity Tests</li><li>Distributions: Student’s t-distribution, Fisher</li><li>Tests: Fisher, Levene, Student, Welch</li></ul>
+<ul><li>Principles of Mean, Variance, and Proportion Homogeneity tests</li><li>Distributions: Student’s t-distribution, Fisher</li><li>Tests: Fisher, Levene, Student, Welch</li></ul>
 - Tutorial exercices
 ---
 <b>Part 6.</b> Performing statistical tests in Python <i class="fas fa-clock"></i><i class="fas fa-clock"></i>;
@@ -71,16 +71,16 @@ The course is divided in multiple parts of varying length (each symbol <i class=
 {% endcapture %}
 {% include elements/accordion-test.html id="program-data-analysis-v2" %}
 
-## <i class="fas fa-file-download"></i> Course Materials
+## <i class="fas fa-file-download"></i> Course materials
 
 {% capture list_items %}
 Introduction, {{ site.baseurl }}/courses/statistical-inference/introduction/
-Statistical Tests, {{ site.baseurl }}/courses/statistical-inference/statistical-tests/
-Tests of Conformity, {{ site.baseurl }}/courses/statistical-inference/tests-conformity/
-Tests of Homogeneity, {{ site.baseurl }}/courses/statistical-inference/tests-homogeneity/
-Paired Samples Tests, {{ site.baseurl }}/courses/statistical-inference/paired-samples-tests/
-Tests of Independence, {{ site.baseurl }}/courses/statistical-inference/independence-tests/
-Tests of Normality, {{ site.baseurl }}/jupyterlite/retro/notebooks/?path=statistical-inference/normality-tests/normality-test.ipynb
+Statistical tests, {{ site.baseurl }}/courses/statistical-inference/statistical-tests/
+Tests of conformity, {{ site.baseurl }}/courses/statistical-inference/tests-conformity/
+Tests of homogeneity, {{ site.baseurl }}/courses/statistical-inference/tests-homogeneity/
+Paired samples tests, {{ site.baseurl }}/courses/statistical-inference/paired-samples-tests/
+Tests of independence, {{ site.baseurl }}/courses/statistical-inference/independence-tests/
+Tests of normality, {{ site.baseurl }}/jupyterlite/retro/notebooks/?path=statistical-inference/normality-tests/normality-test.ipynb
 {% endcapture %}
 {% include elements/list.html title="Slides" %}
 

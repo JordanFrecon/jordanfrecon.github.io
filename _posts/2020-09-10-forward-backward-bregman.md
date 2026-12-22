@@ -1,5 +1,5 @@
 ---
-title: Forward-Backward with Bregman distances
+title: Forward-backward with Bregman distances
 tags: [Convex, Optimization, Bregman]
 style: fill
 color: info

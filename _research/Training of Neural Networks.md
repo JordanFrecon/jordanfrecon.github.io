@@ -1,5 +1,5 @@
 ---
-name: Neural Network Training
+name: Neural network training
 status: present
 order: 2
 tools: [Lifted optimization, Initialization, Convergence]

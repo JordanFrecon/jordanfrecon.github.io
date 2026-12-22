@@ -7,25 +7,25 @@
 - id: 2022-respWorkStudy
   year: 2022-2023
   institution: TSE (FISE)
-  title: Resp. Work-Study (M2)
+  title: Resp. work-study (M2)
   hours: 16
 
 - id: 2022-respBlocInfo
   year: 2022-2023
   institution: TSE (FISE)
-  title: Resp. Informatics (L3)
+  title: Resp. informatics (L3)
   hours: 4
 
 - id: 2022-respBlocFondamentaux
   year: 2022-2023
   institution: TSE (FISA)
-  title: Resp. Fundamentals (M1)
+  title: Resp. fundamentals (M1)
   hours: 4
 
 - id: 2022-advML
   year: 2022-2023
   institution: UJM (MLDM)
-  title: Advanced Machine Learning (M2)
+  title: Advanced machine learning (M2)
   hours: 6
 
 - id: 2022-rd
@@ -37,31 +37,31 @@
 - id: 2022-bigData
   year: 2022-2023
   institution: TSE (FISE) 
-  title: Big Data Project (M2)
+  title: Big data project (M2)
   hours: 10
 
 - id: 2022-opeQuality
   year: 2022-2023
   institution: TSE (FISA) 
-  title: Operational Quality (M2)
+  title: Operational quality (M2)
   hours: 4.5
 
 - id: 2022-dataAnalysis
   year: 2022-2023
   institution: TSE (FISA)
-  title: Algorithms for Data Analysis (M1)
+  title: Algorithms for data analysis (M1)
   hours: 28.5
   
 - id: 2022-stats
   year: 2022-2023
   institution: TSE (FISA) 
-  title: Statistical Inference (M1)
+  title: Statistical inference (M1)
   hours: 30
 
 - id: 2022-dataStructure
   year: 2022-2023
   institution: TSE (FISE)
-  title: Algorithmic and Data Structure (L3)
+  title: Algorithmic and data structure (L3)
   hours: 27
 
 - id: 2021-informatics
@@ -73,7 +73,7 @@
 - id: 2021-dataScience
   year: 2021-2022
   institution: INSA Rouen
-  title: Data Science (L2)
+  title: Data science (L2)
   hours: 30
   
 - id: 2015-electromagnetism
@@ -91,7 +91,7 @@
 - id: 2015-experimentalPhysics
   year: 2015-2016
   institution: ENS Lyon
-  title: Experimental Physics (L3)
+  title: Experimental physics (L3)
   hours: 8
   
 - id: 2015-python
@@ -103,13 +103,13 @@
 - id: 2015-signalProcessing
   year: 2015-2016
   institution: ENS Lyon
-  title: Signal Processing (L3)
+  title: Signal processing (L3)
   hours: 20
   
 - id: 2014-complexSystems
   year: 2014-2015
   institution: ENS Lyon
-  title: Complex Systems (M2)
+  title: Complex systems (M2)
   hours: 10
 
 - id: 2014-electromagnetism
@@ -127,7 +127,7 @@
 - id: 2014-appliedStats
   year: 2014-2015
   institution: Univ. Lyon 1
-  title: Applied Statistics (L3)
+  title: Applied statistics (L3)
   hours: 16
   
 - id: 2013-electromagnetism

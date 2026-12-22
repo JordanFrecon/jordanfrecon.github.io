@@ -10,16 +10,16 @@
 
 .landing-profile {
   display: grid;
-  grid-template-columns: minmax(200px, 28%) minmax(0, 1fr);
+  grid-template-columns: 210px minmax(0, 1fr) 140px;
+  // All three siblings share a center; logos cannot offset text from the portrait.
   align-items: center;
-  column-gap: 2.25rem;
+  column-gap: 2rem;
 }
 
 .landing-visual {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
   min-width: 0;
 }
 
@@ -36,27 +36,28 @@
 
 .landing-institutions {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.5rem;
   width: 100%;
-  max-width: 212px;
 }
 
 .landing-institution {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 1 1 0;
+  width: 115px;
+  max-width: 100%;
   min-width: 0;
 
   // The wide LabHC wordmark needs slightly more width for equal visual weight.
-  &:last-child { flex-grow: 1.33; }
+  &:last-child { width: 140px; }
 
   img {
     display: block;
     width: 100%;
-    height: 32px;
+    height: auto;
     object-fit: contain;
   }
 
@@ -144,6 +145,29 @@
   }
 }
 
+@media (min-width: 992px) and (max-width: 1199px) {
+  .landing-profile {
+    grid-template-columns: 180px minmax(0, 1fr) 130px;
+    column-gap: 1.75rem;
+  }
+
+  .landing-portrait { width: 180px; }
+  .landing-institution:last-child { width: 130px; }
+}
+
+@media (max-width: 991px) {
+  .landing-profile {
+    grid-template-columns: 210px minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .landing-institutions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+}
+
 @media (max-width: 767px) {
   .landing-profile {
     grid-template-columns: minmax(0, 1fr);
@@ -151,8 +175,9 @@
   }
 
   .landing-portrait { width: 160px; }
-  .landing-institutions { max-width: 184px; }
-  .landing-institution img { height: 28px; }
+  .landing-institutions { gap: 1rem; }
+  .landing-institution { width: 84px; }
+  .landing-institution:last-child { width: 112px; }
   .landing-identity { text-align: center; }
   .landing-links { justify-content: center; }
 }

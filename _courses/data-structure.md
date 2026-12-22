@@ -1,5 +1,5 @@
 ---
-title: Algorithmic and Data Structure
+title: Algorithmic and data structure
 teaching_titles: [Algorithmique et structures de données, "Langage C, Algorithmie et structures de données"]
 layout: course
 shortid: datastruct
@@ -24,7 +24,7 @@ Participants are expected to have a proficient understanding of the following pr
 - Basic mathematical concepts such as sets, functions, and elementary algorithms.
 - Prior experience in computing (Python or C/C++), ensuring a comfortable entry into the complexities of data structures and algorithms.
 
-## <i class="fas fa-bookmark"></i> Educational Goals
+## <i class="fas fa-bookmark"></i> Educational goals
 
 This course delineates specific educational goals aimed at enhancing algorithmic and data structure skills:
 
@@ -34,21 +34,21 @@ This course delineates specific educational goals aimed at enhancing algorithmic
 - Hone coding proficiency through practical examples and exercises.
 - Cultivate a deep understanding of the principles behind data structures and algorithms, ensuring participants can confidently tackle intricate computational problems.
 
-## <i class="fas fa-file-download"></i> Course Materials
+## <i class="fas fa-file-download"></i> Course materials
 
 {% capture list_items %}
 Introduction, {{ site.baseurl }}/courses/data-structure/introduction
-Structure Variables, {{ site.baseurl }}/courses/data-structure/structure-variables
-Functional Programming, {{ site.baseurl }}/courses/data-structure/functional-programming
-Parameter Passing Techniques, {{ site.baseurl }}/courses/data-structure/parameter-passing
-Static Arrays, {{ site.baseurl }}/courses/data-structure/static-arrays
-Dynamic Allocation, {{ site.baseurl }}/courses/data-structure/dynamic-allocation
-Characters Arrays, {{ site.baseurl }}/courses/data-structure/characters-arrays
-Linked Lists, {{ site.baseurl }}/courses/data-structure/linked-lists
-Stacks Queues, {{ site.baseurl }}/courses/data-structure/stacks-queues
-Hash Tables, {{ site.baseurl }}/courses/data-structure/hash-tables
-Binary Search Trees, {{ site.baseurl }}/courses/data-structure/binary-search-trees
-Bloom Filters, {{ site.baseurl }}/courses/data-structure/bloom-filters
+Structure variables, {{ site.baseurl }}/courses/data-structure/structure-variables
+Functional programming, {{ site.baseurl }}/courses/data-structure/functional-programming
+Parameter passing techniques, {{ site.baseurl }}/courses/data-structure/parameter-passing
+Static arrays, {{ site.baseurl }}/courses/data-structure/static-arrays
+Dynamic allocation, {{ site.baseurl }}/courses/data-structure/dynamic-allocation
+Characters arrays, {{ site.baseurl }}/courses/data-structure/characters-arrays
+Linked lists, {{ site.baseurl }}/courses/data-structure/linked-lists
+Stacks queues, {{ site.baseurl }}/courses/data-structure/stacks-queues
+Hash tables, {{ site.baseurl }}/courses/data-structure/hash-tables
+Binary search trees, {{ site.baseurl }}/courses/data-structure/binary-search-trees
+Bloom filters, {{ site.baseurl }}/courses/data-structure/bloom-filters
 {% endcapture %}
-{% include elements/list.html title="Course Program" %}
+{% include elements/list.html title="Course program" %}
 

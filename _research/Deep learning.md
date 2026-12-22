@@ -1,5 +1,5 @@
 ---
-name: Structured Neural Architectures
+name: Structured neural architectures
 status: present
 order: 1
 tools: [Proximal operators, Bregman geometry, Unrolled networks]

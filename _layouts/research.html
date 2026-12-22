@@ -19,7 +19,7 @@ layout: page
 {% assign research_publications = site.publications | where: "research", page.keyword %}
 {% if research_publications.size > 0 %}
   <section class="related-publications" aria-labelledby="related-publications">
-    <h2 id="related-publications">Related Publications</h2>
+    <h2 id="related-publications">Related publications</h2>
     {% include publications/list.html publications=research_publications id_prefix="research" %}
   </section>
 {% endif %}

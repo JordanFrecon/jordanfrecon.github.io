@@ -4,7 +4,7 @@
 #let ink = rgb("202523")
 #let muted = rgb("535E58")
 #let separator = rgb("E3EBE6")
-#set document(title: cv.name + " - Curriculum Vitae", author: cv.name, date: none)
+#set document(title: cv.name + " - Curriculum vitae", author: cv.name, date: none)
 #set page(paper: "a4", margin: (x: 18mm, top: 19mm, bottom: 20mm),
   header: context {
     let page = here().page()
@@ -191,7 +191,7 @@
       }
     ]
   } else if cv-section.kind == "grants" {
-    for (role, label) in (("PI", "Principal Investigator"), ("Co-PI", "Co-Principal Investigator"), ("Partner", "Project Partner")) {
+    for (role, label) in (("PI", "Principal investigator"), ("Co-PI", "Co-principal investigator"), ("Partner", "Project partner")) {
       let grants = cv.grants.filter(grant => grant.role == role)
       if grants.len() > 0 {
         subheading(label)

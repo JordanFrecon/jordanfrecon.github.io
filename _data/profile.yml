@@ -1,6 +1,6 @@
 # Name, contact details and website URL remain in _config.yml (CNAME fallback).
 # Current affiliations and appointments are shared with the About timeline.
-field: Machine Learning
+field: machine learning
 current_appointment: malice-2023
 cv_pdf: /assets/cv/Jordan_Patracone_CV.pdf
 short_cv_pdf: /assets/cv/Jordan_Patracone_Short_CV.pdf

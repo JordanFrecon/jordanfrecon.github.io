@@ -1,5 +1,5 @@
 ---
-title: Physics-Guided Machine Learning
+title: Physics-guided machine learning
 tags: [Neural Network, PDE]
 style: fill
 color: info
@@ -27,7 +27,7 @@ In practice, $$\ell_2^2$$ residuals (i.e., MSEs) are computed on some pre-define
 
 **FNO** {% include cite.html id="2021_Li_Z_p-iclr_fourier"%} <span class="badge badge-pill text-danger border border-danger">PDE-unknown</span>. *Fourier Neural Operators* (FNO)
 
-## 2. Meta-Learning
+## 2. Meta-learning
 
 **CoDA** {%include cite.html id="2022-Kirchmeyer_M_p-icml_coda"%} <span class="badge badge-pill text-danger border border-danger">PDE-unknown</span>. The *COntext-informed Dynamics Adaptation* (CoDA) method ...
 

@@ -1,5 +1,5 @@
 ---
-name: Learning Dynamical Systems
+name: Learning dynamical systems
 status: present
 order: 4
 tools: [Koopman operators, Operator learning, Forecasting]

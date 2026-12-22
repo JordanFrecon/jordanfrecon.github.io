@@ -1,5 +1,5 @@
 ---
-title: Adversarial Defenses
+title: Adversarial defenses
 tags: [Neural network, Defense]
 style: border
 color: success
@@ -41,7 +41,7 @@ $$
 
 Departing from these techniques, one could also consider noise-injection mechanisms (see Section 4) to induce smoothness, regularization techniques (see Section 5) and various other strategies (see Section 6).
 
-## 1. Adversarial Training
+## 1. Adversarial training
 
 The idea of adversarial training relies in also training the neural network model on adversarial examples in order to correctly predict their label.
 
@@ -76,7 +76,7 @@ where $$\mathcal{B}$$ is a $$\ell_\infty$$-ball whose radius is weirdly estimate
 
 
 
-## 2. Adversarial Robust Training
+## 2. Adversarial robust training
 
 Robust Optimization is an area of optimization theory aiming to obtain solutions which are stable under some level of pertubation of the data. In the context of adversarial robustness, such perturbations are hence intended as adversarial perturbations. Formally, adversarially robust training can be framed as a min-max optimization problem as follows.
 
@@ -116,7 +116,7 @@ and explores two surrogate approximations of the lower-level problem. The first 
 
 **SDP** SemiDefinite Program
 
-## 3. Adversarial Distributionally Robust Training
+## 3. Adversarial distributionally robust training
 
 Distributionally robust optimization seeks to robustify against unknown distribution shift explicitly. To do so, related methods usually begin by postulating a class $$\mathcal{P}$$ of distributions around the data-generating distribution $$\mathcal{D}$$, and then consider
 
@@ -159,7 +159,7 @@ $$
 One may view *ARKS* with Gaussian RBF kernel as the analog to *WRM* with type-2 Wasserstein distance, Laplacian kernel type-1 WRM, and $$c$$-exponential kernel general *WRM* with transport cost $$c$$. The intuition of *ARKS* can also be viewed as using smooth kernels to model the distribution shift, then minimize the shifted risk.
 
 
-## 4. Noise Injection Mechanisms
+## 4. Noise injection mechanisms
 
 **GDA** {% include cite.html id="2017_Zantedeschi_V_p-wais_edaa"%}. The *Gaussian Data Augmentation* technique encourages the model to predict the same label for any input $$x$$ and its slightly perturbed versions obtained by adding random Gaussian noise. To do so, the authors consider the following optimization problem
 
@@ -189,7 +189,7 @@ them to evaluate the level of accuracy under attack of their method.
 
 
 
-## 5. Adversarial Robustness via Explicit Regularization
+## 5. Adversarial robustness via explicit regularization
 
 Let $$q_\theta(x,y)$$ denotes the probability, predicted by the DNN $$f_\theta$$, that $$x$$ belongs to class $$y$$. In most cases, $$f_\theta$$ already outputs probabilities. If not, a soft-max operation can be added in the last layer. In addition, we restrict to the peculiar case where $$\mathcal{L}$$ is the cross-entropy loss (note that in Pytorch, the cross-entropy function includes a soft-max operation). Thus, we have that
 
@@ -223,7 +223,7 @@ $$
 where $$\lambda>0$$ controls the trade-off between natural accuracy and robustness to the adversary.
 
 
-## 6. Other Defenses
+## 6. Other defenses
 
 **Defensive Distillation** {% include cite.html id="2016_Papernot_N_p-sp_ddapadnn"%}. Distillation is a training procedure initially designed to train a DNN using knowledge transferred from a different DNN. The idea is to train two networks, namely the original network $$f_\theta$$ and the distilled network $$f^{\rm d}_\nu$$ with the same architecture. However, the distilled network is trained on the set $$\{x,f_\theta(x)\}$$ where $$f_\theta(x)$$ is used in place of $$y$$. Such technique seems to prevent models from fitting too  tightly to the data, and contributes to a better generalization around training point.
 

@@ -1,5 +1,5 @@
 ---
-title: Stochastic Smooth Nonconvex Optimization
+title: Stochastic smooth nonconvex optimization
 tags: [Nonconvex, Smooth, Optimization]
 style: fill
 color: info
@@ -13,7 +13,7 @@ biblio: [2016_Reddi_S_p_allerton_sfmno,2020_Hovath_S_w-opt_asgmno,2018_Zaheer_M_
 **Notations**. Throughout this post, we denote by $$\gamma$$ the step-sizes.
 
 
-## Unconstrained Optimization
+## Unconstrained optimization
 
 We consider peculiar optimization problems of the form
 
@@ -89,7 +89,7 @@ $$ \begin{array}{l}
 	
 **PAGE** {% include cite.html id="2021_Li_Z_p-icml_page"%}.
 
-## Constrained Optimization
+## Constrained optimization
 
 $$ \underset{x\in\mathbb{R}^m}{\mathrm{minimize}}\;  F(x) \quad\text{with either}\quad \begin{cases} F(x)\triangleq \frac{1}{n}\sum_{i=1}^n F_i(x) \quad \text{(finite-sum)}\\[0.4ex] F(x) \triangleq \mathbb{E}_{s\sim\mathbb{P}}\left[ f(x,s)\right]\quad \text{(stochastic)}\end{cases}$$
 
