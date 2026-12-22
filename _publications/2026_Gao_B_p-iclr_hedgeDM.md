@@ -1,6 +1,10 @@
 ---
 layout: publication
 title: Cautious Adaptation under Persistent–Transient Ambiguity for Online Forecasting
+selected: true
+tldr: >-
+  We cautiously adapt online forecasting models to changing data, replacing the
+  current model only when subsequent predictions show statistically credible improvements.
 authors: B. Gao, J. Patracone and O. Alata
 supervised_authors:
   - ben-gao
@@ -9,7 +13,8 @@ pdf_url: https://openreview.net/pdf?id=Bc8c54iApj
 year: 2027
 status: accepted
 doi:
-image: False
+image: True
+image_alt: Forecasting errors after persistent changes and transient episodes, comparing the incumbent model, a candidate update and cautious adaptation.
 research: [dynamicalSyst, onlineLearning]
 nopdf: True
 nobib: True
