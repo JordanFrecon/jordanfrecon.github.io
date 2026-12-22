@@ -60,6 +60,11 @@ def check(site_dir=None, baseurl=''):
                 records.append((entry['id'], entry['title'], [dates(entry)] + entry['lines'], entry['links']))
         elif section['kind'] == 'text':
             assert normalized(section['text']) in text, 'Shared research statement missing'
+            for theme in data['research_interests']:
+                assert normalized(theme['title']) in text, f'Research theme missing: {theme["id"]}'
+                if theme['url']:
+                    assert theme['url'] in urls, f'Research theme link missing: {theme["id"]}'
+                    link_targets.append((theme['id'], theme['url']))
         elif section['kind'] == 'grants':
             for grant in data['grants']:
                 parts = [dates(grant), grant['funder'], grant['subtitle'], grant['scientific_role'], grant['scientific_context']] + grant['funding']
@@ -107,6 +112,12 @@ def check(site_dir=None, baseurl=''):
         assert '€' not in text, 'Unqualified funding amounts must be omitted'
     # Headings are sticky; inspect the last body line of each physical page as a regression check.
     layout_pages = subprocess.check_output(['pdftotext', '-layout', str(pdf), '-'], text=True).split('\f')
+    summary = data['publication_summary']
+    counts = [*(summary['journal_ranks'][rank] for rank in ['Q1', 'Q2', 'Other']), summary['journals'],
+              *(summary['conference_ranks'][rank] for rank in ['A*', 'A', 'B', 'Other']), summary['conferences']]
+    summary_row = r'(?m)^\s*' + r'\s+'.join(map(str, counts)) + r'\s*$'
+    assert any(all(label in page for label in ['Journal articles', 'Conference papers', 'Q1', 'Q2'])
+               and re.search(summary_row, page) for page in layout_pages), 'Publication summary missing, incorrect or split'
     headings = {normalized(s['title']) for s in data['document']}
     headings.update(normalized(g['title']) for s in data['sections'] for g in s['groups'] if g['title'])
     headings.update(normalized(g['title']) for g in data['publication_groups'])

@@ -128,6 +128,28 @@ class CVDataTest(unittest.TestCase):
         self.assertEqual(old['url'], 'https://proceedings.mlr.press/v162/frecon22a.html')
         self.assertNotIn('grants', hybrid)
 
+    def test_publication_summary_excludes_manuscripts_and_keeps_workshops_separate(self):
+        def paper(kind, category, rank='', status='published'):
+            return {'type': kind, 'category': category, 'rank': rank, 'status': status}
+        summary = cv.publication_summary([
+            paper('journal', 'journals', 'Q1'),
+            paper('journal', 'journals', 'Q2'),
+            paper('journal', 'journals', 'Q3'),
+            paper('journal', 'journals'),
+            paper('conference', 'conferences', 'A*', 'accepted'),
+            paper('conference', 'conferences', 'A'),
+            paper('conference', 'conferences', 'B'),
+            paper('conference', 'conferences', 'C'),
+            paper('conference', 'conferences'),
+            paper('workshop', 'other'),
+            paper('thesis', 'other'),
+            paper('preprint', 'preprints'),
+            paper('conference', 'preprints', 'A*', 'under_review'),
+            paper('conference', 'preprints', 'A*', 'unconfirmed'),
+        ])
+        self.assertEqual(summary, {'journals': 4, 'journal_ranks': {'Q1': 1, 'Q2': 1, 'Other': 2}, 'conferences': 5,
+                                  'conference_ranks': {'A*': 1, 'A': 1, 'B': 1, 'Other': 2}})
+
     def test_publication_edits_types_and_unknown_supervision_are_respected(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); self.fixture(root)
@@ -154,9 +176,14 @@ class CVDataTest(unittest.TestCase):
     def test_full_cv_uses_shared_sections_and_preserves_supervision_periods(self):
         data, _ = cv.build_data()
         self.assertEqual(len(data['research_interests']), sum(r.get('status') == 'present' for p, r in cv.collection_records(cv.ROOT, 'research', title_key='name')))
+        themes = data['research_interests']
+        self.assertEqual([theme['order'] for theme in themes], sorted(theme['order'] for theme in themes))
+        self.assertEqual(themes[0]['title'], 'Structured Neural Architectures')
+        self.assertEqual(themes[0]['url'], cv.website_url(cv.ROOT, cv.load_yaml(cv.ROOT / '_config.yml')) + '/research/deep-learning')
+        self.assertNotIn('Fetal Heart Rate Analysis', [theme['title'] for theme in themes])
         sections = {s['title']: s for s in data['sections']}
         self.assertEqual(list(sections), ['Research supervision', 'Invited talks and seminars', 'Academic service', 'Teaching'])
-        self.assertEqual([s['title'] for s in data['document']], ['Education and professional experience', 'Research interests',
+        self.assertEqual([s['title'] for s in data['document']], ['Research interests', 'Education and professional experience',
                          'Research funding and projects', 'Research supervision', 'Publications', 'Invited talks and seminars', 'Academic service', 'Teaching'])
         self.assertEqual(sum(len(s['entries']) for s in data['document'] if s['kind'] == 'timeline'), len(data['entries']))
         supervision = sections['Research supervision']
@@ -171,6 +198,8 @@ class CVDataTest(unittest.TestCase):
         self.assertNotIn(students[0]['title'], str(supervision))
         ben = next(r for r in rows if r['title'] == 'Ben Gao')
         self.assertIn('Selected outcomes:', ' '.join(ben['lines']))
+        self.assertIn('ICLR 2027', ' '.join(ben['lines']))
+        self.assertNotIn('(accepted)', ' '.join(ben['lines']))
         diego = next(r for r in rows if r['title'] == 'Diego Pinto-Suarez')
         self.assertTrue(any(line.startswith('Selected ') for line in diego['lines']))
         self.assertTrue(any(g['title'] == 'Postdoctoral researchers - Former' for g in supervision['groups']))
@@ -301,7 +330,9 @@ class CVDataTest(unittest.TestCase):
         self.assertFalse(any(p['type'] == 'thesis' for p in grouped))
         dated_papers = cv.publication_data(cv.ROOT, cv.load_yaml(cv.ROOT / '_config.yml'), date(2026, 12, 21))
         accepted = next(p for p in dated_papers if p['id'] == '2026_Gao_B_p-iclr_hedgeDM')
-        self.assertEqual(accepted['status_label'], 'Accepted; forthcoming')
+        self.assertEqual(accepted['status'], 'accepted')
+        self.assertEqual(accepted['category'], 'conferences')
+        self.assertEqual(accepted['status_label'], '')
         for group in data['publication_groups']:
             self.assertEqual([p['year'] for p in group['papers']], sorted((p['year'] for p in group['papers']), reverse=True))
         with tempfile.TemporaryDirectory() as temp:

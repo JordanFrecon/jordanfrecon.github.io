@@ -193,7 +193,7 @@ def publication_data(root, config, as_of=None):
             url = base.rstrip('/') + '/' + route.lstrip('/')
         status = item.get('status') or ('preprint' if kind == 'preprint' else ('unconfirmed' if year > as_of.year else 'published'))
         if status in {'accepted', 'forthcoming', 'in_press'}:
-            status_label = 'Accepted; forthcoming' if year > as_of.year or status != 'accepted' else 'Accepted'
+            status_label = ''
         elif status in {'submitted', 'under_review'}:
             status_label = 'Submitted; under review'
         else:
@@ -291,8 +291,6 @@ def supervision_data(root, papers):
                 for paper in papers:
                     if student['id'] in paper['supervised_ids'] and paper['type'] in {'conference', 'journal'} and paper['status'] in {'published', 'accepted', 'forthcoming', 'in_press'}:
                         outcome = (paper['acronym'] or paper['venue']) + ' ' + str(paper['year'])
-                        if paper['status'] != 'published':
-                            outcome += ' (accepted)'
                         if outcome not in outcomes:
                             outcomes.append(outcome)
                 if outcomes:
@@ -565,6 +563,21 @@ def publication_groups(papers):
     return groups
 
 
+def publication_summary(papers):
+    eligible = [paper for paper in papers if paper['status'] in {'published', 'accepted', 'forthcoming', 'in_press'}
+                and paper['category'] != 'preprints' and paper['type'] != 'thesis']
+    conferences = [paper for paper in eligible if paper['category'] == 'conferences']
+    journals = [paper for paper in eligible if paper['category'] == 'journals']
+    ranks = {rank: 0 for rank in ['A*', 'A', 'B', 'Other']}
+    for paper in conferences:
+        ranks[paper['rank'] if paper['rank'] in ranks else 'Other'] += 1
+    quartiles = {rank: 0 for rank in ['Q1', 'Q2', 'Other']}
+    for paper in journals:
+        quartiles[paper['rank'] if paper['rank'] in quartiles else 'Other'] += 1
+    return {'journals': len(journals), 'journal_ranks': quartiles,
+            'conferences': len(conferences), 'conference_ranks': ranks}
+
+
 def build_data(root=ROOT):
     config = load_yaml(root / '_config.yml')
     profile = load_yaml(root / '_data/profile.yml')
@@ -588,6 +601,11 @@ def build_data(root=ROOT):
         title += ' in ' + profile['field']
     contacts = []
     author = config.get('author', {})
+    portrait = None
+    if image := author.get('image'):
+        image_path = root / image.lstrip('/')
+        if image_path.resolve().is_relative_to(root.resolve()) and image_path.is_file():
+            portrait = {'path': '/' + image_path.relative_to(root).as_posix(), 'alt': name}
     if author.get('email'):
         contacts.append({'label': author['email'], 'url': 'mailto:' + author['email']})
     if url := website_url(root, config):
@@ -647,7 +665,16 @@ def build_data(root=ROOT):
             for paper in papers:
                 if paper['type'] == 'thesis' and paper['year'] == entry['to']:
                     entry['links'].append({'label': 'Doctoral thesis', 'url': paper['url']})
-    research = [item for path, item in collection_records(root, 'research', title_key='name') if item.get('status') == 'present']
+    research = []
+    for path, item in collection_records(root, 'research', title_key='name'):
+        if item.get('status') != 'present':
+            continue
+        slug = re.sub(r'[^a-z0-9]+', '-', path.stem.lower()).strip('-')
+        route = item.get('permalink') or config['collections']['research']['permalink']
+        route = route.replace(':collection', 'research').replace(':name', slug)
+        research.append({'id': path.stem, 'title': item['name'], 'order': item.get('order', 999),
+                         'url': absolute_url(route, website_url(root, config))})
+    research.sort(key=lambda theme: (theme['order'], theme['title']))
     lectures, events, service, outreach = activity_sections(root, website_url(root, config))
     teaching_institutions = next((d.get('parts', []) for d in current.get('details', []) if d['label'] == 'Teaching institution'), [])
     teaching = teaching_data(root, website_url(root, config), affiliations[0] if affiliations else '',
@@ -662,17 +689,17 @@ def build_data(root=ROOT):
     supervision = supervision_data(root, papers)
     sections = [supervision, lectures, service, teaching]
     document = [
-        {'title': 'Education and professional experience', 'kind': 'timeline', 'entries': entries},
         {'title': 'Research interests', 'kind': 'text', 'text': profile.get('research_statement', '')},
+        {'title': 'Education and professional experience', 'kind': 'timeline', 'entries': entries},
         {'title': 'Research funding and projects', 'kind': 'grants'},
         dict(supervision, kind='rows'), {'title': 'Publications', 'kind': 'publications'},
         dict(lectures, kind='rows'), dict(service, kind='rows'), teaching]
     return {'name': name, 'professional_title': title, 'affiliations': affiliations,
-            'contacts': contacts, 'entries': entries, 'logos': logos,
+            'contacts': contacts, 'entries': entries, 'logos': logos, 'portrait': portrait,
             'grants': grants, 'publications': papers,
             'previous_publication_name': profile.get('previous_publication_name', ''),
-            'publication_groups': publication_groups(papers), 'document': document,
-            'research_interests': [r['name'] for r in sorted(research, key=lambda r: r.get('order', 999))],
+            'publication_groups': publication_groups(papers), 'publication_summary': publication_summary(papers), 'document': document,
+            'research_interests': research,
             'sections': [s for s in sections if any(g['rows'] for g in s['groups'])]}, output
 
 

@@ -44,8 +44,16 @@
     ]
   }
 }
-#let row(entry, section-title) = block(breakable: false, above: 0pt, below: if entry.at("compact", default: false) { 8pt } else { 12pt })[
+#let entry-body(body, indented: false) = {
+  if indented {
+    grid(columns: (2mm, 1fr), column-gutter: 2mm,
+      text(size: 7pt, fill: accent)[•], body,
+    )
+  } else { body }
+}
+#let row(entry, section-title, indented: false) = block(breakable: false, above: 0pt, below: if entry.at("compact", default: false) { 8pt } else { 12pt })[
   #metadata(section-title) <cv-entry>
+  #entry-body(indented: indented)[
   #let title = text(size: 9.5pt, weight: "semibold", fill: ink, entry.title)
   #grid(columns: (1fr, auto), column-gutter: 5mm, align: (left, right),
     if entry.url != "" { link(entry.url, title) } else { title },
@@ -55,6 +63,7 @@
     block(above: 4pt, below: 0pt)[#text(size: 9pt, fill: muted, line)]
   }
   #actions(entry.links)
+  ]
 ]
 #let material-icon = image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M9 2h5v5M14 2 7 9M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3' fill='none' stroke='#315E51' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>"), width: 2.2mm, height: 2.2mm, alt: "Course materials")
 #let material-links(urls) = {
@@ -73,7 +82,9 @@
       cells += (
         table.cell(breakable: false)[
           #metadata("Teaching") <cv-entry>
-          #text(size: 9.25pt)[#entry.title#material-links(entry.material_urls)]
+          #entry-body(indented: true)[
+            #text(size: 9.25pt)[#entry.title#material-links(entry.material_urls)]
+          ]
         ],
         table.cell(breakable: false)[#text(size: 8.5pt, fill: muted, entry.level.replace("BSc ", "BSc\u{a0}").replace("MSc ", "MSc\u{a0}"))],
         table.cell(breakable: false)[#text(size: 8.5pt, fill: muted, entry.hours)],
@@ -84,19 +95,22 @@
   table(
     columns: (1fr, 21mm, 18mm, 34mm), column-gutter: 3mm,
     stroke: none, inset: (x: 0pt, top: 2.5pt, bottom: 4pt), align: (left, left, right, right),
-    table.header(level: 1, repeat: true, heading("Course"), heading("Level"), heading("h/year"), heading("Period")),
+    table.header(level: 1, repeat: true, [#h(4mm)#heading("Course")], heading("Level"), heading("h/year"), heading("Period")),
     ..cells,
   )
 }
 #let teaching-line(entry, emphasize: false) = block(breakable: false, above: 0pt, below: 6pt)[
   #metadata("Teaching") <cv-entry>
+  #entry-body(indented: true)[
   #grid(columns: (1fr, 34mm), column-gutter: 3mm,
     text(size: 9pt, weight: if emphasize { "semibold" } else { "regular" })[#entry.title#if entry.at("level", default: "") != "" { [ #text(size: 8.5pt, fill: muted, "(" + entry.level + ")")] }],
     align(right, text(size: 8.5pt, fill: accent, entry.period)),
   )
+  ]
 ]
 #let earlier-teaching(entry) = block(breakable: false, above: 0pt, below: 7pt)[
   #metadata("Teaching") <cv-entry>
+  #entry-body(indented: true)[
   #grid(columns: (1fr, auto), column-gutter: 4mm,
     text(size: 9.25pt, weight: "semibold", entry.title),
     text(size: 8.5pt, fill: accent, entry.period),
@@ -104,9 +118,14 @@
   #block(above: 3pt, below: 0pt)[
     #text(size: 8.75pt, fill: muted, entry.lines.join(" ").replace("BSc ", "BSc\u{a0}").replace("MSc ", "MSc\u{a0}"))
   ]
+  ]
 ]
 
-#grid(columns: (1fr, 36mm), column-gutter: 5mm, align: top,
+#grid(columns: if cv.portrait != none { (26mm, 1fr, 36mm) } else { (1fr, 36mm) }, column-gutter: 5mm, align: horizon,
+  ..if cv.portrait != none {
+    (box(width: 26mm, height: 26mm, radius: 1mm, clip: true,
+      image(cv.portrait.path, width: 26mm, height: 26mm, fit: "cover", alt: cv.portrait.alt)),)
+  } else { () },
   [
     #text(size: 24pt, weight: "semibold")[#cv.name]
     #v(3pt)
@@ -114,7 +133,7 @@
   ],
   align(right)[
     #stack(dir: ttb, spacing: 3mm,
-      ..cv.logos.map(logo => image(logo.path, width: 30mm, height: 7mm, fit: "contain", alt: logo.alt)),
+      ..cv.logos.map(logo => image(logo.path, width: 36mm, height: 9mm, fit: "contain", alt: logo.alt)),
     )
   ],
 )
@@ -157,6 +176,19 @@
     block(breakable: false)[
       #metadata(cv-section.title) <cv-entry>
       #text(size: 9.5pt, cv-section.text)
+      #if cv.research_interests.len() > 0 {
+        block(above: 9pt, below: 0pt)[
+          #set par(leading: 2mm, linebreaks: "simple")
+          #for (index, theme) in cv.research_interests.enumerate() {
+            if index > 0 { h(2mm, weak: true) }
+            let label = box(inset: (x: 2.5mm, y: 1.5mm),
+              radius: 1mm, stroke: .5pt + accent.lighten(65%), fill: white)[
+              #text(size: 8.5pt, fill: accent, theme.title)
+            ]
+            if theme.url != "" { link(theme.url, label) } else { label }
+          }
+        ]
+      }
     ]
   } else if cv-section.kind == "grants" {
     for (role, label) in (("PI", "Principal Investigator"), ("Co-PI", "Co-Principal Investigator"), ("Partner", "Project Partner")) {
@@ -166,6 +198,7 @@
         for grant in grants {
           block(breakable: false, above: 0pt, below: 13pt)[
             #metadata(cv-section.title) <cv-entry>
+            #entry-body(indented: true)[
             #grid(columns: (1fr, auto), column-gutter: 5mm, align: (left, right),
               text(size: if grant.featured { 10pt } else { 9.5pt }, weight: "semibold")[#grant.title#if grant.funder != "" { [ · #text(fill: if grant.featured { accent } else { ink }, grant.funder)] }],
               text(size: 9pt, fill: accent, dates(grant)),
@@ -179,11 +212,32 @@
             #if grant.funding.len() > 0 {
               block(above: 4pt, below: 0pt)[#text(size: 9pt, grant.funding.join(" · "))]
             }
+            ]
           ]
         }
       }
     }
   } else if cv-section.kind == "publications" {
+    block(sticky: true, above: 0pt, below: 10pt)[
+      #let summary = cv.publication_summary
+      #set text(size: 8.5pt)
+      #table(
+        columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+        align: center + horizon, stroke: none, inset: (x: 2pt, y: 3pt),
+        table.header(
+          table.cell(colspan: 4)[*Journal articles*],
+          table.cell(colspan: 5)[*Conference papers*],
+          [Q1], [Q2], [Other], [Total],
+          [A\*], [A], [B], [Other], [Total],
+        ),
+        table.vline(x: 4, stroke: .7pt + separator),
+        ..(..("Q1", "Q2", "Other").map(rank => summary.journal_ranks.at(rank)),
+          summary.journals,
+          ..("A*", "A", "B", "Other").map(rank => summary.conference_ranks.at(rank)),
+          summary.conferences,
+        ).map(count => text(size: 10pt, weight: "semibold", fill: accent, str(count))),
+      )
+    ]
     block(sticky: true, above: 0pt, below: 10pt)[
       #text(size: 8.75pt, fill: muted)[Underlined names indicate students or postdocs I have supervised or co-supervised.]
     ]
@@ -257,6 +311,7 @@
       if part == "Courses taught" and cv-section.additional_materials.len() > 0 {
         block(breakable: false, above: 7pt)[
           #metadata("Teaching") <cv-entry>
+          #entry-body(indented: true)[
           #text(size: 8.75pt, fill: muted)[
             Additional authored materials (teaching period not documented):
             #for (index, material) in cv-section.additional_materials.enumerate() {
@@ -266,6 +321,7 @@
               if material.level != "" { [ (#material.level)] }
             }
           ]
+          ]
         ]
       }
     }
@@ -273,7 +329,7 @@
     for group in cv-section.groups {
       if group.rows.len() > 0 {
         if group.title != "" { subheading(group.title) }
-        for entry in group.rows { row(entry, cv-section.title) }
+        for entry in group.rows { row(entry, cv-section.title, indented: true) }
       }
     }
   }

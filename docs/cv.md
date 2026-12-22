@@ -9,6 +9,7 @@ PDF or a second CV database. Generated PDFs and caches are ignored by Git.
 | Information | Authoritative source |
 | --- | --- |
 | Name, email, optional professional identifiers | `_config.yml`: `title`, `author` |
+| Header portrait | `_config.yml`: `author.image` (existing local website image) |
 | Website and base path | `_config.yml`: `url`, `baseurl`; `CNAME` fallback |
 | Current appointment, previous surname, research statement, PDF path | `_data/profile.yml` |
 | Appointments, degrees, institutions, header logos | `_data/timeline.yml` |
@@ -26,8 +27,12 @@ PDF or a second CV database. Generated PDFs and caches are ignored by Git.
 | Course materials, academic levels and title associations | `_courses/*.md` |
 | Presentation, bundled fonts and pinned compiler | `cv/cv.typ`, `cv/fonts/`, `cv/toolchain.json` |
 
-The homepage and CV consume the same `profile.research_statement`. It describes
-the website’s current research themes; the CV does not print a long topic list.
+The homepage and CV consume the same `profile.research_statement`. Beneath the
+paragraph, the CV shows current research themes as compact outlined labels sized
+to their text, flowing naturally across lines. Names and ordering come from
+`_research/` records with `status: present`;
+each label links to its research page using the site's configured URL/base path.
+No separate theme list is maintained for the CV.
 The About page’s visible timeline remains unchanged. Its two associate-professor
 records share `position_group` and form one 2022–Present CV appointment, retaining
 the MALICE affiliation since 2023. Supplementary details can use
@@ -35,7 +40,7 @@ the MALICE affiliation since 2023. Supplementary details can use
 
 ## Organization and typography
 
-The eight sections are Education and professional experience; Research interests;
+The eight sections are Research interests; Education and professional experience;
 Research funding and projects; Research supervision; Publications; Invited talks
 and seminars; Academic service; Teaching. Appointments and education share one
 reverse chronological timeline with right-aligned dates. Event organization and
@@ -44,7 +49,9 @@ outreach are retained under Academic service; teaching coordination leads Teachi
 Poppins is bundled with its SIL Open Font License for reproducible compilation
 with system fonts disabled. The palette uses `#315E51` accents, `#202523` main text,
 `#535E58` secondary text and `#E3EBE6` separators on white. Institutional logos are
-restricted to the header and preserve their aspect ratios. Font sizes and entry
+restricted to the header and preserve their aspect ratios. The header reuses the
+website portrait, displayed beside the name with a compact square crop and no
+distortion. An unavailable portrait is omitted automatically. Font sizes and entry
 spacing favor readability without targeting a fixed page count.
 
 There are no forced page breaks. Section/subsection blocks are sticky, individual
@@ -53,6 +60,12 @@ name followed by “(continued)” when necessary. Footers retain the name and p
 number. Publication titles, authors and venues stay on the same page.
 
 ## Funding and supervision
+
+Funding, supervision, invited talks, academic service and teaching entries use a
+small green bullet and a 4 mm hanging indent. Titles and supporting details share
+the same left edge; dates remain right-aligned and subsection headings stay at the
+main margin. Teaching course titles use the same inset within the table, preserving
+alignment of its level, hours and period columns.
 
 Funding is grouped by PI, Co-PI and Partner, newest first. MONALISA and DYNAMO are
 prominent, with acronym, programme and full title. DYNAMO’s scientific coordination
@@ -74,7 +87,8 @@ status can be inferred from documented month ranges at build time. Upcoming and
 unspecified periods remain distinct rather than being silently omitted or called
 former. Postdoc/PhD entries use `research_topics` (falling back to the documented
 project title), retain co-supervisors and subsequent positions, and select concrete
-publication outcomes through `supervised_authors`. Accepted outcomes are labelled;
+publication outcomes through `supervised_authors`. Accepted outcomes appear in the
+same format as published outcomes;
 workshops remain identified as workshops. Internships use a more compact layout.
 
 ## Publications and status
@@ -82,8 +96,15 @@ workshops remain identified as workshops. Internships use a more compact layout.
 The CV groups papers into peer-reviewed journal articles; international
 peer-reviewed conference proceedings; preprints; workshops and other scientific
 communications. Each category is reverse chronological. The website’s existing
-publication ordering and ranking UI are unchanged; rankings, quartiles and citation
-counts are omitted from the CV.
+publication ordering and ranking UI are unchanged. A compact summary table counts
+published/accepted journal and conference papers, with journal totals broken down
+into Q1, Q2 and Other, and conferences into A*, A, B and Other using shared venue
+rankings. Unranked and other ranks fall under Other. The total follows each ranking
+breakdown, with a thin vertical divider between the journal and conference groups.
+Workshops, manuscripts,
+unconfirmed submissions and the thesis are excluded from these counts; workshop
+papers remain in the publication list. Individual CV entries omit rank/quartile badges and
+citation counts.
 
 The database has 42 records. The CV prints 41 papers in the four categories and
 links the doctoral thesis under Education and professional experience instead of creating a redundant thesis
@@ -92,7 +113,9 @@ supervised authors are underlined, explained once at the section’s start.
 
 Set a publication’s `status` to `accepted`, `forthcoming`, `in_press`, `published`,
 `submitted` or `under_review` as appropriate. The ICLR 2027 paper is explicitly
-`accepted`, confirmed by the author, and labelled “Accepted; forthcoming.” A future
+`accepted`, confirmed by the author, and displayed like the other conference
+papers without an acceptance label. This applies to confirmed accepted,
+forthcoming and in-press papers throughout the CV. A future
 venue/year alone does not establish acceptance: unconfirmed or submitted records
 are shown with the manuscripts and an explicit status label. Publication years
 remain authoritative even if a filename has an older year prefix.
@@ -213,12 +236,12 @@ authors and venues. PDF checks also ensure intact entries, non-orphaned headings
 continuation headings, A4 pages and name/page footers. Use Poppler’s `pdftoppm` to
 render and visually inspect every page after layout changes.
 
-The refined seven-page PDF passes all sixteen data tests and PDF checks. Teaching
-tests cover complete source coverage, known aliases, distinct subjects sharing
+The generated PDF passes all seventeen data tests and PDF checks, including
+publication summary totals, ranking breakdowns and exclusion of manuscripts.
+Teaching tests cover complete source coverage, known aliases, distinct subjects sharing
 materials, missing levels, future additions, academic-year gaps and unmatched
 authored materials. A multi-page table stress check verifies repeated headers and
-intact rows. All non-Teaching generated data remains unchanged. A local
-production build checks delivery through About. Remote workflow execution and
+intact rows. A local production build checks delivery through About. Remote workflow execution and
 public deployment are not triggered by these local edits. External rechecking was
 limited by DNS/access failures; six records retain existing local PDF/website
 fallbacks where a verified official record is unavailable. No unverified Scholar,
