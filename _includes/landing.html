@@ -21,6 +21,24 @@
 <div class="row justify-content-center">
   <div class="col-lg-10 landing-research">
     <p>{{ site.data.profile.research_statement }}</p>
+    {% assign monalisa = site.grants | where: 'title', 'MONALISA' | first %}
+    {% assign dynamo = site.grants | where: 'title', 'DYNAMO' | first %}
+    <p class="landing-leadership">I lead the ANR JCJC project {% if monalisa %}<a href="{{ monalisa.url | relative_url }}">{{ monalisa.title }}</a>{% else %}MONALISA{% endif %} and coordinate the Inria international associate team {% if dynamo %}<a href="{{ dynamo.url | relative_url }}">{{ dynamo.title }}</a>{% else %}DYNAMO{% endif %}.</p>
+    {% assign scholar_profile = site.author.google_scholar | default: site.author.scholar %}
+    <nav class="landing-links" aria-label="Professional links">
+      <a href="{{ site.data.profile.short_cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Short CV (PDF, opens in a new tab)">{% include landing/link-icon.html name='cv' %}<span>CV</span></a>
+      {% if scholar_profile %}
+        {% if scholar_profile contains 'https://' %}
+          {% assign scholar_url = scholar_profile %}
+        {% else %}
+          {% assign scholar_id = scholar_profile | url_encode %}
+          {% assign scholar_url = 'https://scholar.google.com/citations?user=' | append: scholar_id %}
+        {% endif %}
+        <a href="{{ scholar_url | escape }}">{% include landing/link-icon.html name='scholar' %}<span>Google Scholar</span></a>
+      {% endif %}
+      {% if site.author.github %}<a href="https://github.com/{{ site.author.github | escape }}">{% include landing/link-icon.html name='github' %}<span>GitHub</span></a>{% endif %}
+      {% if site.author.email %}<a href="mailto:{{ site.author.email | escape }}">{% include landing/link-icon.html name='contact' %}<span>Contact</span></a>{% endif %}
+    </nav>
   </div>
 </div>
 

@@ -42,4 +42,40 @@
   line-height: var(--leading-body);
 
   p { margin: 0; }
+
+  .landing-leadership { margin-top: .65rem; }
+
+  a {
+    color: var(--site-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .15em;
+
+    &:hover { text-decoration-thickness: 2px; }
+    &:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 3px; }
+  }
+
+  .landing-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem 1.15rem;
+    margin-top: .85rem;
+    font-size: var(--text-secondary);
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .15rem 0;
+      line-height: 1.4;
+      white-space: nowrap;
+      text-decoration: none;
+
+      &:hover { text-decoration: underline; }
+    }
+
+    .landing-link-icon { width: 1.05em; height: 1.05em; flex-shrink: 0; }
+  }
 }
