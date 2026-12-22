@@ -4,8 +4,7 @@ title: Proximal Splitting Methods for Hybrid Differentiable Models
 selected: true
 tldr: >-
   We link operator-splitting solvers with unrolled neural networks to design
-  principled hybrid models for physical systems. The framework unifies existing
-  architectures and guides new models for fluid dynamics.
+  principled hybrid models for physical systems.
 authors: A.-R. Mezidi, J. Patracone and A. Habrard
 supervised_authors:
   - abdel-rahim-mezidi

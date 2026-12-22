@@ -1,6 +1,10 @@
 ---
 layout: publication
 title: A Bregman Proximal Viewpoint on Neural Operators
+selected: true
+tldr: >-
+  We interpret neural operator layers as Bregman proximal maps to design deeper
+  and more accurate models for learning mappings between functions.
 authors: A.-R. Mezidi, J. Patracone, S. Salzo, A. Habrard, M. Pontil, R. Emonet and M. Sebban
 supervised_authors:
   - abdel-rahim-mezidi
