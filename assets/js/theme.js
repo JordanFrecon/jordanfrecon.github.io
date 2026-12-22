@@ -1,6 +1,5 @@
 const STORAGE_KEY = "theme";
 const THEME_ATTR  = "data-theme";
-const QUERY_KEY   = "(prefers-color-scheme: dark)";
 const PALETTE_STORAGE_KEY = "palette";
 
 const themes = {
@@ -22,25 +21,8 @@ function saveAppearancePreference(key, value) {
 
 function initTheme() {
   const savedTheme = readAppearancePreference(STORAGE_KEY);
-
-  if (savedTheme === themes.LIGHT || savedTheme === themes.DARK) {
-    // Storage theme
-    setTheme(savedTheme);
-  } else if (window.matchMedia && window.matchMedia(QUERY_KEY).matches) {
-    // system theme
-    setTheme(themes.DARK);
-  } else {
-    // Default theme
-    setTheme(themes.LIGHT);
-  }
-
-  // Watch for system theme changes
-  window.matchMedia?.(QUERY_KEY).addEventListener("change", (e) => {
-    const preference = readAppearancePreference(STORAGE_KEY);
-    if (preference === themes.LIGHT || preference === themes.DARK) return;
-    const newTheme = e.matches ? themes.DARK : themes.LIGHT;
-    setTheme(newTheme);
-  });
+  // Use dark mode for new visitors; preserve an explicit saved preference.
+  setTheme(savedTheme === themes.LIGHT ? themes.LIGHT : themes.DARK);
 }
 
 function toggleTheme() {
