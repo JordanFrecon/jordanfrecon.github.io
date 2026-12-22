@@ -1,0 +1,27 @@
+{% include publications/sort.html publications=include.publications %}
+<ol class="publication-rows">
+  {% for publication in sorted_publications %}
+    {% include publications/resolve-venue.html publication=publication %}
+    {% assign selected_venue = publication_venue.acronym | default: publication.publication %}
+    {% assign selected_year = publication.year | append: "" | slice: -2, 2 %}
+    {% assign selected_tldr = publication.tldr | default: "" | strip %}
+    {% assign selected_thumbnail = nil %}
+    {% if publication.image == true %}
+      {% capture thumbnail_path %}/images/publications/{{ publication.slug }}.png{% endcapture %}
+      {% assign selected_thumbnail = site.static_files | where: "path", thumbnail_path | first %}
+    {% endif %}
+    <li class="publication-row{% if selected_thumbnail %} publication-row--thumbnail{% endif %}">
+      {% if selected_thumbnail %}
+        <a class="publication-thumbnail no-underline" href="{{ publication.url | relative_url }}"><img src="{{ selected_thumbnail.path | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" loading="lazy" decoding="async"></a>
+      {% endif %}
+      <div class="publication-row-body">
+        <div class="selected-publication-heading">
+          <h3 class="publication-row-title"><a class="no-underline" href="{{ publication.url | relative_url }}">{{ publication.title }}</a></h3>
+          <span class="selected-publication-venue">{% if selected_venue %}{{ selected_venue | escape }}’{{ selected_year }}{% else %}{{ publication.year }}{% endif %}</span>
+        </div>
+        <p class="publication-row-authors">{% include publications/authors.html publication=publication %}</p>
+        {% if selected_tldr != "" %}<p class="selected-publication-tldr">{{ selected_tldr | escape }}</p>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ol>

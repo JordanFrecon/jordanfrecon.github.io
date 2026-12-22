@@ -10,8 +10,7 @@ permalink: /
   {% if selected_publications.size > 0 %}
     <section class="home-selected-publications" aria-labelledby="home-publications-title">
       <h2 class="home-section-title" id="home-publications-title">Selected publications</h2>
-      {% include publications/list.html publications=selected_publications id_prefix="home-selected" show_thumbnails=true %}
-      <p class="home-publications-link"><a href="{{ '/publications/' | relative_url }}">See all publications <span aria-hidden="true">→</span></a></p>
+      {% include publications/selected.html publications=selected_publications %}
     </section>
   {% endif %}
 

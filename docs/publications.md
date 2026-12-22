@@ -5,15 +5,21 @@ existing `_publications/*.md` front matter:
 
 ```yaml
 selected: true
+tldr: >-
+  Explain the paper's goal in one or two short sentences.
 ```
 
 Remove the field or set `selected: false` to stop featuring it. `True` is also
 accepted as a YAML boolean; do not quote the value.
 
 The homepage automatically shows selected papers between the research introduction
-and Latest News, using the shared compact publication list and its existing
-year/ranking order. Titles, authors, venues, Article links, Abstract and BibTeX
-actions all come from the same publication record. To add a homepage thumbnail,
+and Latest News, using a compact homepage layout and the catalogue's existing
+year/ranking order. Each entry shows its linked title, authors, a prominent
+acronym/year badge (for example ICML’26), and its `tldr` text. Venue acronyms come
+from `_data/venues.yml`; years come from the paper. Keep TLDRs to two sentences at
+most; they appear only on the homepage. There are no action links, expandable
+panels, full venue labels, rank badges or catalogue shortcut in this section.
+To add a homepage thumbnail,
 set `image: true` and provide `images/publications/<publication-id>.png`, matching
 the publication's filename exactly (including case). Optionally set `image_alt`
 for a descriptive text alternative; the title is used otherwise. Images preserve
@@ -22,5 +28,5 @@ Papers without an enabled, existing image keep the compact text-only layout.
 Thumbnails are enabled only for the homepage selection; the Publications catalogue
 and Related Publications lists remain text-only. There are no search controls,
 year headings or displayed grants metadata in this section.
-The section is hidden when no papers are selected. **See all publications** links
-to the complete catalogue, which continues to include every paper.
+The section is hidden when no papers are selected. The Publications page continues
+to include every paper with its full metadata and actions.
