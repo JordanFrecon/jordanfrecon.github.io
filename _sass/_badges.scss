@@ -1,0 +1,14 @@
+// Shared geometry and typography for publication ranks and grant roles.
+@mixin publication-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: var(--text-badge);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+}

@@ -3,7 +3,8 @@
 The homepage introduction includes a leadership sentence linking to the MONALISA
 and DYNAMO grant records. Its centered professional link row pairs each label
 with a small decorative inline SVG icon, using the active blue/green accent in
-both colour themes. Links wrap naturally on narrow screens. The row uses the short-CV
+both colour themes. Blue is the default accent; saved blue/green preferences are
+respected independently of light/dark mode. Links wrap naturally on narrow screens. The row uses the short-CV
 path from `_data/profile.yml` and Google Scholar, GitHub and email from
 `_config.yml`'s `author` fields. `author.google_scholar` accepts a full HTTPS profile
 URL or a Scholar user ID. Missing account fields are omitted rather than replaced

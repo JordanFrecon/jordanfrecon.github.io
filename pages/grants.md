@@ -19,15 +19,13 @@ weight: 3
 {% assign pi_grants = grants | where: "role", "PI" %}
 {% assign co_pi_grants = grants | where: "role", "Co-PI" %}
 {% assign partner_grants = grants | where: "role", "Partner" %}
-{% assign present_grants = pi_grants | concat: co_pi_grants | concat: partner_grants %}
+{% assign ordered_grants = pi_grants | concat: co_pi_grants | concat: partner_grants %}
 {% assign grant_groups = "Present,Past" | split: "," %}
 {% for group in grant_groups %}
 <section class="grants-section" aria-labelledby="grants-{{ group | downcase }}">
 <h2 class="grants-section-title" id="grants-{{ group | downcase }}">{{ group }}</h2>
 <div class="grants-grid">
-{% assign group_grants = grants %}
-{% if group == "Present" %}{% assign group_grants = present_grants %}{% endif %}
-{% for g in group_grants %}
+{% for g in ordered_grants %}
 
   {% assign end_year = g.end | plus: 0 %}
   {% assign is_past = false %}

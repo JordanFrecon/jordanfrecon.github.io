@@ -60,11 +60,11 @@ function setTheme(value) {
 }
 
 function initPalette() {
-  setPalette(readAppearancePreference(PALETTE_STORAGE_KEY) === "blue" ? "blue" : "green");
+  setPalette(readAppearancePreference(PALETTE_STORAGE_KEY) === "green" ? "green" : "blue");
 }
 
 function getPalette() {
-  return document.documentElement.getAttribute("data-palette") === "blue" ? "blue" : "green";
+  return document.documentElement.getAttribute("data-palette") === "green" ? "green" : "blue";
 }
 
 function setPalette(value) {

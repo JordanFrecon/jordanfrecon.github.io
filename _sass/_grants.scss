@@ -1,12 +1,14 @@
 .grants-intro,
 .grants-section{
-  --grant-surface:var(--site-surface);
+  --grant-card-base:var(--site-surface);
+  --grant-surface:var(--grant-card-base);
   --grant-text:var(--site-text);
   --grant-muted:var(--site-muted);
   --grant-border:var(--site-border);
   --grant-hover-border:var(--site-accent);
-  --grant-badge-bg:var(--site-subtle);
+  --grant-badge-bg:color-mix(in srgb, var(--site-text) 7%, var(--site-surface));
   --grant-badge-text:var(--site-muted);
+  --grant-badge-weight:500;
 }
 
 .grants-intro{
@@ -27,13 +29,6 @@
   padding:0;
   font-size:var(--text-secondary);
   line-height:var(--leading-compact);
-}
-
-.grants-intro .grant-tag{
-  display:inline-block;
-  font-size:var(--text-label);
-  line-height:1.5;
-  white-space:nowrap;
 }
 
 .grants-section{
@@ -188,12 +183,10 @@ a.grant-card:focus-visible{
 
 /* Scoped badges avoid the theme's generic .tag:hover rule. */
 .grant-tag{
-  padding:1px 7px;
-  border-radius:4px;
+  @include publication-badge;
   background:var(--grant-badge-bg);
   color:var(--grant-badge-text);
-  font-size:var(--text-label);
-  font-weight:500;
+  font-weight:var(--grant-badge-weight);
 }
 
 .grant-meta .meta-label{
@@ -209,28 +202,34 @@ a.grant-card:focus-visible{
 }
 
 .grant--lead{
-  --grant-badge-bg:#e9f1ef;
-  --grant-badge-text:#365e54;
+  --grant-badge-bg:var(--site-accent);
+  --grant-badge-text:var(--site-surface);
+  --grant-badge-weight:600;
 }
 
 .grant--co{
-  --grant-badge-bg:#edf0f7;
-  --grant-badge-text:#4c5d80;
+  --grant-badge-bg:color-mix(in srgb, var(--site-accent) 12%, var(--grant-card-base));
+  --grant-badge-text:var(--site-accent);
+  --grant-badge-weight:600;
 }
 
 [data-theme="dark"] .grants-intro,
 [data-theme="dark"] .grants-section{
-  --grant-surface:var(--site-subtle);
+  --grant-card-base:var(--site-subtle);
 }
 
-[data-theme="dark"] .grant--lead{
-  --grant-badge-bg:#293f39;
-  --grant-badge-text:#bdd8cc;
+/* Palette-aware responsibility hierarchy; logos and card geometry stay intact. */
+a.grant-card.grant--lead{
+  --grant-surface:color-mix(in srgb, var(--site-accent) 6%, var(--grant-card-base));
+  --grant-border:color-mix(in srgb, var(--site-accent) 32%, var(--site-border));
 }
 
-[data-theme="dark"] .grant--co{
-  --grant-badge-bg:#30394e;
-  --grant-badge-text:#c8d2eb;
+a.grant-card.grant--co{
+  --grant-border:color-mix(in srgb, var(--site-accent) 18%, var(--site-border));
+}
+
+a.grant-card.grant--part{
+  --grant-surface:color-mix(in srgb, var(--site-text) 3%, var(--site-surface));
 }
 
 @media (max-width: 575px){
