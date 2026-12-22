@@ -1,0 +1,5 @@
+{%- assign publication_image_file = nil -%}
+{%- if include.publication.image == true -%}
+  {%- capture publication_image_path -%}/images/publications/{{ include.publication.slug }}.png{%- endcapture -%}
+  {%- assign publication_image_file = site.static_files | where: "path", publication_image_path | first -%}
+{%- endif -%}

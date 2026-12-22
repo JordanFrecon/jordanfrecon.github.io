@@ -5,11 +5,8 @@
     {% assign selected_venue = publication_venue.acronym | default: publication.publication %}
     {% assign selected_year = publication.year | append: "" | slice: -2, 2 %}
     {% assign selected_tldr = publication.tldr | default: "" | strip %}
-    {% assign selected_thumbnail = nil %}
-    {% if publication.image == true %}
-      {% capture thumbnail_path %}/images/publications/{{ publication.slug }}.png{% endcapture %}
-      {% assign selected_thumbnail = site.static_files | where: "path", thumbnail_path | first %}
-    {% endif %}
+    {% include publications/resolve-image.html publication=publication %}
+    {% assign selected_thumbnail = publication_image_file %}
     <li class="publication-row{% if selected_thumbnail %} publication-row--thumbnail{% endif %}">
       {% if selected_thumbnail %}
         <a class="publication-thumbnail no-underline" href="{{ publication.url | relative_url }}"><img src="{{ selected_thumbnail.path | relative_url }}" alt="{{ publication.image_alt | default: publication.title | escape }}" loading="lazy" decoding="async"></a>

@@ -28,5 +28,14 @@ Papers without an enabled, existing image keep the compact text-only layout.
 Thumbnails are enabled only for the homepage selection; the Publications catalogue
 and Related Publications lists remain text-only. There are no search controls,
 year headings or displayed grants metadata in this section.
+Homepage rows use compact text spacing and small, proportionate thumbnails.
 The section is hidden when no papers are selected. The Publications page continues
 to include every paper with its full metadata and actions.
+
+## Figures on article pages
+
+Individual publication pages display the same enabled image above the abstract.
+Both locations resolve `image: true` to `images/publications/<publication-id>.png`
+through the shared `publications/resolve-image.html` include. Missing or disabled
+images produce no empty figure. Article figures are centered on a white surface,
+scale down on narrow screens and preserve their proportions in both colour themes.

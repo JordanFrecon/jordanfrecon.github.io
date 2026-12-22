@@ -13,6 +13,12 @@ layout: default
     {% include publications/ranking.html venue=publication_venue type=publication_type %}
   </div>
   <br>
+  {% include publications/resolve-image.html publication=page %}
+  {% if publication_image_file %}
+    <figure class="publication-figure">
+      <img src="{{ publication_image_file.path | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" decoding="async">
+    </figure>
+  {% endif %}
   {% if page.video %}  
 <center><iframe src="https://www.youtube.com/embed/{{ page.video }}" width="560" height="315"  frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center></br>
   {% endif %}
