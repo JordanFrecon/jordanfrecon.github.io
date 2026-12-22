@@ -10,16 +10,20 @@
 
 .landing-profile {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 140px;
-  // All three siblings share a center; logos cannot offset text from the portrait.
+  width: 80%;
+  margin-inline: auto;
+  grid-template-columns: 220px minmax(0, 1fr);
+  // Center the identity against the combined portrait and logo group.
   align-items: center;
-  column-gap: 2rem;
+  column-gap: 2.5rem;
 }
 
 .landing-visual {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: .85rem;
   min-width: 0;
 }
 
@@ -36,28 +40,29 @@
 
 .landing-institutions {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: .75rem;
   width: 100%;
+  max-width: 220px;
 }
 
 .landing-institution {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 115px;
+  flex: 0 1 auto;
   max-width: 100%;
   min-width: 0;
 
-  // The wide LabHC wordmark needs slightly more width for equal visual weight.
-  &:last-child { width: 140px; }
+  // Inria's source includes more transparent padding than the LabHC wordmark.
+  &:first-child img { height: 30px; }
 
   img {
     display: block;
-    width: 100%;
-    height: auto;
+    width: auto;
+    max-width: 100%;
+    height: 26px;
     object-fit: contain;
   }
 
@@ -92,6 +97,7 @@
   color: var(--site-muted);
   font-size: var(--text-body);
   line-height: var(--leading-compact);
+  white-space: nowrap;
 
   a {
     color: inherit;
@@ -146,26 +152,11 @@
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
-  .landing-profile {
-    grid-template-columns: 180px minmax(0, 1fr) 130px;
-    column-gap: 1.75rem;
-  }
-
-  .landing-portrait { width: 180px; }
-  .landing-institution:last-child { width: 130px; }
+  .landing-profile { width: 90%; }
 }
 
 @media (max-width: 991px) {
-  .landing-profile {
-    grid-template-columns: 210px minmax(0, 1fr);
-    row-gap: 1rem;
-  }
-
-  .landing-institutions {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    gap: 1.25rem;
-  }
+  .landing-profile { width: 100%; }
 }
 
 @media (max-width: 767px) {
@@ -175,9 +166,15 @@
   }
 
   .landing-portrait { width: 160px; }
-  .landing-institutions { gap: 1rem; }
-  .landing-institution { width: 84px; }
-  .landing-institution:last-child { width: 112px; }
   .landing-identity { text-align: center; }
   .landing-links { justify-content: center; }
+
+  .landing-affiliations {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    white-space: normal;
+  }
+
+  .landing-affiliation-separator { display: none; }
 }
