@@ -551,6 +551,93 @@ def teaching_data(root, base, institution, university=''):
             'additional_materials': additional}
 
 
+def teaching_timeline_data(root, data):
+    """Public website projection of the CV's teaching groups, without workload totals.
+
+    Timeline annotations link existing appointments to tracker components or legacy
+    institution keys. Periods, subjects and responsibilities remain derived data.
+    """
+    timeline = load_yaml(root / '_data/timeline.yml')
+    appointments = {item['id']: item for item in timeline}
+    teaching_references = load_yaml(root / '_data/teaching_timeline.yml')['appointments']
+    translations = load_yaml(root / '_data/teaching_load_translations.yml')
+    tracker = load_yaml(root / '_data/teaching_load.yml')
+    legacy = load_yaml(root / '_data/teaching.yml')
+    website_base = website_url(root, load_yaml(root / '_config.yml'))
+    sources = {}
+    for year in tracker['years']:
+        for index, course in enumerate(year['courses']):
+            sources[f'tracker:{year["year"]}:{index}'] = course.get('component', '')
+        for index, duty in enumerate(year.get('institutional_duties', [])):
+            sources[f'duty:{year["year"]}:{index}'] = duty.get('structure', '')
+    for index, course in enumerate(legacy):
+        sources['legacy:' + str(course.get('id', index))] = course['institution']
+    teaching = next(section for section in data['document'] if section['kind'] == 'teaching')
+    experiences = []
+    for item in timeline:
+        annotation = teaching_references.get(item['id'])
+        if not annotation:
+            continue
+        components = set(annotation.get('tracker_components', []))
+        institutions = annotation.get('legacy_institutions', [])
+        selected_sources = components or set(institutions)
+        grouped, years, programs = {}, set(), set()
+        for group in teaching['groups']:
+            rows = group['rows']
+            if group['format'] == 'earlier':
+                rows = [row for summary in rows for row in summary['course_details']]
+            for row in rows:
+                if not any(sources.get(source) in selected_sources for source in row['sources']):
+                    continue
+                if components:
+                    label = group['title'] if group['format'] == 'responsibilities' else group['part']
+                else:
+                    # Preserve institution distinctions within the shared PhD period.
+                    label = next(
+                        translations.get('institutions', {}).get(sources[source], sources[source])
+                        for source in row['sources'] if sources.get(source) in selected_sources)
+                url = row.get('url', '')
+                if website_base and url.startswith(website_base + '/'):
+                    url = url[len(website_base):]
+                record = {'id': row['id'], 'title': row['title'], 'period': row['period'],
+                          'level': row.get('level', ''), 'url': url}
+                target = grouped.setdefault(label, {'title': label,
+                    'show_periods': group['format'] == 'responsibilities',
+                    'show_levels': group['format'] == 'earlier', 'rows': []})
+                target['rows'].append(record)
+                years.update(row.get('academic_years', []))
+                programs.update(row.get('programs', []))
+        if not grouped:
+            continue
+        appointment = next(entry for entry in data['entries'] if item['id'] in entry['source_ids'])
+        if components:
+            details = next(detail for detail in item['details'] if detail['label'] == 'Teaching institution')
+            title = ' · '.join(details['parts'][:2])
+            start, end = appointment['from'], appointment['to']
+            period_label = str(start) + ' - ' + ('Present' if end is None else str(end))
+        else:
+            title = ' · '.join(translations.get('institutions', {}).get(host, host) for host in institutions)
+            start = min(int(year[:4]) for year in years)
+            end = max(int(year[5:]) for year in years)
+            period_label = academic_period(years)
+            if start < item['from'] or (isinstance(item.get('to'), int) and end > item['to']):
+                raise ValueError(f'Teaching period falls outside the documented appointment: {item["id"]}')
+        logos = annotation.get('logos', appointments.get(annotation.get('logo_reference'), item).get('logos', []))
+        for logo in logos:
+            if not (root / logo['light'].lstrip('/')).is_file():
+                raise ValueError(f'Missing teaching timeline logo: {logo["light"]}')
+        position = appointment['title']
+        if annotation.get('context'):
+            position += ' · ' + annotation['context']
+        experiences.append({'id': item['id'], 'from': start, 'to': end if end is not None else 'Present',
+            'period': period_label, 'title': title, 'position': position,
+            'appointment_period': str(appointment['from']) + ' - ' + str(appointment['to'] or 'Present'),
+            'logos': logos, 'groups': list(grouped.values()),
+            'programmes': list(dict.fromkeys(translations.get('programmes', {}).get(program, {}).get('pathway', '')
+                for program in sorted(programs) if translations.get('programmes', {}).get(program, {}).get('pathway')))})
+    return {'generated_by': 'scripts/build_cv.py', 'experiences': sorted(experiences, key=lambda entry: entry['from'], reverse=True)}
+
+
 def publication_groups(papers):
     groups = []
     for category, title in [('journals', 'Peer-reviewed journal articles'),
@@ -817,6 +904,10 @@ def build(root=ROOT, data_only=False, variant='full'):
         output = cv_output(root, 'short_cv_pdf')
     payload = root / '.cache/cv/data.json'
     write_if_changed(payload, (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode())
+    # Jekyll consumes this derived snapshot directly, including on a fresh checkout.
+    # Refresh it whenever shared data is built; it is never a manually curated database.
+    write_if_changed(root / '_data/generated_teaching.json',
+        (json.dumps(teaching_timeline_data(root, data), ensure_ascii=False, indent=2) + '\n').encode())
     if data_only:
         return payload
     executable = compiler(root)

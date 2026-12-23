@@ -1,0 +1,18 @@
+<section class="career-timeline teaching-timeline" id="teaching-experience" aria-labelledby="teaching-experience-title">
+  <h2 class="timeline-title" id="teaching-experience-title">Teaching experience</h2>
+  <ol class="timeline-body publications-page">
+    {% for experience in site.data.generated_teaching.experiences %}
+      {% capture teaching_description %}
+        <p class="teaching-position">{{ experience.position | escape }}</p>
+        {% if experience.appointment_period != experience.period %}<p class="timeline-description"><b>Appointment period:</b> {{ experience.appointment_period | replace: ' - ', '–' | escape }}.</p>{% endif %}
+        {% if experience.programmes.size > 0 %}<p class="timeline-description"><b>Programmes:</b> {{ experience.programmes | join: '; ' | escape }}.</p>{% endif %}
+        {% for group in experience.groups %}
+          <p class="timeline-description"><b>{{ group.title | escape }}:</b>
+            {% for row in group.rows %}{% if row.url != '' %}<a href="{{ row.url | relative_url | escape }}">{{ row.title | escape }}</a>{% else %}{{ row.title | escape }}{% endif %}{% if group.show_levels and row.level != '' %} ({{ row.level | escape }}){% endif %}{% if group.show_periods %} <span class="teaching-responsibility-period">({{ row.period | replace: ' - ', '–' | escape }})</span>{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}.
+          </p>
+        {% endfor %}
+      {% endcapture %}
+      {% include teaching/timeline-item.html from=experience.from to=experience.to period=experience.period title=experience.title logos=experience.logos content=teaching_description %}
+    {% endfor %}
+  </ol>
+</section>

@@ -1,11 +1,22 @@
 <section class="teaching-courses publications-page" aria-labelledby="courses-title">
-  <h1 id="courses-title">Courses</h1>
+  <h2 id="courses-title">Courses</h2>
+  <p class="teaching-materials-intro">Course materials I have authored, ordered by academic level.</p>
   <ul class="course-list">
-    {% for course in site.courses %}
-      <li class="course-item">
-        <a class="course-link no-underline" href="{{ course.url | relative_url }}">{{ course.title | escape }}</a>
-        {% if course.year %}<span class="course-level">({{ course.year | replace: "2nd year", "MSc 1" | replace: "1st year", "BSc 3" | replace: "Msc", "MSc" | escape }})</span>{% endif %}
-      </li>
+    {% assign academic_levels = 'BSc 1,BSc 2,BSc 3,MSc 1,MSc 2,Other' | split: ',' %}
+    {% assign authored_courses = site.courses | sort: 'title' %}
+    {% for level in academic_levels %}
+      {% for course in authored_courses %}
+        {% if course.hidden %}{% continue %}{% endif %}
+        {% capture course_level %}{% include courses/level.html year=course.year %}{% endcapture %}
+        {% assign course_level = course_level | strip %}
+        {% assign display_level = course_level %}
+        {% unless academic_levels contains course_level %}{% assign course_level = 'Other' %}{% endunless %}
+        {% unless course_level == level %}{% continue %}{% endunless %}
+        <li class="course-item">
+          <a class="course-link no-underline" href="{{ course.url | relative_url }}">{{ course.title | escape }}</a>
+          {% if display_level != '' %}<span class="course-level">({{ display_level | escape }})</span>{% endif %}
+        </li>
+      {% endfor %}
     {% endfor %}
   </ul>
 </section>

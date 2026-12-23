@@ -1,0 +1,9 @@
+{%- assign course_level = include.year | replace: '2nd year', 'MSc 1' | replace: '1st year', 'BSc 3' | replace: 'Msc', 'MSc' | strip -%}
+{%- case course_level -%}
+  {%- when 'L1' -%}BSc 1
+  {%- when 'L2' -%}BSc 2
+  {%- when 'L3' -%}BSc 3
+  {%- when 'M1' -%}MSc 1
+  {%- when 'M2' -%}MSc 2
+  {%- else -%}{{ course_level }}
+{%- endcase -%}

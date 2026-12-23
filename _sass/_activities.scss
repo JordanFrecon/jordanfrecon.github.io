@@ -31,6 +31,14 @@
   .activity-title { margin: 0; font-size: var(--text-item-title); font-weight: 500; line-height: 1.5; letter-spacing: normal; overflow-wrap: anywhere; }
   .activity-context { margin: .2rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-body); overflow-wrap: anywhere; }
   .activity-context:empty { display: none; }
+  .activity-row[id] { scroll-margin-top: 1.5rem; }
+  .activity-details {
+    margin-top: .6rem;
+    font-size: var(--text-secondary);
+    line-height: var(--leading-body);
+    p { margin: 0 0 .65rem; }
+    p:last-child { margin-bottom: 0; }
+  }
   .activity-actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .35rem; }
   .activities-subheading { margin: 1.25rem 0 .5rem; font-size: var(--text-subheading); }
   .activity-review-summary {

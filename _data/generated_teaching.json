@@ -1,0 +1,343 @@
+{
+  "generated_by": "scripts/build_cv.py",
+  "experiences": [
+    {
+      "id": "malice-2023",
+      "from": 2022,
+      "to": "Present",
+      "period": "2022 - Present",
+      "title": "Télécom Saint-Etienne · Jean Monnet University",
+      "position": "Associate professor",
+      "appointment_period": "2022 - Present",
+      "logos": [
+        {
+          "light": "/images/logos/ujm.png",
+          "dark_filter": "white",
+          "alt": "Jean Monnet University"
+        }
+      ],
+      "groups": [
+        {
+          "title": "Course and block coordination",
+          "show_periods": true,
+          "show_levels": false,
+          "rows": [
+            {
+              "id": "Télécom Saint-Etienne:Responsable de bloc:Data Science (1)",
+              "title": "Data science",
+              "period": "2025 - 2027",
+              "level": "",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Responsable de bloc:Data science and engineering (1)",
+              "title": "Data science and engineering",
+              "period": "2025 - 2027",
+              "level": "",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Responsable de bloc:Numérique et transmission",
+              "title": "Digital technologies and communications",
+              "period": "2024 - 2027",
+              "level": "",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Responsable de bloc:Fondamentaux Scientifiques",
+              "title": "Scientific foundations",
+              "period": "2022 - 2027",
+              "level": "",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Responsable de bloc:Développement d'Applications Informatiques",
+              "title": "Software application development",
+              "period": "2022 - 2025",
+              "level": "",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "title": "Programme responsibilities",
+          "show_periods": true,
+          "show_levels": false,
+          "rows": [
+            {
+              "id": "Télécom Saint-Etienne:Responsable pédagogique:Alternance FISE 3",
+              "title": "Work-study programme, MSc 2",
+              "period": "2022 - 2026",
+              "level": "",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "title": "Courses taught",
+          "show_periods": false,
+          "show_levels": false,
+          "rows": [
+            {
+              "id": "Télécom Saint-Etienne:Algorithms and data structures:tracker",
+              "title": "Algorithms and data structures",
+              "period": "2022 - 2027",
+              "level": "BSc 3",
+              "url": "/courses/data-structure"
+            },
+            {
+              "id": "Télécom Saint-Etienne:Algorithms for data analysis:tracker",
+              "title": "Algorithms for data analysis",
+              "period": "2022 - 2026",
+              "level": "MSc 1",
+              "url": "/courses/data-analysis"
+            },
+            {
+              "id": "Télécom Saint-Etienne:C programming, algorithms and data structures:tracker",
+              "title": "C programming, algorithms and data structures",
+              "period": "2024 - 2027",
+              "level": "BSc 3",
+              "url": "/courses/data-structure"
+            },
+            {
+              "id": "Télécom Saint-Etienne:Data innovation:tracker",
+              "title": "Data innovation",
+              "period": "2022 - 2024",
+              "level": "MSc 2",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Deep learning:tracker",
+              "title": "Deep learning",
+              "period": "2026 - 2027",
+              "level": "MSc 2",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Machine learning:tracker",
+              "title": "Machine learning",
+              "period": "2025 - 2027",
+              "level": "MSc 1",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Python and data science:tracker",
+              "title": "Python and data science",
+              "period": "2025 - 2027",
+              "level": "MSc 1",
+              "url": "/courses/data-science"
+            },
+            {
+              "id": "Télécom Saint-Etienne:Statistical inference:tracker",
+              "title": "Statistical inference",
+              "period": "2022 - 2026",
+              "level": "MSc 1",
+              "url": "/courses/statistical-inference"
+            },
+            {
+              "id": "Télécom Saint-Etienne:System dependability:tracker",
+              "title": "System dependability",
+              "period": "2022 - 2026",
+              "level": "MSc 2",
+              "url": ""
+            },
+            {
+              "id": "Jean Monnet University · Faculty of Science:Advanced machine learning:tracker",
+              "title": "Advanced machine learning",
+              "period": "2022 - 2025",
+              "level": "MSc 2",
+              "url": "/courses/advanced-ml"
+            }
+          ]
+        },
+        {
+          "title": "Project and internship supervision",
+          "show_periods": false,
+          "show_levels": false,
+          "rows": [
+            {
+              "id": "Télécom Saint-Etienne:Big data project:tracker",
+              "title": "Big data project",
+              "period": "2022 - 2026",
+              "level": "MSc 2",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Engineering project:tracker",
+              "title": "Engineering project",
+              "period": "2023 - 2025",
+              "level": "MSc 1",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Final-year internship:tracker",
+              "title": "Final-year internship",
+              "period": "2024 - 2027",
+              "level": "MSc 2",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Professional internship:tracker",
+              "title": "Professional internship",
+              "period": "2023 - 2027",
+              "level": "BSc 3",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Research and innovation project:tracker",
+              "title": "Research and innovation project",
+              "period": "2024 - 2025",
+              "level": "MSc 2",
+              "url": ""
+            },
+            {
+              "id": "Télécom Saint-Etienne:Work-study supervision:tracker",
+              "title": "Work-study supervision",
+              "period": "2022 - 2027",
+              "level": "BSc 3, MSc 1, MSc 2",
+              "url": ""
+            }
+          ]
+        }
+      ],
+      "programmes": [
+        "Apprenticeship engineering programme",
+        "Engineering programme",
+        "International MSc in Machine Learning and Data Mining"
+      ]
+    },
+    {
+      "id": "litis-2020",
+      "from": 2021,
+      "to": 2022,
+      "period": "2021 - 2022",
+      "title": "INSA Rouen Normandie",
+      "position": "Postdoctoral researcher · Teaching assignments",
+      "appointment_period": "2020 - 2022",
+      "logos": [
+        {
+          "light": "/images/logos/litis.png",
+          "size": "compact",
+          "dark_filter": "white",
+          "alt": "LITIS",
+          "source": "https://litislab.fr/img/logo2.png"
+        }
+      ],
+      "groups": [
+        {
+          "title": "INSA Rouen Normandie",
+          "show_periods": false,
+          "show_levels": true,
+          "rows": [
+            {
+              "id": "INSA Rouen Normandie:Data science:legacy",
+              "title": "Data science",
+              "period": "2021 - 2022",
+              "level": "BSc 2",
+              "url": ""
+            },
+            {
+              "id": "INSA Rouen Normandie:Informatics:legacy",
+              "title": "Informatics",
+              "period": "2021 - 2022",
+              "level": "BSc 1",
+              "url": ""
+            }
+          ]
+        }
+      ],
+      "programmes": []
+    },
+    {
+      "id": "phd-ens-lyon-2013",
+      "from": 2013,
+      "to": 2016,
+      "period": "2013 - 2016",
+      "title": "ENS de Lyon · Université Claude Bernard Lyon 1",
+      "position": "PhD in physics · Teaching activity grant",
+      "appointment_period": "2013 - 2016",
+      "logos": [
+        {
+          "light": "/images/logos/ens-lyon.svg",
+          "size": "compact",
+          "dark_filter": "white",
+          "alt": "ENS de Lyon",
+          "source": "https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg"
+        }
+      ],
+      "groups": [
+        {
+          "title": "ENS de Lyon",
+          "show_periods": false,
+          "show_levels": true,
+          "rows": [
+            {
+              "id": "ENS de Lyon:Complex systems:legacy",
+              "title": "Complex systems",
+              "period": "2014 - 2015",
+              "level": "MSc 2",
+              "url": ""
+            },
+            {
+              "id": "ENS de Lyon:Experimental physics:legacy",
+              "title": "Experimental physics",
+              "period": "2015 - 2016",
+              "level": "BSc 3",
+              "url": ""
+            },
+            {
+              "id": "ENS de Lyon:Preparation for the physics agrégation:legacy",
+              "title": "Preparation for the physics agrégation",
+              "period": "2013 - 2014",
+              "level": "",
+              "url": ""
+            },
+            {
+              "id": "ENS de Lyon:Python:legacy",
+              "title": "Python",
+              "period": "2015 - 2016",
+              "level": "BSc 3",
+              "url": ""
+            },
+            {
+              "id": "ENS de Lyon:Signal processing:legacy",
+              "title": "Signal processing",
+              "period": "2015 - 2016",
+              "level": "BSc 3",
+              "url": ""
+            }
+          ]
+        },
+        {
+          "title": "Université Claude Bernard Lyon 1",
+          "show_periods": false,
+          "show_levels": true,
+          "rows": [
+            {
+              "id": "Université Claude Bernard Lyon 1:Applied statistics:legacy",
+              "title": "Applied statistics",
+              "period": "2014 - 2015",
+              "level": "BSc 3",
+              "url": ""
+            },
+            {
+              "id": "Université Claude Bernard Lyon 1:Electromagnetism:legacy",
+              "title": "Electromagnetism",
+              "period": "2013 - 2016",
+              "level": "BSc 1",
+              "url": ""
+            },
+            {
+              "id": "Université Claude Bernard Lyon 1:Optics:legacy",
+              "title": "Optics",
+              "period": "2014 - 2016",
+              "level": "BSc 2",
+              "url": ""
+            }
+          ]
+        }
+      ],
+      "programmes": []
+    }
+  ]
+}

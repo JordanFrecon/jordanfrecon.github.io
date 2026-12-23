@@ -1,3 +1,20 @@
+.teaching-page {
+  > h1 { margin: 0 0 .45rem; }
+  .teaching-intro { margin: 0; color: var(--pub-muted); }
+  .teaching-timeline { margin-top: 1.75rem; }
+  .teaching-position { margin: 0 0 .45rem; font-size: var(--text-secondary); font-weight: 500; }
+  .timeline-content .timeline-description + .timeline-description { margin-top: .45rem; }
+  .timeline-logo img { max-height: 3rem; }
+  .teaching-responsibility-period { white-space: nowrap; }
+  .teaching-courses { margin-top: 2rem; }
+  .teaching-courses h2 { margin: 0 0 .45rem; font-size: var(--text-section); }
+  .teaching-materials-intro { margin: 0; color: var(--pub-muted); font-size: var(--text-secondary); }
+
+  @media (max-width: 575px) {
+    .timeline-logos { min-height: 3rem; margin-top: .15rem; }
+  }
+}
+
 .teaching-courses {
   .course-list {
     margin: .75rem 0 0;

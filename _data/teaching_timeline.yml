@@ -1,0 +1,21 @@
+# Teaching-only links to existing career records and public teaching sources.
+# Dates, institutional names and course lists remain in their authoritative data.
+appointments:
+  malice-2023:
+    tracker_components:
+    - Télécom
+    - UFR des Sciences
+    logos:
+    - light: /images/logos/ujm.png
+      dark_filter: white
+      alt: Jean Monnet University
+  litis-2020:
+    legacy_institutions:
+    - INSA Rouen
+    context: Teaching assignments
+  phd-ens-lyon-2013:
+    legacy_institutions:
+    - ENS Lyon
+    - Univ. Lyon 1
+    context: Teaching activity grant
+    logo_reference: bsc-msc-ens-lyon-2010

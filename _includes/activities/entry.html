@@ -1,9 +1,10 @@
-<li class="activity-row" data-activity-id="{{ include.entry.id | escape }}">
+<li class="activity-row" data-activity-id="{{ include.entry.id | escape }}"{% if include.entry.anchor %} id="{{ include.entry.anchor | escape }}"{% endif %}>
   <div class="activity-date">{% if include.entry.years %}{% include activities/period.html years=include.entry.years range=true ongoing=include.entry.ongoing %}{% else %}{% include activities/date.html date=include.entry.date year=include.entry.year %}{% endif %}</div>
   <div class="activity-body">
     {% assign activity_heading_level = include.heading_level | default: 4 %}
     <h{{ activity_heading_level }} class="activity-title">{{ include.entry.title | default: include.entry.event | escape }}</h{{ activity_heading_level }}>
     <p class="activity-context">{% if include.entry.title %}{{ include.entry.event | escape }}{% if include.entry.place %} · {% endif %}{% endif %}{{ include.entry.place | escape }}{% if include.entry.role %}{% if include.entry.title or include.entry.place %} · {% endif %}{{ include.entry.role | escape }}{% endif %}</p>
+    {% if include.entry.details %}<div class="activity-details">{{ include.entry.details | markdownify }}</div>{% endif %}
     {% if include.entry.url or include.entry.slides or include.entry.recording %}
       <div class="activity-actions">
         {% if include.entry.url %}<a class="publication-action no-underline" href="{{ include.entry.url | relative_url | escape }}">{{ include.entry.url_label | default: 'Event' | escape }}</a>{% endif %}

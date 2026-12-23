@@ -52,7 +52,7 @@ class CVDataTest(unittest.TestCase):
         (path / '_data').mkdir()
         for name in ['_config.yml', 'CNAME', '_data/profile.yml', '_data/timeline.yml', '_data/venues.yml', '_data/students.yml', '_data/publication_sources.yml',
                      '_data/invited_talks.yaml', '_data/presentations.yaml', '_data/scientific_animation.yaml', '_data/responsibilities.yaml',
-                     '_data/reviews.yaml', '_data/dissemination.yaml', '_data/teaching.yml', '_data/teaching_load.yml', '_data/teaching_load_translations.yml']:
+                     '_data/reviews.yaml', '_data/dissemination.yaml', '_data/teaching.yml', '_data/teaching_load.yml', '_data/teaching_load_translations.yml', '_data/teaching_timeline.yml']:
             (path / name).write_bytes((cv.ROOT / name).read_bytes())
         shutil.copytree(cv.ROOT / '_grants', path / '_grants')
         shutil.copytree(cv.ROOT / '_publications', path / '_publications')
@@ -249,6 +249,48 @@ class CVDataTest(unittest.TestCase):
         self.assertNotIn('2026-piml-day', {r['id'] for r in early['groups'][0]['rows']})
         journal = next(r for r in service['groups'][0]['rows'] if r['title'] == 'Journals')
         self.assertEqual(journal['lines'][0].count('IEEE TSP ('), 1)
+
+    def test_website_teaching_timeline_uses_cv_periods_roles_and_source_groups(self):
+        data, _ = cv.build_data()
+        timeline = cv.teaching_timeline_data(cv.ROOT, data)['experiences']
+        self.assertEqual([entry['period'] for entry in timeline], ['2022 - Present', '2021 - 2022', '2013 - 2016'])
+        self.assertEqual(timeline[0]['position'], data['professional_title'].split(' in ')[0])
+        self.assertIn('Postdoctoral researcher', timeline[1]['position'])
+        self.assertEqual(timeline[1]['appointment_period'], '2020 - 2022')
+        self.assertEqual(timeline[2]['appointment_period'], '2013 - 2016')
+        self.assertIn('ENS de Lyon', timeline[2]['title'])
+        self.assertIn('Université Claude Bernard Lyon 1', timeline[2]['title'])
+        cv_ids = {row['id'] for group in data['document'][-1]['groups'] for row in group['rows'] if group['format'] != 'earlier'}
+        cv_ids.update(row['id'] for group in data['document'][-1]['groups'] if group['format'] == 'earlier'
+                      for summary in group['rows'] for row in summary['course_details'])
+        self.assertEqual({row['id'] for entry in timeline for group in entry['groups'] for row in group['rows']}, cv_ids)
+        import json
+        public = json.dumps(timeline)
+        for field in ['eqTD', 'required_eqtd', 'load_reductions', 'annual_hours']:
+            self.assertNotIn(field, public)
+        self.assertTrue(all(not row['url'] or row['url'].startswith('/') for entry in timeline for group in entry['groups'] for row in group['rows']))
+
+    def test_website_teaching_export_refreshes_from_shared_sources_without_a_pdf_build(self):
+        import json
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); self.fixture(root)
+            shutil.copytree(cv.ROOT / 'images/logos', root / 'images/logos')
+            legacy = cv.load_yaml(root / '_data/teaching.yml')
+            next(row for row in legacy if row['id'] == '2021-dataScience')['title'] = 'Updated teaching subject'
+            (root / '_data/teaching.yml').write_text(yaml.safe_dump(legacy))
+            labels = cv.load_yaml(root / '_data/teaching_load_translations.yml')
+            labels['responsibilities']['Data Science (1)'] = 'Updated coordination'
+            (root / '_data/teaching_load_translations.yml').write_text(yaml.safe_dump(labels))
+            cv.build(root, data_only=True)
+            output = root / '_data/generated_teaching.json'
+            exported = output.read_text()
+            self.assertIn('Updated teaching subject', exported)
+            self.assertIn('Updated coordination', exported)
+            self.assertEqual(len(json.loads(exported)['experiences']), 3)
+            modified = output.stat().st_mtime_ns
+            cv.build(root, data_only=True)
+            self.assertEqual(output.stat().st_mtime_ns, modified)
+            self.assertFalse((root / 'assets/cv/Jordan_Patracone_CV.pdf').exists())
 
     def test_teaching_uses_tracker_translations_and_earlier_records_without_private_totals(self):
         teaching = cv.teaching_data(cv.ROOT, 'https://example.test/cv', 'Télécom Saint-Etienne')
