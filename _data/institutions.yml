@@ -26,9 +26,12 @@
   website: https://www.uniroma1.it/en
   coordinates_source: https://www.geonames.org/3169070/
   location_precision: city
-- id: litis
-  name: LITIS — INSA Rouen Normandie
-  city: Saint-Étienne-du-Rouvray
+- id: telecom-saint-etienne
+  name: Telecom Saint-Etienne
+  city: Saint-Étienne
+  logo-light: telecom-saint-etienne.png
+  logo-dark: telecom-saint-etienne-dark.png
+  website: https://www.telecom-st-etienne.fr
   country: France
   latitude: 49.37794
   longitude: 1.10467
