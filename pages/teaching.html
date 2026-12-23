@@ -9,13 +9,15 @@ weight: 6
   <h1>Teaching</h1>
   <p class="teaching-intro">My teaching covers computer science, statistics and machine learning, from bachelor’s to master’s level.</p>
 
-  {% include teaching/timeline.html %}
-
-  <p class="teaching-load-link"><a class="no-underline" href="{{ '/teaching-load/' | relative_url }}">View teaching load by academic year <span aria-hidden="true">→</span></a></p>
 
   {% include courses/list.html %}
 
   <p class="teaching-load-link"><a class="no-underline" href="{{ '/people/' | relative_url }}">Research supervision: People <span aria-hidden="true">→</span></a></p>
+  
+  {% include teaching/timeline.html %}
+
+  <p class="teaching-load-link"><a class="no-underline" href="{{ '/teaching-load/' | relative_url }}">View teaching load by academic year <span aria-hidden="true">→</span></a></p>
+
 </div>
 
 <script>
