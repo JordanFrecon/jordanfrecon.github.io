@@ -1,12 +1,11 @@
 # Map for telecom seller logo collection and labs.
 - id: telecom-etienne
-    name: Telecom Saint-Etienne
-    city: Saint-Etienne
-    country: France
-    logo-light: telecom-saint-etienne.png
-    logo-dark: telecom-saint-etienne-dark.png
-    website: https://www.telecom-st-etienne.fr
-    coordinates: {
-        latitude: 45.45,
-        longitude: 4.377
-    }
+  name: Telecom Saint-Etienne
+  city: Saint-Etienne
+  country: France
+  logo-light: telecom-saint-etienne.png
+  logo-dark: telecom-saint-etienne-dark.png
+  website: https://www.telecom-st-etienne.fr
+  coordinates:
+    latitude: 45.45
+    longitude: 4.377
