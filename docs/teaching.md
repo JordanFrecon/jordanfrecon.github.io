@@ -1,7 +1,7 @@
 # Teaching page
 
-`pages/teaching.html` presents Teaching, a reverse chronological experience
-timeline, the annual workload link, and authored Courses ordered by academic level.
+`pages/teaching.html` presents Teaching, authored Course materials ordered by
+academic level, a reverse chronological experience timeline and the annual workload link.
 It matches the About timeline's structure and reuses its theme/logo styling, with
 its own renderer in `_includes/teaching/`. About's page, template and career data
 remain unchanged.
@@ -37,8 +37,11 @@ appointment. INSA's teaching period is 2021–2022; its separately displayed
 postdoctoral appointment spans 2020–2022. The doctoral teaching period at ENS de
 Lyon and Université Claude Bernard Lyon 1 is 2013–2016. Intermittent academic years
 remain separate intervals rather than being presented as continuous teaching.
-Institutional artwork reuses UJM, LITIS and ENS de Lyon assets, including the
-About timeline's dark-mode filters. Teaching-load balances, reductions and private
+Institutional artwork identifies teaching institutions only: Télécom Saint-Étienne
+and UJM, INSA Rouen Normandie, then ENS de Lyon and Université Claude Bernard Lyon 1.
+The Teaching-only mapping sets these logos independently of the career/laboratory
+logos used by About. Transparent artwork uses official variants or the existing
+theme filters. Teaching-load balances, reductions and private
 administrative details are not exported into the timeline.
 
 MATh.en.JEANS is consolidated in the existing `_data/dissemination.yaml` entry.

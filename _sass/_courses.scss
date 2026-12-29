@@ -15,6 +15,11 @@
   }
 }
 
+/* Keep the coloured emblem distinct while lifting its grey wordmark on dark pages. */
+[data-theme="dark"] .teaching-page .timeline-logo--dark-brighten img {
+  filter: brightness(2.5);
+}
+
 .teaching-courses {
   .course-list {
     margin: .75rem 0 0;

@@ -11,6 +11,12 @@
       "appointment_period": "2022 - Present",
       "logos": [
         {
+          "light": "/images/logos/telecom-saint-etienne.svg",
+          "dark_filter": "brighten",
+          "alt": "Télécom Saint-Étienne",
+          "source": "https://www.telecom-st-etienne.fr/wp-content/uploads/2025/01/Logo-plein.svg"
+        },
+        {
           "light": "/images/logos/ujm.png",
           "dark_filter": "white",
           "alt": "Jean Monnet University"
@@ -118,7 +124,7 @@
               "title": "Machine learning",
               "period": "2025 - 2027",
               "level": "MSc 1",
-              "url": ""
+              "url": "/courses/machine-learning"
             },
             {
               "id": "Télécom Saint-Etienne:Python and data science:tracker",
@@ -216,11 +222,10 @@
       "appointment_period": "2020 - 2022",
       "logos": [
         {
-          "light": "/images/logos/litis.png",
-          "size": "compact",
-          "dark_filter": "white",
-          "alt": "LITIS",
-          "source": "https://litislab.fr/img/logo2.png"
+          "light": "/images/logos/insa-rouen-normandie-white.png",
+          "light_filter": "invert",
+          "alt": "INSA Rouen Normandie",
+          "source": "https://www.insa-rouen.fr/themes/custom/insa6/src/assets/images/logo-white.png"
         }
       ],
       "groups": [
@@ -263,6 +268,11 @@
           "dark_filter": "white",
           "alt": "ENS de Lyon",
           "source": "https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg"
+        },
+        {
+          "light": "/images/logos/universite-lyon-1.svg",
+          "alt": "Université Claude Bernard Lyon 1",
+          "source": "https://www.univ-lyon1.fr/uas/WWW-2014/LOGO/UL1_Logo1-couleur-RVB-120.svg"
         }
       ],
       "groups": [

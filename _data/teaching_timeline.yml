@@ -6,6 +6,10 @@ appointments:
     - Télécom
     - UFR des Sciences
     logos:
+    - light: /images/logos/telecom-saint-etienne.svg
+      dark_filter: brighten
+      alt: Télécom Saint-Étienne
+      source: https://www.telecom-st-etienne.fr/wp-content/uploads/2025/01/Logo-plein.svg
     - light: /images/logos/ujm.png
       dark_filter: white
       alt: Jean Monnet University
@@ -13,9 +17,22 @@ appointments:
     legacy_institutions:
     - INSA Rouen
     context: Teaching assignments
+    logos:
+    - light: /images/logos/insa-rouen-normandie-white.png
+      light_filter: invert
+      alt: INSA Rouen Normandie
+      source: https://www.insa-rouen.fr/themes/custom/insa6/src/assets/images/logo-white.png
   phd-ens-lyon-2013:
     legacy_institutions:
     - ENS Lyon
     - Univ. Lyon 1
     context: Teaching activity grant
-    logo_reference: bsc-msc-ens-lyon-2010
+    logos:
+    - light: /images/logos/ens-lyon.svg
+      size: compact
+      dark_filter: white
+      alt: ENS de Lyon
+      source: https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg
+    - light: /images/logos/universite-lyon-1.svg
+      alt: Université Claude Bernard Lyon 1
+      source: https://www.univ-lyon1.fr/uas/WWW-2014/LOGO/UL1_Logo1-couleur-RVB-120.svg
