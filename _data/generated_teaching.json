@@ -12,12 +12,13 @@
       "logos": [
         {
           "light": "/images/logos/telecom-saint-etienne.svg",
-          "dark_filter": "brighten",
+          "dark_filter": "reverse",
           "alt": "Télécom Saint-Étienne",
           "source": "https://www.telecom-st-etienne.fr/wp-content/uploads/2025/01/Logo-plein.svg"
         },
         {
           "light": "/images/logos/ujm.png",
+          "size": "padded",
           "dark_filter": "white",
           "alt": "Jean Monnet University"
         }
@@ -264,13 +265,13 @@
       "logos": [
         {
           "light": "/images/logos/ens-lyon.svg",
-          "size": "compact",
           "dark_filter": "white",
           "alt": "ENS de Lyon",
           "source": "https://www.ens-lyon.fr/themes/custom/ens_theme/logo.svg"
         },
         {
           "light": "/images/logos/universite-lyon-1.svg",
+          "dark": "/images/logos/universite-lyon-1-white.png",
           "alt": "Université Claude Bernard Lyon 1",
           "source": "https://www.univ-lyon1.fr/uas/WWW-2014/LOGO/UL1_Logo1-couleur-RVB-120.svg"
         }

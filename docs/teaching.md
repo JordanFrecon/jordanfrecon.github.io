@@ -44,6 +44,12 @@ logos used by About. Transparent artwork uses official variants or the existing
 theme filters. Teaching-load balances, reductions and private
 administrative details are not exported into the timeline.
 
+Teaching logos use equal display areas with `object-fit: contain`, including a
+small optical correction for the transparent margins in UJM's original file.
+Lyon 1's dark variant is the user-provided white PNG. Télécom uses the original
+vector with a dark-mode-only CSS reverse treatment; screen blending preserves
+the emblem's negative-space detail. No institutional source artwork is modified.
+
 MATh.en.JEANS is consolidated in the existing `_data/dissemination.yaml` entry.
 Its detailed text appears once in Activities → Scientific outreach at
 `/activities/#math-en-jeans`. The old `/courses/#math-en-jeans` fragment redirects

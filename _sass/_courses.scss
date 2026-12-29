@@ -4,7 +4,24 @@
   .teaching-timeline { margin-top: 1.75rem; }
   .teaching-position { margin: 0 0 .45rem; font-size: var(--text-secondary); font-weight: 500; }
   .timeline-content .timeline-description + .timeline-description { margin-top: .45rem; }
-  .timeline-logo img { max-height: 3rem; }
+  .teaching-timeline .timeline-logo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 4rem;
+    max-width: 7.5rem;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      max-height: none;
+      object-fit: contain;
+    }
+  }
+  // Compensate for transparent margins in the original UJM file, without altering it.
+  .teaching-timeline .timeline-logo--padded img { transform: scale(1.2); }
   .teaching-responsibility-period { white-space: nowrap; }
   .teaching-courses { margin-top: 2rem; }
   .teaching-courses h2 { margin: 0 0 .45rem; font-size: var(--text-section); }
@@ -15,9 +32,10 @@
   }
 }
 
-/* Keep the coloured emblem distinct while lifting its grey wordmark on dark pages. */
-[data-theme="dark"] .teaching-page .timeline-logo--dark-brighten img {
-  filter: brightness(2.5);
+/* Reverse the vector's colours while keeping its white emblem detail transparent. */
+[data-theme="dark"] .teaching-page .timeline-logo--dark-reverse img {
+  filter: grayscale(1) invert(1) brightness(3);
+  mix-blend-mode: screen;
 }
 
 .teaching-courses {
