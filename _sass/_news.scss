@@ -40,7 +40,7 @@
 .news-archive .news-list { margin-top: .75rem; }
 
 .home-updates {
-  margin-top: 1rem;
+  margin-top: clamp(2rem, 4vw, 2.5rem);
   font-size: var(--text-body);
   line-height: var(--leading-body);
 
