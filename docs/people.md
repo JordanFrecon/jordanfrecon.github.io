@@ -8,12 +8,12 @@ People are maintained in `_data/students.yml`. Researchers use `status: current`
 
 Optional metadata:
 
-- `research_themes`: research-theme keywords, displayed as linked theme bubbles matching the Research badges.
+- `research_themes`: research-theme keywords, displayed as small muted text links separated by dots, below the publication summary. The network uses the same understated theme links.
 - `next_position`: a verified subsequent position for former researchers, displayed as plain text.
 - `research_topics`, `profile_url` and `profile_label`: retained for future use, but not displayed. Research descriptions, thesis titles and research-profile links are omitted from the supervision lists.
 - `next_position_url`: retained as the source for verifying a subsequent position.
 
-Compact publication counts and venue highlights are derived from `supervised_authors`. People does not display full Related Publications lists. Photos are intentionally omitted.
+Compact publication counts and venue highlights are derived from `supervised_authors`. They precede the themes so publication outcomes are easier to scan; venue links retain the shared A*/A and Q1/Q2 ranking styles. People does not display full Related Publications lists. Photos are intentionally omitted.
 
 External profile checks, 20 December 2026:
 

@@ -90,16 +90,16 @@
       });
       section.append(peopleList);
       if (group.themes.size) {
-        const bubbles = element("ul", "people-themes");
-        bubbles.setAttribute("aria-label", "Shared research themes");
+        const themeList = element("ul", "people-themes");
+        themeList.setAttribute("aria-label", "Shared research themes");
         group.themes.forEach(id => {
           const theme = themes.get(id);
           if (!theme) return;
           const item = element("li");
-          item.append(link(theme.name, theme.url, "people-theme badge badge-pill text-primary border border-primary no-underline"));
-          bubbles.append(item);
+          item.append(link(theme.name, theme.url, "people-theme"));
+          themeList.append(item);
         });
-        if (bubbles.children.length) section.append(bubbles);
+        if (themeList.children.length) section.append(themeList);
       }
       if (group.grants.size) {
         const associated = element("p", "network-grants", "Associated funded projects: ");

@@ -15,24 +15,28 @@
   .supervision-group-title { font-size: var(--text-subheading); }
   .people-researcher { margin-bottom: 1.2rem; }
   .people-next-position { margin: .3rem 0 0; color: var(--pub-muted); font-size: var(--text-meta); line-height: var(--leading-body); }
+  .supervision-publication-summary { font-weight: 500; }
   .people-themes {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .35rem;
-    margin: .5rem 0 0;
+    margin: .25rem 0 0;
     padding: 0;
     list-style: none;
+    color: var(--pub-muted);
+    font-size: var(--text-meta);
+    line-height: var(--leading-body);
+
+    li { display: inline; }
+    li + li::before { content: " · "; }
   }
   .people-theme {
-    max-width: 100%;
-    padding: .15rem .5rem;
-    font-size: var(--text-label);
-    line-height: 1.5;
-    text-align: left;
-    white-space: normal;
+    color: var(--pub-muted);
+    font-weight: 400;
+    text-decoration: none;
     overflow-wrap: anywhere;
-    &:hover { background: var(--pub-subtle); }
+    &:hover {
+      color: var(--pub-accent);
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
     &:focus-visible { outline: 2px solid var(--pub-accent); outline-offset: 3px; }
   }
 }
