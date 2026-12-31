@@ -33,6 +33,14 @@
   logo-dark: telecom-saint-etienne-dark.png
   website: https://www.telecom-st-etienne.fr
   country: France
+  latitude: 45.43389
+  longitude: 4.39
+  coordinates_source: https://www.geonames.org/2980291/
+  location_precision: city
+- id: litis
+  name: LITIS — INSA Rouen Normandie
+  city: Saint-Étienne-du-Rouvray
+  country: France
   latitude: 49.37794
   longitude: 1.10467
   website: https://www.litislab.fr/
